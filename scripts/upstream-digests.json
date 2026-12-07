@@ -1,0 +1,18 @@
+{
+  "embeddedFontVersion": [
+    "2.004"
+  ],
+  "qualifiedNpmFiles": {
+    "escape-html-1.0.3.tgz": "a101155c3cbdfb1e4f98f2f83c8b5e392db6accfa606df0eba8b87a5762b0366",
+    "fbjs-0.8.16.tgz": "97df09234acf6c5e55efa2c3094c919b5249e685a44a378b818e2cf836378b7d",
+    "modernizr-3.0.0.tgz": "1639554ba1d14437219630ada1eed9bb416844d00c7ffb94124929b416d2baf6",
+    "object-assign-4.1.1.tgz": "782d726a263ba7b26cced612af97b80035516df4b0cd788524e7b2cebc4e29ed",
+    "prop-types-15.6.0.tgz": "06fafd4c008d5766056e8daea70b19277204b60fed4c07194c2155eedf1207c1",
+    "react-16.0.0.tgz": "fcfad5a503535de0206f65eae14c34715d211e912744e26860934a746347a069",
+    "react-dom-16.0.1.tgz": "c7badc809dd426e9afd83aedcc1ad9900033f949a93f2d080c420b5dba130d06"
+  },
+  "vendoredBytes": {
+    "react-dom.production.min.js": "c7a65157caebd9af7e108f1f1eb8b6e2c8fafb141d0f4c2a4d4dfd851c52ec9e",
+    "react.production.min.js": "de59b0d4504aa0350c13775fec9b78859f3eda83dea21d60dded98bb7866d54a"
+  }
+}

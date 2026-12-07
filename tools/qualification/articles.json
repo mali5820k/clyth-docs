@@ -1,0 +1,368 @@
+{
+  "frontendSha256": "21e11cd6fcfee9319fc5e568a2bcc4d47fa123abb9cd5ff785cbbc0ad560d979",
+  "pages": {
+    "abi": {
+      "title": "Native ABI and trusted resources",
+      "html_sha256": "9dc6a2d188327f4a8cbe6c6532dae15385cdfeb91dea8d78406fd9af775d0502",
+      "examples": [
+        {
+          "source_sha256": "d9436cac1fa96c3ad5dd9699c0051c6b2aedf5595f320caef8933f687ecd9df9",
+          "result": "native exit 0"
+        }
+      ]
+    },
+    "advanced": {
+      "title": "Language design and extension points",
+      "html_sha256": "bf9c295554c07ad36f851954dcf0184c7e232e8cb6764fa9fc63ae4785ed5ab1",
+      "redirect": "compiler-overview"
+    },
+    "architecture": {
+      "title": "Current architecture",
+      "html_sha256": "e1fced9482de264c8a430cd3bae39905c7ef1c7ebcc22ab99457b78e0460765b"
+    },
+    "basics": {
+      "title": "Basics",
+      "html_sha256": "64e5f5ba6ded785d751323a28c6e153b10bfa4ee59b81a4b9c93ab9b5d3469d7",
+      "examples": [
+        {
+          "source_sha256": "d770d6b8f60fdf2ac38b5957a899e2abc460f45315eadcfa44d50de2ca8d7366",
+          "result": "native exit 0"
+        },
+        {
+          "source_sha256": "603f316fbb19404ea15349fe43df46b266c8a26ef8a788a1629d68a607924893",
+          "result": "shell syntax checked"
+        }
+      ]
+    },
+    "collections": {
+      "title": "Collections",
+      "html_sha256": "5a521b93139e80c6a4dbc56a002557821cb8ff86c0959a21b5c02d0c66abf1ce",
+      "examples": [
+        {
+          "source_sha256": "7d51cd83f08cb0b6d83586d3e170dcad7c8e8c107b4b45da7f0c1fa0d1550b2b",
+          "result": "native exit 0"
+        },
+        {
+          "source_sha256": "13fa45876458095914dfe1773bea9e0162b802b9484e2f694e2bab671f7e8c5f",
+          "result": "native exit 0"
+        }
+      ]
+    },
+    "compiler-overview": {
+      "title": "Compiler overview",
+      "html_sha256": "c03989d4cb23a8435c699c30e47ae61bc04cfe42f324b1583f3bc1b2bb2e1031"
+    },
+    "bootstrap-versioning": {
+      "title": "Bootstrap seed and compiler generations",
+      "html_sha256": "cdba4f1e375980e1ca90876befb20802d165300db7ad87186bb7fe8cbdf45ae7"
+    },
+    "debugging": {
+      "title": "Investigating a program",
+      "html_sha256": "9612c531d3dd0163d8a171d61932597df868741fd88cd132d1a7d7b4cf9ce7dc",
+      "examples": [
+        {
+          "source_sha256": "292319f1829da3812e1102c9e8a74acee7c4487064206ac6c98d8e4381050906",
+          "result": "shell syntax checked"
+        },
+        {
+          "source_sha256": "881a92cb83fc43109ecdbd0fbf97cdadedc958d0f5f2f7e72440e021c9919735",
+          "result": "shell syntax checked"
+        },
+        {
+          "source_sha256": "de19443421cffeaeba35ffb103a11dfa9da49bb887e686f880cdabd0884f55f2",
+          "result": "shell syntax checked"
+        },
+        {
+          "source_sha256": "f28939633898d6b70080adad2d369d0c1113e4b022fb95e466501f7dcf109f95",
+          "result": "shell syntax checked"
+        }
+      ]
+    },
+    "design-principles": {
+      "title": "Design principles",
+      "html_sha256": "4eaf2dfd3969bd29c6e1b9359adb9491762535a211c4db80786c545c048927b3",
+      "redirect": "why-clyth"
+    },
+    "development-history": {
+      "title": "Development history",
+      "html_sha256": "dc91c5a4e323da25c54417b0cf0297f8c83b8a39d77d41dae8505ad20ccde3b2",
+      "historical": true
+    },
+    "distribution": {
+      "title": "Distribution packages and installation",
+      "html_sha256": "f73462964c89f28f34f58109c6ad5b0edd10a6b3e50edea660fea87a1c9b9c5a",
+      "examples": [
+        {
+          "source_sha256": "faeb614a179b51631614bfbf57d9d3c5454c5dc684ccc6844cc8177c75e17440",
+          "result": "shell syntax checked"
+        }
+      ]
+    },
+    "faults": {
+      "title": "Exceptions and fault boundaries",
+      "html_sha256": "e3835b98244992eec08f4c30c36400bdf5ea268f86e7e4f03b5f4fab0cba5d14",
+      "examples": [
+        {
+          "source_sha256": "da7ffd164ec29d6146e62ffb0e5abf728e7b9819e83041803ced62cad116d6f4",
+          "result": "native exit 0"
+        }
+      ]
+    },
+    "file-io": {
+      "title": "File I/O",
+      "html_sha256": "461812ec0438a26fbc2058b3fe87b12c8dfe78c6ea55292c8e3cb608bd2856d0",
+      "examples": [
+        {
+          "source_sha256": "a4674ac6b09071d5fb1c3bd2fa87b08d85847c4a5237de587cafb1d99a69f9dd",
+          "result": "native exit 0"
+        }
+      ]
+    },
+    "functions": {
+      "title": "Functions and borrowed results",
+      "html_sha256": "3fa01cca0b5242b464e63a26fa6e1f4f21a7600728548a998be489ecd17b6e22",
+      "examples": [
+        {
+          "source_sha256": "c73b6734c25a7050e6d137d9dc014b70cdbdbe56ade04a00eef2954c548cf91d",
+          "result": "native exit 0"
+        }
+      ]
+    },
+    "getting-started": {
+      "title": "Getting Started",
+      "html_sha256": "40e259c5bdfe802fe33d452588eec6e44ee7f094ff01b48d046236aa7cb40ad9",
+      "examples": [
+        {
+          "source_sha256": "ad7f8654488d4490036acd0473c7cb849fb2e64697219200b50d5a437a94f5c8",
+          "result": "shell syntax checked"
+        },
+        {
+          "source_sha256": "c68d3c83874fe819be735233a9b2b264a3bdfe4ea93b5cbdfd3649f81eb74f2c",
+          "result": "shell syntax checked"
+        }
+      ]
+    },
+    "hashing": {
+      "title": "Hashing and grouped lookup",
+      "html_sha256": "a6a3cbd2930a7e7c78565b5f73df0f79b468a697a40484025ef6478f7fdddcdf"
+    },
+    "historical-specifications": {
+      "title": "Historical specifications",
+      "html_sha256": "5c244e7aaefcde990e7e14d5c42cf82a6212661dd946b2b3c608ae79fd4ede4d"
+    },
+    "https": {
+      "title": "HTTP services and native TLS endpoints",
+      "html_sha256": "fafde09ab5bc0d2d37f289ebf63fdba1c9b2d7f9eb4133eba65f0161ee571c9b"
+    },
+    "json": {
+      "title": "JSON",
+      "html_sha256": "9a44b52700726e75bb873838d5a9810231b6cab9abc8be370bafbbbad56d5e7f",
+      "examples": [
+        {
+          "source_sha256": "7949b301f11c434bd82da0e6dad22f0f1c8c87956c0efa3dce9b2c1b86906de3",
+          "result": "native exit 0"
+        },
+        {
+          "source_sha256": "b74ddb4a00dfa9601879d26db83e27040603724a73ef1c1b19b1e42873b2cfc8",
+          "result": "native exit 0"
+        }
+      ]
+    },
+    "language": {
+      "title": "Language guide",
+      "html_sha256": "8e9c655638f7b6bb0850d36de153f52ccff6aa2be25aa66954cb936aafa56566"
+    },
+    "mecc": {
+      "title": "Historical MECC / LAEC-OG architecture",
+      "html_sha256": "359328fa757c1ef72a734b030cf110c5b2dd5dfc44a3c54675a1ae94ebe10adc",
+      "historical": true
+    },
+    "modules": {
+      "title": "Modules",
+      "html_sha256": "5145ecd6fc2bedb0f6a59906707a18f47044d73a16452ac4ee1416a13a6a6fc9",
+      "examples": [
+        {
+          "source_sha256": "1f876225efb4c5947cc7f246ba921b70cc2a0d8bb5f813db95831c7572578178",
+          "result": "shell syntax checked"
+        },
+        {
+          "source_sha256": "8ecefc3549d37fdc21197c738db414143b5e97d863b7600eb8bd11dfd7c5acbe",
+          "result": "module built: meter"
+        },
+        {
+          "source_sha256": "beb01227c3a72fab385238170d894486365919cbf78553bfa518b92f52d14908",
+          "result": "native exit 0"
+        },
+        {
+          "source_sha256": "fe44addaf80ef1bf0c475b9e6620bf56fdd6264d8a397b824f5226054a7137b9",
+          "result": "shell syntax checked"
+        }
+      ]
+    },
+    "overview": {
+      "title": "Clyth V1.0.0",
+      "html_sha256": "d4566ef1bd9c9e8d7e7b7a888e8522e3e563e6002825ff5de01a027ec280fdb0"
+    },
+    "why-clyth": {
+      "title": "Why Clyth exists",
+      "html_sha256": "8946208ce2d9c8d3995598d155e28dd24675ca671cbc059bc2239668cee7e327"
+    },
+    "ownership": {
+      "title": "Ownership, transfer and failure",
+      "html_sha256": "a7481736cb3819e5ecfce0fc2bfd7ed0fdac3dfe4f9912004c7831b8ef6e43b9",
+      "examples": [
+        {
+          "source_sha256": "3e247cab8d98d60a49e271040def08c13191d5be44a666a357a1ca5ddd7768c2",
+          "result": "rejected CLY2101"
+        }
+      ]
+    },
+    "package-manager": {
+      "title": "Source registries, locks and offline installs",
+      "html_sha256": "c10961c7d0d0d53d2bc856eada73ed505a5c7223ba0ad7edb7dcf87c9c41a5a5",
+      "examples": [
+        {
+          "source_sha256": "48a505d38cfa8aad783fe56406d46745dfc7db5f50a51d8522a2d5c14471b14e",
+          "result": "shell syntax checked"
+        }
+      ]
+    },
+    "pointers": {
+      "title": "Views and trusted native pointers",
+      "html_sha256": "65f6b6bbeb5d6c9467322f1d8a34449ec3572ca9a3de4b23e586dad922093b87",
+      "redirect": "ownership"
+    },
+    "roadmap": {
+      "title": "Release and post-V1 roadmap",
+      "html_sha256": "c77777cb78702409bcdba0fe108456d9a202130987d26e2f48aab97cc547e98e",
+      "redirect": "status"
+    },
+    "runtime": {
+      "title": "Runtime, allocation and operating system",
+      "html_sha256": "b95b71813015916321b51e6c06394c9eb48025b3527426cab23a1ece3621d2bf"
+    },
+    "standard-library": {
+      "title": "Standard library and runtime surface",
+      "html_sha256": "6e13cd2d66158bddf890197f9682a6833716429cef451087f8a1789828a76134",
+      "examples": [
+        {
+          "source_sha256": "7da8ebe1064a726af305a69b6e1b7990e4636882a90c064ab2fbb294ab85d5f6",
+          "result": "native exit 0"
+        }
+      ]
+    },
+    "status": {
+      "title": "Release status and implementation limits",
+      "html_sha256": "fd4ec0e767612dfc2b81a1b899c176f699358796d3b6f490a3ceb08379a2fac6"
+    },
+    "strings": {
+      "title": "Strings and characters",
+      "html_sha256": "b40a2344669ba44e9852af1cb89ff1c8ee04a2d91b19328f168b2a8cb6a3baa4",
+      "examples": [
+        {
+          "source_sha256": "fdcabb2258c81541d5aa0fc3abca316b3f990d722e96f115911643e84684e353",
+          "result": "native exit 0"
+        }
+      ]
+    },
+    "structs": {
+      "title": "Structs, methods and protocols",
+      "html_sha256": "7c1a09a84fc2ffa65a2b8c37ef060207d77a78d0f9af5a7604919b3d2e37a705",
+      "examples": [
+        {
+          "source_sha256": "46b6039d3d92655ec1e4e9f065e1ece42c6dd1dd382809b8f994ba90659694cd",
+          "result": "native exit 0"
+        },
+        {
+          "source_sha256": "321ea67047b3af487a5cc397711aca8cec635af8f166e96a1329936cf2a5e9d3",
+          "result": "native exit 0"
+        }
+      ]
+    },
+    "third-party": {
+      "title": "Third-party foundations and attribution",
+      "html_sha256": "f583cc7f2e5fa5f840e2e7fa5ed1663d8427e27ddd395fa538b0d2acfe36215a"
+    },
+    "tooling": {
+      "title": "Build tooling",
+      "html_sha256": "6306209177dc28eee80840000a270efebadd3c5b291ecfaf42ad80ea484c10a3"
+    },
+    "types": {
+      "title": "Types and conversions",
+      "html_sha256": "0cb945c219ec04e57146c3f69fdd57493392d88fb52cf5f16bfd900c513e0044",
+      "examples": [
+        {
+          "source_sha256": "c4035a8f860d524cd86ac1748411cc8a509fc8930cb8959041cbfc008ebc1100",
+          "result": "native exit 0"
+        }
+      ]
+    },
+    "runtime-type-information": {
+      "title": "Selective runtime type information",
+      "html_sha256": "db73b56cbd8a9f5f48ca9adce65f801b6bb804ba079ee260eea44717c20190cf",
+      "redirect": "types"
+    },
+    "language-freeze": {
+      "title": "V1.0.0 language freeze",
+      "html_sha256": "c77777cb78702409bcdba0fe108456d9a202130987d26e2f48aab97cc547e98e",
+      "redirect": "status"
+    },
+    "bootstrap-performance": {
+      "title": "Compiler performance and production policy",
+      "html_sha256": "2d8c71d74f8c3a4a246a36872c37e0bf98e94c3bfb2e463b7753a5d6243f582b",
+      "redirect": "bootstrap-versioning"
+    },
+    "core-ir": {
+      "title": "Core IR \u00b7 Kite compiler map",
+      "html_sha256": "faf8fdde621ec9b9cc0671512b3cb2e1697c8cb033b60752d82328a315d73a69"
+    },
+    "benchmarking": {
+      "title": "Benchmarking and publication",
+      "html_sha256": "263f21775b1d123835037e9c6b36527aaae1e5564d9f2acffec32251baefb321"
+    },
+    "v1-0-1-planning": {
+      "title": "Post-V1 language evolution",
+      "html_sha256": "ed54e6bfd9fc2fab07d27969d124d0e5dc6d110f950fcfc7d1599a99c3cf95de",
+      "historical": true
+    },
+    "concurrency": {
+      "title": "Clythroutines and concurrency",
+      "html_sha256": "bb516edd30d15291848173a53fc1dd3e3fe6a497a4d0a7b857f1434094461a59",
+      "examples": [
+        {
+          "source_sha256": "a3db26f441507de957dc8213ff86dc43e69b6f1fe5414f8645f3df9304a3a15a",
+          "result": "native exit 0"
+        },
+        {
+          "source_sha256": "daf714cec5875fdaeb390df655aa434680c18135b52ab599d56fdc1d7c2fce0b",
+          "result": "native exit 0"
+        }
+      ]
+    },
+    "kite-ir": {
+      "title": "Kite engine",
+      "html_sha256": "12de1376eb163032aaa9fe450689229dd6dde57518c34255b67de4a31ff00aaa",
+      "redirect": "core-ir"
+    },
+    "mecc-og": {
+      "title": "Historical MECC / LAEC-OG architecture",
+      "html_sha256": "359328fa757c1ef72a734b030cf110c5b2dd5dfc44a3c54675a1ae94ebe10adc",
+      "historical": true
+    },
+    "ownership-redesign-history": {
+      "title": "Ownership redesign \u00b7 historical rationale",
+      "html_sha256": "e9200ec24582f48f09b5cb15e2d3fb023b37b96b57da1f779099890105df96be",
+      "historical": true
+    },
+    "value-ownership": {
+      "title": "Value ownership",
+      "html_sha256": "65f6b6bbeb5d6c9467322f1d8a34449ec3572ca9a3de4b23e586dad922093b87",
+      "redirect": "ownership"
+    },
+    "specification-migration-audit": {
+      "title": "Specification migration audit",
+      "html_sha256": "6d1b1d9d07dd13e8ccaf40463cac66cedfb45658c6e54b5702f4467b81ec27ce",
+      "historical": true
+    }
+  }
+}

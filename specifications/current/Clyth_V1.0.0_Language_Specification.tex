@@ -1,0 +1,487 @@
+\documentclass[11pt,openany,oneside]{book}
+\usepackage[a4paper,margin=0.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,xcolor,hyperref,enumitem,listings}
+\usepackage{xurl,titlesec,etoolbox}
+\titleformat{\chapter}[display]{\normalfont\huge\bfseries}{\chaptertitlename\ \thechapter}{5pt}{\raggedright\Huge}
+\titlespacing*{\chapter}{0pt}{10pt}{12pt}
+\DisableLigatures{family=tt*}
+\raggedbottom
+\BeforeBeginEnvironment{lstlisting}{\par\smallskip\noindent\begin{minipage}{\linewidth}}
+\AfterEndEnvironment{lstlisting}{\end{minipage}\par\smallskip}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black,pdftitle={Clyth Language Specification — Version 1.0.0},pdfauthor={Muhammad H. Ali},pdfsubject={Clyth V1.0.0 Language Specification}}
+\definecolor{shade}{RGB}{247,248,250}
+\lstdefinelanguage{Clyth}{morekeywords={clythroutine,run,join,import,from,C,as,exception,struct,intrinsic_struct,protocol,constructor,destructor,on_free,return,if,else,while,for,break,continue,new,try,catch,raise,cast,const,extern,auto,private,public,void,bool,int8,int16,int32,int64,uint8,uint16,uint32,uint64,uintptr,string,null,this,in,Protocols,transfer,view,true,false},morecomment=[l]{//},morestring=[b]"}
+\lstset{language=Clyth,basicstyle=\ttfamily\small,backgroundcolor=\color{shade},frame=single,breaklines=true,showstringspaces=false,columns=fullflexible,keepspaces=true}
+\setlist[itemize]{nosep,leftmargin=*}
+\setlist[description]{nosep,leftmargin=1em}
+\setlength{\emergencystretch}{1em}
+\setcounter{tocdepth}{1}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\title{Clyth Language Specification\\\large Version 1.0.0}
+\author{Muhammad H. Ali}
+\date{}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\begin{document}
+\frontmatter
+\maketitle
+
+\chapter*{Copyright, License, and Project Resources}
+\addcontentsline{toc}{chapter}{Copyright, License, and Project Resources}
+\noindent Copyright \textcopyright{} 2026 Muhammad H. Ali. All copyright in this written specification remains with the author.
+
+\medskip
+\noindent This written specification is licensed under the \textbf{Creative Commons Attribution 4.0 International License (CC BY 4.0)}. You may share, quote, redistribute, and adapt this specification in other documents, websites, forums, presentations, and formats, provided appropriate attribution is given to Muhammad H. Ali, a link to the license is provided, and changes are indicated when applicable.
+
+\medskip
+\noindent License: \href{https://creativecommons.org/licenses/by/4.0/}{creativecommons.org/licenses/by/4.0/}
+
+\medskip
+\noindent The CC BY 4.0 license in this document applies to the \emph{written Clyth language specification}. Source code, compiler implementations, runtime modules, vendored dependencies, and other software artifacts may be distributed under their own applicable software licenses and notices.
+
+\section*{Canonical project links}
+\begin{itemize}
+\item \textbf{Cobralyth compiler repository:} \url{https://github.com/mali5820k/Cobralyth}
+\item \textbf{Clyth documentation website:} \url{https://mali5820k.github.io/clyth-docs/}
+\end{itemize}
+
+\noindent This document defines the Clyth V1.0.0 source-language contract. The Clyth documentation website is the living companion documentation for expanded explanations, compiler-standard modules, module APIs, usage examples, tutorials, and other practical guidance. Where explanatory documentation and this standard differ on normative V1.0.0 language behavior, this specification is authoritative until a formally revised standard is published.
+
+\tableofcontents
+\mainmatter
+\chapter{Value Ownership and Views}
+\label{chap:value-ownership}
+\section{Ownership and construction}
+\label{sec:owned-construction-placement}
+An owning binding, field or container element has the exclusive obligation to destroy the managed value it holds. Scope exit destroys initialized owners whose ownership has not been transferred. A non-owning view can outlive a variable binding if its referent survives, but a view alone cannot keep the referent alive.
+
+An explicit construction expression \code{new T(args)} begins the owned lifetime of a non-primitive managed value. A scalar expression, string literal, collection literal, function result, independent copy or transfer already produces its own kind of value. These forms do not need a surrounding constructor. A declaration may leave an owner empty pending initialization. Reading it before initialization is an error.
+
+Storage placement belongs to the compiler. A non-escaping record can occupy a frame slot, a selected value can be represented in SSA, and an escaped object can occupy stable storage. An inline descriptor may refer to separately allocated backing. Placement must preserve observable identity, the effect and order of initialization and destruction, catchable failures, and any native address guarantee.
+\section{Independent copies and views}
+Copying a copyable owner into a new owning binding creates an independent logical value. A concrete record can declare \code{Protocols(Copyable<T>)} and supply its copy operation. Copying may allocate, invoke user code, or fail. A shallow copy may preserve a declared view field when the original referent remains valid. Duplicating exclusive destruction authority is invalid. Resources can omit a copy contract. A projection used to access or mutate a value designates existing storage where the operation permits it.
+
+A \code{view<T>} records a relationship to a live value or subobject. Destroying its referent invalidates future uses. Rebinding an owner to another allocation does not retarget pre-existing views. Destruction is sufficient to invalidate a view even if a later allocation reuses the same physical address.
+
+% example copy-and-view run
+\begin{lstlisting}
+int32 main() {
+    Vector<int32> original = [10];
+    Vector<int32> copy = original;
+    view<Vector<int32>> observed = original;
+    copy[0] = 20;
+    observed[0] = 30;
+    if (copy[0] != 20 || original[0] != 30) { return 1; }
+    return 0;
+}
+\end{lstlisting}
+Clearing a directory destroys the elements it still owns. In the following negative example the final read is rejected with \code{CLY2101}. To preserve independent state, copy a copyable element before clearing; to keep observing that same object, preserve or transfer its owner.
+% example invalidated-view error:CLY2101
+\begin{lstlisting}
+struct Item { int32 number; }
+int32 main() {
+    Vector<Item> items = new Vector<Item>();
+    items.push(new Item());
+    view<Item> borrowed = items[0];
+    items.clear();
+    return borrowed.number;
+}
+\end{lstlisting}
+\section{Transfer and commit}
+A consuming operation acquires exclusive ownership on its specified successful path. For an owning record element, \code{items.push(value)} consumes the named owner on commit. Its other views keep their relationship to the element. A failed insertion before commit leaves the named source responsible. A view cannot supply an owner to a consuming call. An explicit independent copy can supply a new owner when the type provides that operation.
+
+Calling \code{transfer()} moves the obligation held by a binding. Indexed \code{transfer(i)} can remove an element from an owning directory, preserve the order of the remaining entries, and return the removed owner. Bounds are checked against the actual length. A directory of distinct owners allows the verifier to distinguish the removed identity from the remaining ones. A directory of views can contain the same referent more than once.
+
+% example move-across-directories run
+\begin{lstlisting}
+struct Item { int32 number; }
+int32 main() {
+    Vector<Item> a = new Vector<Item>();
+    Vector<Item> b = new Vector<Item>();
+    Item original = new Item();
+    view<Item> observed = a.push(original);
+    b.push(a.transfer(0));
+    a.clear();
+    observed.number = 7;
+    return b[0].number - 7;
+}
+\end{lstlisting}
+The expression \code{b.push(a.transfer(i))} has two commit points. Once removal succeeds, the element is absent from \code{a}. If insertion subsequently throws, the unnamed temporary is destroyed during unwinding. A named temporary can retain ownership for retry when its scope encloses the handler. No implicit rollback to \code{a} occurs.
+
+\section{Record cleanup and validity}
+A record can provide \code{void on_free()} for resource-specific actions. The compiler also destroys its owned Clyth fields. Replacing an initialized owner or setting it to \code{null} discharges its existing obligation. A moved-from binding can be assigned again. A failed constructor or copy destroys only successfully initialized members. These rules apply across normal exits, returns and exceptions. Static verification can reject complex conditional transfers or escaping views when it cannot establish one valid destruction plan.
+
+\chapter{About the V1.0.0 Edition}
+\section{Scope of the release}
+This specification describes ordinary source accepted by the production compiler and the observable contracts on which programs can rely. Chapters on implementation, distribution and tooling report properties of the qualified SDK. A compiler optimization described there is conditional on its proof. Physical layout, a particular instruction sequence and benchmark timings are outside a portable program's contract.
+
+Clyth applications use the self-hosted compiler. The Go seed participates only in bootstrapping. The supported packaged host and native target are x86-64 Linux, with musl and the selected native allocator. Additional editor-host binaries do not establish additional compiler targets.
+
+\section{Reading the examples}
+Complete Clyth programs in this edition have an \code{int32 main()} entry point. The successful examples return zero. A negative example is explicitly labeled with its expected diagnostic. Shell listings are commands run in their stated context. Type or function names in running text name a public API only where the chapter identifies one.
+
+Historical specifications remain separate editions. The release contract does not derive syntax from historical editors, token-coloring grammars, or experimental providers. Compiler capabilities can be inspected with \code{clythc --metadata}.
+
+\chapter{Language Contract}
+\section{Declarations and expressions}
+An ordinary function has a result type, a name, typed parameters and a brace-delimited body. Statements end with semicolons where required. A record declares named fields and can define a constructor, methods using \code{this}, and a cleanup hook. Fields marked \code{private} are accessible within their declaring implementation. A project can contain independent functions, records and globals in its ordered source units. Name lookup uses visible declarations and explicit module imports.
+
+\code{bool} has the values \code{true} and \code{false}. Signed and unsigned integer types have widths 8, 16, 32 and 64; \code{char} denotes a byte. Integer literals are checked in context at their destination width. An explicit \code{cast<T>(expr)} requests an integer conversion, including a narrowing conversion. Constant out-of-range narrowing can produce a warning. Integer division and remainder are distinct from floating-point operations. For an invalid divisor the checked operation follows the failure path. This edition does not specify a public floating-point expression type.
+
+Counted strings allow byte escapes such as \verb|\0| and \verb|\xFF|. Indexes are zero based. A string's byte length includes embedded zeros. Equality compares counted content. Byte offsets need not be Unicode code-point boundaries. Conversion to a NUL-terminated C string requires a suitable native adapter.
+
+\section{Tokens, precedence and numerical failure}
+Identifiers use ASCII letters and underscore and may contain decimal digits after the first character. The scanner distinguishes decimal integer tokens, double-quoted byte strings, single-quoted byte literals, punctuation and operators. Line comments start with \code{//}. Character escapes must denote a single byte. Malformed or unterminated literals are compile-time errors. Whitespace between tokens need not be preserved by tools that retain the same token boundaries.
+
+From weaker to stronger binding, the binary operator groups are logical OR, logical AND, equality and inequality, comparisons and membership, addition and subtraction, multiplication/division/remainder. Parentheses group expressions. Method and index operations identify the receiver before its element is used. An arithmetic result uses the operation's integer width. A contextual literal must fit the selected width. The signed minimum divided by minus one and division by zero take a checked failure path. The signed minimum modulo minus one is zero.
+
+% example integer-contract run
+\begin{lstlisting}
+int32 main() {
+    uint8 n = 255;
+    if (n + 1 != 0) { return 1; }
+    int32 a = -17;
+    if (a % 5 != -2) { return 2; }
+    if (cast<int32>('\x41') != 65) { return 3; }
+    return 0;
+}
+\end{lstlisting}
+
+\section{Records, methods and generics}
+A concrete specialization substitutes type arguments in the declaration. The public subset uses explicit type arguments for generic function calls. An owning result must have a valid cleanup path and a borrowed result must retain valid backing. Compile-time method selection and named protocol contracts supply the checked record operations.
+% example generic-record run
+\begin{lstlisting}
+struct Box<T> {
+    T value;
+    T read() { return this.value; }
+}
+int32 main() {
+    Box<int32> b = new Box<int32>();
+    b.value = 42;
+    return b.read() - 42;
+}
+\end{lstlisting}
+\section{Protocols and operations}
+\code{Copyable}, \code{Indexable}, \code{Hashable} and \code{Equalable} are recognized contracts. Indexing a record with the indexing contract calls its declared read or write method. Index expressions are evaluated once for the selected operation, including when they have side effects. The compiler verifies the parameter and result types for each concrete use. These facilities do not imply arbitrary interface dispatch, runtime reflection, structural inheritance, lambda closures, default arguments, or variadic argument packs.
+
+\section{Implicit standard library}
+The compiler supplies counted strings, common containers, JSON, file interfaces and thread facilities through its trusted prelude and runtime. A module cannot substitute a package for a compiler-reserved operation. Local application packages remain independently buildable. Chapter~8 specifies module imports; Chapter~12 gives the collection and JSON interfaces.
+
+\chapter{Selection, Loops and Iteration}
+\section{Structured control flow}
+\code{if} and \code{else} select branches. \code{while} tests its condition before each iteration. \code{break} exits a loop and \code{continue} advances to its next iteration. Exiting a scope runs applicable cleanup. Boolean \verb|&&| and \verb+||+ short-circuit. A skipped operand does not execute its calls or acquire resources. \code{return} transfers the result before discharging remaining local obligations. The released statement grammar uses these branches and loops; enumeration declarations, switch dispatch, and three-clause C-style for loops are outside this profile.
+
+\section{Membership and foreach}
+\code{key in table} uses a supported membership query, such as \code{contains_key} or \code{contains}. For a counted string, the query searches counted content, including embedded zero bytes. \code{for (element in source)} evaluates the sequence-producing expression once, then visits its elements. A receiver can supply its \code{values()} projection or the program can select an explicit projection such as \code{entries()}. The lifetime of a borrowed iteration element is governed by its backing collection.
+
+% example sequence-query run
+\begin{lstlisting}
+struct Primes {
+    bool contains(int32 n) { return n == 2 || n == 3; }
+    Vector<int32> values() { return [2, 3]; }
+}
+int32 main() {
+    Primes primes = new Primes();
+    int32 total = 0;
+    for (n in primes) { total = total + n; }
+    if (!(3 in primes)) { return 1; }
+    return total - 5;
+}
+\end{lstlisting}
+
+\chapter{Hashability and Equality}
+Hashing and equality are separate contracts. A record key used by a hashed collection must provide the required hash and equality methods. Values that compare equal must hash equally. Distinct keys may collide. Fields that determine a stored key's equality and hash must stay consistent throughout that key's membership. A container must preserve valid key values even if an implementation uses special values in its private metadata.
+
+% example record-key run
+\begin{lstlisting}
+struct Key : Protocols(Copyable<Key>, Hashable, Equalable) {
+    int32 id;
+    uintptr hash() { return hash_value(this.id); }
+    bool equals(auto other) { return this.id == other.id; }
+    Key deepCopy() {
+        Key k = new Key();
+        k.id = this.id;
+        return k;
+    }
+}
+int32 main() {
+    Map<Key,int64> rows = new Map<Key,int64>();
+    Key k = new Key();
+    k.id = 12;
+    rows.put(k, 42);
+    return cast<int32>(rows.get(k)) - 42;
+}
+\end{lstlisting}
+A string's content hash includes its length and bytes. An integer table can select an integer mixer. Applications must not rely on a particular bucket index, key distribution or portable serialized value of a private table hash. Explicit RapidHash facilities operate on a counted span. Implementation lineage is described in Chapter~16.
+
+\chapter{Native Memory Implementation Boundary}
+\label{chap:native-intrinsic-boundary}
+\section{Trusted native ownership}
+Ordinary Clyth code cannot acquire, forge or free arbitrary native pointers. Compiler-owned \code{intrinsic_struct} declarations and authorized native adapters can carry exclusive native storage as \code{T*} or borrow it as \code{view<T*>}. A trusted ABI contract supplies the acquisition's ownership, failure result and compatible release operation. Pointer spelling alone never supplies a deallocator.
+
+For example, the compiler-owned \code{DMABuffer} binds its acquired address to \code{releaseDMARegion} with \code{intrinsic_OnFree(memory, releaseDMARegion)}. The statically selected release follows the address through transfers and applies once, including after partial construction. Native resource hooks and compiler-managed fields have distinct obligations. This contract also applies to the native cells used in the compiler conformance suite. The example type does not establish real device or DMA availability.
+
+\section{ABI and storage obligations}
+A trusted adapter must preserve alignment, width, bounds, ownership identity and the lifetimes of addresses it gives to other native code. A raw address kept by a foreign library requires a retention contract. A native resource acquired by one API must be released using its compatible release function. Exception and ownership metadata are not a foreign object ABI. Ordinary generated code uses statically selected cleanup without an ownership header, reference-count update or borrower registry.
+
+\paragraph{Owned secret buffers.}
+The native prelude's \code{SecretBytes} owns fixed-size storage. A call to \code{erase()} overwrites its backing bytes. Destruction overwrites the same extent before native deallocation, including cleanup on exceptional exits. The compiler preserves this operation through LLVM optimization. A call to \code{randomize()} fills from the operating system or erases the buffer and signals failure. The buffer can be used again after explicit erasure. Copies a caller made elsewhere, registers and compiler spill slots fall outside the buffer owner's guarantee.
+
+\chapter{Exceptions, Recovery, and Fault Boundaries}
+\section{Exceptions and handler scope}
+An \code{exception} declaration introduces nominal categories and concrete leaf identities. A program raises a leaf with a counted message. Catch clauses are tried in source order. A catch may select a leaf, an ancestor category or the universal \code{Exception}. The bound exception exposes its exact \code{identity} and \code{message}. A shadowed catch may produce a warning. Distinct leaves with equal message text remain distinct exceptions.
+
+Before a handler begins, the compiler discharges initialized owners whose scopes were exited, preserving owners still in scope at the handler. An exceptional edge from a deferred allocation failure follows that same boundary. Handling an exception does not roll back successful earlier transfers or edits.
+% example handler-boundary run
+\begin{lstlisting}
+exception DeviceError { Packet { Truncated } }
+int32 releases = 0;
+struct Guard {
+    void on_free() { releases = releases + 1; }
+}
+void decode() {
+    Guard g = new Guard();
+    raise DeviceError.Packet.Truncated("short packet");
+}
+int32 main() {
+    Vector<int32> outer = [42];
+    try { decode(); }
+    catch (DeviceError.Packet e) {
+        if (e.message != "short packet" || releases != 1) {
+            return 1;
+        }
+        return outer[0] - 42;
+    }
+    return 2;
+}
+\end{lstlisting}
+\section{Runtime and foreign failures}
+The prelude declares the built-in runtime exception family. A checked native or library operation can report a failure through the Clyth failure boundary. A recoverable source-level exception does not unwind through arbitrary C frames. Native adapters must translate foreign error returns deliberately. A physical access violation, a corrupted native address and an operating-system signal have no general mapping to a catchable Clyth exception. SIGINT and SIGTERM can be observed through the signal-aware native facilities. A worker's uncaught Clyth exception is transported through its completion handle (Chapter~13).
+\chapter{Source Modules and Optional Package Distribution}
+\section{Source units and explicit bindings}
+Use a source file for a single-unit program or a directory containing \code{sources.txt} for a multi-file program. The manifest lists one relative \code{.clyth} path per line in compilation order. Files must resolve inside the directory; duplicate entries are invalid. An import uses the module's unquoted identifier. Supplying an archive binding and importing its declarations are separate operations. A quoted filename is not an import in the public compiler.
+
+A separately built \code{.cmod} carries the checked source interface and native object. Importing compilation can instantiate generic types from this interface. Concrete external functions are linked from the module object. The public driver checks the module name, target/compiler contract, payload integrity and dependency bindings. An archive accepted by these checks remains trusted native input; a content digest alone does not establish its publisher's identity.
+
+\section{Offline two-unit example}
+Save the first listing as \code{scale.clyth} and the second as \code{client.clyth} in the same working directory.
+% example scale module
+\begin{lstlisting}
+int32 twice(int32 n) { return n * 2; }
+\end{lstlisting}
+% example scale-client client:scale
+\begin{lstlisting}
+import scale
+int32 main() { return twice(21) - 42; }
+\end{lstlisting}
+\begin{lstlisting}[language={}]
+clythc build-module scale.clyth --name scale -o scale.cmod
+clythc build client.clyth --module scale=scale.cmod -o client
+./client
+\end{lstlisting}
+Supply transitive archive bindings before modules that depend on them. An optional package tool can provide local source and archives separately. Neither a registry nor network access is required for these commands. Keep generated \code{.licenses.json} companions with distributed outputs.
+
+\chapter{Build and Distribution}
+\section{The public compiler}
+The public entry point selects a content-addressed SDK with a native frontend, driver, trusted prelude and native linker inputs. On x86-64 Linux it uses the pinned toolchain, musl and mimalloc. The driver requires Bash, Python and system utilities.
+
+\begin{lstlisting}[language={}]
+clythc --metadata
+clythc check app.clyth --diagnostic-format text
+clythc build app.clyth -o app --emit-llvm app.ll
+./app
+\end{lstlisting}
+The standalone compiler install and removal scripts in the source checkout default to the user's \code{.local} directory. Supply the same \code{PREFIX} to both scripts when choosing another directory. Generate all distribution formats from the qualified SDK:
+\begin{lstlisting}[language={}]
+./scripts/package-lsp.sh
+python3 -B scripts/package-release.py
+cd dist/artifacts/1.0.0-5
+sha256sum -c SHA256SUMS
+\end{lstlisting}
+After extraction run \path{clyth-1.0.0/bin/clythc}. System packages install the compiler, LSP, CDB and clythp under \path{/usr/bin/}. CDB includes its private musl display stack and fonts. Its recording module is installed under \path{/usr/share/clyth/modules/}. From a portable SDK, use the same paths relative to the extracted prefix. Use \code{apt install ./FILE.deb} or \code{dnf install ./FILE.rpm} to install or upgrade and \code{apt remove clyth} or \code{dnf remove clyth} to remove.
+
+The standard library includes collections, strings, sorting, hashing, JSON, files, basic networking and Clythroutines. Official H2O, HTTP, GUI, graphics, cryptography, TLS and serial packages have independent source releases. clythp retains a private authenticated HTTPS transport. The experimental native TLS preview supports TLS 1.3 with bounded certificate-path validation. A local administrator may require a concrete certificate policy and provision signed direct revocation lists. The SDK package client retains its qualified OpenSSL transport. The independent \code{raycore} source package provides CPU geometry, raster, bitmap-font and control operations. The CDB workbench retains its window-system presenter.
+
+The separate source registry carries versioned sources and original notices. Its index can name independent HTTPS release assets. A trusted exact lock and its source and notice objects support offline installations. The SDK builds those sources with explicit local module bindings.
+
+\section{Diagnostics and language server}
+Diagnostics carry a code, severity, message and primary range. Additional locations, hints and suggested edits explain the error. JSON uses zero-based half-open UTF-16 ranges. Terminal positions are one-based, with excerpts indented beneath their locations. Creating an independent copy can change which object receives mutations. Such suggestions disclose that effect.
+
+By default \code{clythc check} prints JSON and successful ordinary compilation is quiet. The driver accepts \code{--warnings-as-errors}, \code{--disable-warning CODE} and \code{--optimization-remarks}. Remarks describe observed decisions, such as descriptor placement or validated probe reuse. The stdio language server requests the same compiler records for unsaved project buffers. It supplies its own symbol-based navigation, completion and signatures. Diagnostic recovery can report several unmatched delimiters; many semantic errors end the current check.
+
+\chapter{Debugging Tooling Boundary}
+Source positions in diagnostic output connect an error to an input file. Emitted LLVM and native executables allow inspection of generated operations. In particular, \code{--emit-llvm} alongside \code{build} saves the application's LLVM while building its executable. The release link uses stripped optimized code. A diagnostic source span alone is insufficient to reconstruct a full machine-to-source debugger map.
+
+Source breakpoints require executable debug information, symbol/line maps, and native process control. Semantic replay requires recorded state, events and inputs plus a way to reproduce or restore them. These capabilities have separate requirements. Inspecting the compiler's source traces does not establish backwards machine execution or a debugger's ability to reproduce external I/O, scheduling or device state. The optional CDB tool supports explicit semantic capture in native Clyth applications. An instrumented program can stop at a registered source line and accept a step or continue command. Recorded events name a logical thread and frame and can describe owners, loans, transfers, destruction, inputs or user-selected bytes. Backward navigation inspects the recorded observations. It neither rewinds machine instructions nor fabricates unrecorded values.
+
+CDB can revisit recorded locals and object history. On deterministic re-execution, it checks the preceding event prefix and the identity and order of recorded input sites. Editing a selected input produces an independent trace. The fingerprint example records counted file contents, computes SHA-256 and records the acquisition, borrow, transfer and destruction of its hash context. Exact replay works after deleting the input file. A changed input yields a new digest.
+
+The optional GDB bridge adds probes to a separate debug companion built with the production SDK. It records each selected native function's entry and return, statement stops and selected integer storage words. Calls on different threads and recursive calls receive distinct frame identities. The CLI and GUI can inspect a caller's last observed locals, step over a call or revisit an earlier observation. Ownership events still require application instrumentation. External effects and native scheduling need their own capture contract. The \code{cdb-desktop} launcher opens a recording with its source, breakpoints, ownership history, locals, stack, threads and timeline. Recorded events can be revisited in either direction. To replay or branch in the workbench, explicitly supply a compatible recorder and an unused destination for a branch. Live native process control remains available through the separate GDB bridge.
+
+\chapter{Compiler Pipeline}
+\label{chap:pipeline}
+\section{Production input and typed operations}
+The public driver prepares framed source units, explicit imports and the trusted prelude. The self-hosted frontend scans tokens, collects imports and specializes concrete declarations. It inventories functions and records, binds constructors and verifies layout/result contracts, then prepares representation-specific information and compiles function bodies. A compilation error can stop this process before LLVM is emitted.
+
+\emph{Core IR} denotes the compiler's typed operations, values, control flow and associated facts. \emph{Kite} is the engine that constructs, checks and optimizes them. The release interleaves these activities and LLVM emission. In particular its scalar instruction queue is local to a basic block; it is not an entire-program optimizing graph serialized between a series of mandatory standalone passes. The queue tracks typed SSA values and known constants. Memory effects, calls and block boundaries constrain reuse and flush pending computations.
+
+\section{LAEC-OG and exceptional cleanup}
+LAEC-OG (Lifetime-Aware Entanglement \& Cleanup --- Ownership Graph) verifies source-level creation, independent copy, transfer, view origin, escape and invalidation against the native operations being emitted. Concrete ownership contracts establish where an obligation starts or moves. Cleanup code reflects lexical scopes, initialized children, transfer commit and the active handler. Calls can require separate normal and exceptional continuations. Failure propagation is part of the generated program; the compiler's proof structures need not accompany a deployed application.
+
+At a Clythroutine boundary, Kite additionally validates worker effects and arguments, retained loans and the sole handle's completion. The generated code provides native pthread operations and worker completion storage (Chapter~\ref{chap:concurrency}). Ordinary native synchronization, failure status and allocator metadata are legitimate implementation mechanisms and are distinct from runtime ownership tracking.
+
+\section{Conditions for optimization}
+\begin{description}
+\item[Placement and copying.] Site-specific lifetime and use checks may permit frame placement, direct initialization of a result, or elision of a redundant argument snapshot. A custom copy with observable effects still executes where its contract requires it.
+\item[Range and backing.] A bounded index can reuse a checked extent only while the backing and extent remain valid. A call that might mutate or reallocate storage ends such a proof. Compatible literal rows with unobservable identity can lower to constant byte addresses.
+\item[Effects and lookup reuse.] An earlier probe can be reused across intervening operations if the table, key, validated result, evaluation order and required effects are preserved. The missing-value computation remains conditional. Unknown calls and changes to key equality or hashing can prevent fusion.
+\item[Construction locality.] Selected independent managed Map copies can use a compact physical payload arrangement where proven use and traversal warrant it. Logical enumeration order, individual ownership and cleanup survive. Ineligible sites keep the ordinary construction.
+\item[Native lowering.] Eligible byte comparisons and grouped metadata probes can use portable LLVM vector operations; concrete instances can use specialized calls, register results or native memory movement. LLVM performs further optimization at the qualified release settings.
+\end{description}
+A failed optimization proof normally retains the fully checked operation. When the missing proof concerns source safety itself, the compiler rejects the operation. Performance decisions are visible selectively through opt-in remarks; they do not establish a universal storage layout or instruction count.
+
+\chapter{Module Architecture and Native Standard Library}
+\section{Collections}
+\code{array<T>} has a fixed extent, which can be given at construction. \code{Vector<T>} is growable; the scalar representation can be contiguous and managed elements can use stable owned backing plus a relocatable directory. \code{List<T>} is a doubly linked list. Its positional operations can traverse nodes. \code{Map<K,V>} and \code{Set<T>} are unordered hashed collections. Supported APIs and element layouts depend on the concrete types. An iterator or view has only the survival guarantees of its operation and referent. Iteration order is unsuitable as a persistent sort key.
+
+Use \code{put} to insert or replace scalar values. Managed records can use \code{putCopy}. \code{contains_key} distinguishes a missing key from a stored default. For typed values that supply a default, \code{get} can return that default on a miss. Retrieving an owning copy must preserve independent mutation. Key snapshots, transfer and erasure similarly retain the concrete key/value ownership contracts.
+% example collection-lookup run
+\begin{lstlisting}
+int32 main() {
+    Map<string,string> rows = new Map<string,string>();
+    rows.put("a\0b", "old");
+    rows.put("a\0b", "new");
+    string detached = rows.get("a\0b");
+    detached[0] = 'N';
+    if (rows.size() != 1 || !("a\0b" in rows)) { return 1; }
+    if (rows.get("a\0b") != "new") { return 2; }
+    return 0;
+}
+\end{lstlisting}
+\section{Sorting, counted strings and memory}
+The release offers signed \code{int32} sorting and stable comparison sorting. An indirect stable order can be computed before committing a permutation of owned elements; a failing comparison must not duplicate ownership or leave partly committed reordering. Scalar element movement and managed element transfer can use different physical operations.
+% example sort-int32 run
+\begin{lstlisting}
+int32 main() {
+    array<int32> values = [7, -2, 7, 0];
+    sortInt32<array<int32>>(values);
+    if (values[0] != -2 || values[1] != 0) { return 1; }
+    if (values[2] != 7 || values[3] != 7) { return 2; }
+    return 0;
+}
+\end{lstlisting}
+A public \code{string} owns counted bytes. Copy, concatenation and owning slices have independent-value semantics. Accessing an element or comparing a window can operate on existing storage. Short lexical copies can use inline backing when the optimizer proves placement safe. The public ABI does not require a 22-byte inline string in every field, return value or container slot. Counted search accepts embedded zeros; an ASCII transformation such as \code{lowercase()} is not Unicode normalization.
+
+\section{Native JSON and I/O}
+The standard JSON codec is supplied implicitly. \code{JSON.parse(text)} returns a \code{JSONModel}; inspect \code{valid()} for malformed input. \code{root()} creates a \code{JSONValue} snapshot. \code{entries()}, \code{values()}, keyed access and \code{write()} operate on the JSON model's public types. The model is independently implemented in Clyth. Its differential test oracle is outside application linkage.
+% example json-query run
+\begin{lstlisting}
+int32 main() {
+    JSONModel model = JSON.parse("{\"items\":[1,2]}");
+    if (!model.valid()) { return 1; }
+    JSONValue root = model.root();
+    int32 count = 0;
+    if ("items" in root) {
+        for (item in root["items"]) { count = count + 1; }
+    }
+    return count - 2;
+}
+\end{lstlisting}
+Counted byte I/O supports embedded zeros. For example, \code{readBytes} and \code{writeBytes} transfer byte vectors. A \code{FileStream} can be explicitly flushed and closed to observe buffered I/O errors. Its cleanup hook disposes of an outstanding stream on native unwind. Optional filesystem, server, threading and HTTP modules use local module archives and explicit native ABI support where required. A package's protocol coverage is independent of the core language.
+
+The optional web framework serves HTTP/1.1 and prior-knowledge HTTP/2. A bounded native TLS 1.3 client can require a negotiated application protocol and validate an RSA leaf through up to four supplied intermediates against a locally configured root. A separate experimental server presents its leaf and an ordered chain of up to four intermediates, verifies a client's Finished message and negotiates HTTP/1.1 or HTTP/2. Its Clyth handshake delegates RSA private-key signing to a dedicated OpenSSL process. The loopback example serves one request per connection. One- and four-process groups served both protocols, with a dedicated signer for each worker. These package profiles and interoperability checks are independent of the language's ownership and concurrency guarantees.
+
+\chapter{Concurrency and Parallel Execution}
+\label{chap:concurrency}
+\section{Launch, handle and join}
+Declare a typed worker with \code{clythroutine name(parameters) -> result}. A \code{run} expression evaluates arguments and launches a native pthread. A \code{Routine<R>} handle owns the completion obligation. Its owner can transfer that obligation. An explicit \code{join()} waits and consumes it exactly once. A successful join returns the declared result, which may be an owned object. Leaving a scope with an outstanding handle joins it and cleans up any unclaimed result. A worker may finish before the join.
+
+Kite checks the release-specific argument/result layouts and effects before lowering a launch. Scalar and counted values and supported self-contained owned values can cross this boundary. Arguments staged for a failed launch are cleaned up according to their ownership and point of commitment. The frame must keep its inputs live for the worker and keep a successful result or failure available to the joiner.
+
+% example joined-loan run
+\begin{lstlisting}
+clythroutine answer(view<Vector<int32>> out) -> void {
+    out[0] = 42;
+}
+int32 main() {
+    Vector<int32> result = [0];
+    if (result.size() == 1) {
+        Routine<void> worker = run answer(result);
+    }
+    return result[0] - 42;
+}
+\end{lstlisting}
+The worker holds a loan of \code{result}. The scope exit joins that worker before the outer read. The release can admit named dense owners and certain plain records for such loans. An access that may race before join, an escaped borrow, mutable global state or an opaque worker effect can prevent admission. Distinct names or worker IDs alone do not establish disjoint storage. The compiler does not insert a scheduler or a lock to compensate for a missing proof.
+
+\section{Nested execution and replacement}
+A worker may create another worker. A nested routine declaration has its own local environment; arbitrary implicit captures are outside the checked subset. Terminal \code{run as target(args)} replaces the outgoing routine's execution on its current native thread. Staged argument expressions run while their sources are live. Outgoing cleanup joins outstanding children. If that cleanup fails, the staged owners are destroyed and the replacement does not start. A successful replacement forwards its result or exception through the original completion boundary.
+% example terminal-run-as run
+\begin{lstlisting}
+clythroutine finish(int32 x) -> int32 { return x + 2; }
+clythroutine parent(int32 x) -> int32 {
+    Routine<int32> child = run finish(x);
+    run as finish(x + child.join());
+}
+int32 main() {
+    Routine<int32> h = run parent(19);
+    return h.join() - 42;
+}
+\end{lstlisting}
+\section{Worker exceptions and native interoperability}
+A Clyth exception that leaves a worker carries its original nominal identity and counted message to the joiner. It does not unwind directly through the parent thread's machine stack. Both explicit join and a scope-exit join can expose the failure. The parent's catch obeys the same cleanup boundary as a local failure.
+% example worker-exception run
+\begin{lstlisting}
+exception WorkerFault { Stopped }
+clythroutine fail() -> int32 {
+    raise WorkerFault.Stopped("worker");
+}
+int32 main() {
+    try {
+        Routine<int32> h = run fail();
+        return h.join();
+    }
+    catch (WorkerFault.Stopped e) {
+        if (e.message == "worker") { return 0; }
+    }
+    return 1;
+}
+\end{lstlisting}
+\code{PosixThread} offers a separate explicit pthread-facing interface for its supported worker signature. Its completed-state and release methods belong to that type. They do not change the unique completion rule of \code{Routine<R>}. Programs that use the underlying networking or threading layer can continue to use those APIs independently.
+
+In an observed recursive workload, the debugger traced two worker threads and their parent. Joining both workers preserved their program results. The recorded source stops identified distinct invocations even where both workers entered the same function. A debugger stop can change scheduling. Thread identifiers distinguish observations within the recording.
+
+\chapter{C ABI and Native Source Integration}
+\section{Adapter and object boundaries}
+The compiler-owned prelude supplies trusted \code{extern C} interfaces with verified native effects. An ordinary local module cannot create new trusted effects simply by spelling a declaration or naming an intrinsic. The current driver accepts ABI-compatible objects with \code{--link-object}. Linkage supplies native definitions; it does not grant arbitrary source-level native declarations or bypass static ownership checks. Before adopting an external interface, verify argument width, calling convention, symbol ownership, permitted address retention, failure and release behavior.
+
+A native adapter can map file, socket or pthread operations into a typed result or a documented Clyth exception. Its native implementation owns the translation. A C++ dependency would require a C-compatible wrapper and compatible target objects. C++ template layouts, exception propagation and class ABI are outside the public Clyth ABI. The compiler does not compile C or C++ input as Clyth or infer address ownership from a header.
+
+\section{Signals and allocation}
+\code{ProcessControl.watchTermination()} installs the supported signal handling; callers can query \code{stopping()} and reach an ordinary cleanup path. Signal handlers must respect native asynchronous signal constraints. Supported shutdown behavior does not imply that Clyth code may run arbitrary allocation or destruction inside a signal handler.
+
+Musl supplies the Linux C/POSIX ABI and the qualified native link uses mimalloc 3.7.1 for general-purpose allocation in production applications. Preserve allocator/free pairing across native boundaries. A device or foreign library with a specialized release operation retains that contract. There is no source-level allocator selection protocol.
+
+\chapter{Toolchain Providers}
+The Linux SDK pins its Zig toolchain for native LLVM code generation and static linking. The compiler identity, standard-library inputs, target and allocator are checked against the release receipt. An external toolchain's ability to assemble LLVM does not establish identical output or native ABI compatibility. Qualified compiler binaries, optional local modules, and separately distributed editor binaries each have their own platform and dependency requirements.
+
+The public diagnostics and editor server need the same schema and project inputs to agree on errors. The LSP can run as a separate process and invoke the selected compiler to check a file or project, including unsaved buffers. Source jobs that only need Clyth libraries and local archive bindings do not require the Go seed or a package registry.
+
+\chapter{Implementation Provenance and Native Ports}
+\section{Shipped implementations}
+The production containers and counted-string operations are native Clyth implementations with compiler-selected lowering. For \code{Map} and \code{Set}, CC/Verstable contributed payload storage and independent-copy lineage. Boost.Unordered contributed group15 control handling, fingerprint filtering, overflow filtering, probing and applicable erasure techniques. The scalar mixer adapts unordered\_dense with wyhash lineage. Application code does not link the upstream C container libraries.
+
+Dynamic arrays and lists include CC-derived implementation work. STC's short-string representation informed the eligible lexical-copy threshold. The public string ABI, placement and cleanup machinery are independently implemented Clyth. Applicable StringZilla-derived byte and search operations are attributed per component; Kite's alias correction is independent compiler work. RapidHash contributes byte hashing. The production sortable primitive radix and stable indirect comparison sorts are original Clyth. Research ports of other sorting algorithms are outside the production path.
+\section{Licensing and native inputs}
+Original Clyth engineering is licensed under MIT. Linked mimalloc and musl, LLVM/Zig toolchain components and implementation ports retain their respective terms. The software license registry, source headers, \path{THIRD_PARTY_PROVENANCE.md} and complete notices specify the exact pinned revisions and portions incorporated. Generated application and module notice files include applicable notices, including supplied notice companions on native inputs. Authors of additional native components must supply their own required notices. A linked dependency, a translated algorithm, a compiler optimization and a differential test oracle have distinct provenance.
+
+\chapter{Bootstrapping and Reproducibility}
+The Go seed builds using its pinned bootstrap library, independently of products of the self-hosted compiler. It emits the Stage 1 Clyth compiler from the canonical source. Stage 1 builds Stage 2; Stage 2 builds Stage 3 from the same canonical source, production library and native link inputs. The release comparison requires identical Stage 2 and Stage 3 LLVM streams and native compiler bytes. Stage 2 and Stage 3 use the self-hosted frontend.
+\begin{lstlisting}[language={}]
+./build_bootstrapped_binary.sh
+./build_bootstrapped_binary.sh --verify-source-only
+python3 -B scripts/verify-release.py
+\end{lstlisting}
+The isolated source-only check starts without a distribution, caches or historical executables and restricts access to the original workspace. Qualification separately tests ownership and allocation failure, native ABI, editor diagnostics, JSON, package installation and program execution. Rebuilding the compiler proves a reproducible bootstrap; conformance tests establish the particular external behavior exercised. Historical results remain attached to their original release identity.
+
+\end{document}

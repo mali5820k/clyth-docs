@@ -1,0 +1,18 @@
+{
+  "suite-20261207T053010576724Z": {
+    "source": "Operator-supplied hardware settings and desktop system report; supplementary to captured benchmark receipts.",
+    "fields": {
+      "CPU configuration": "Stock clocks, undervolted; 140 W power limit",
+      "CPU topology": "14 cores (6 P-cores + 8 E-cores), 20 threads",
+      "Installed memory": "64 GB DDR5-6000 (6000 MT/s)",
+      "Motherboard": "MSI MPG Z790I Edge WiFi",
+      "Discrete GPU": "AMD Radeon RX 7900 GRE",
+      "Integrated GPU": "Intel UHD Graphics 770",
+      "Desktop": "KDE Plasma 6.8.3 / KWin (Wayland)",
+      "Root filesystem": "ext4",
+      "Clyth SDK": "V1.0.0, packaging revision 7",
+      "Clyth runtime": "musl / mimalloc",
+      "Production linking": "Conventional linking; ThinLTO disabled"
+    }
+  }
+}

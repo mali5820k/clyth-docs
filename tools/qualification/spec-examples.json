@@ -1,0 +1,69 @@
+{
+  "release": "clyth-v1.0.0-a8108d5eac395e72903ef9822e7e73f037fc5fd4537bad28ec881378b03577d7",
+  "examples": {
+    "copy-and-view": {
+      "mode": "run",
+      "sourceSha256": "fe0cc7bf99b9663ed46f9d011fb40de66e5e1c4748ce546aa3537b2d5c4bb752"
+    },
+    "invalidated-view": {
+      "mode": "error:CLY2101",
+      "sourceSha256": "a3a994ef1a902693b0e2af52e935bc1003008d97c2a8db84b2ee74a1b30fb259"
+    },
+    "move-across-directories": {
+      "mode": "run",
+      "sourceSha256": "d5df094e4776cffad3d7549e8f1d3ca874981e59c7da459b0958d5c51790d920"
+    },
+    "integer-contract": {
+      "mode": "run",
+      "sourceSha256": "7834e0bfd8b8fcdb70e55676ee2c81135512f4829b13dde986a91cde765946b0"
+    },
+    "generic-record": {
+      "mode": "run",
+      "sourceSha256": "7aceb87737c1c2c2fd63af3b1c455048a9f78e89aa2db7635938386dfd810de3"
+    },
+    "sequence-query": {
+      "mode": "run",
+      "sourceSha256": "39f875d1d3105c3b2825265a6235b30d674c59ecd91b7f9de7c15bc9e6013108"
+    },
+    "record-key": {
+      "mode": "run",
+      "sourceSha256": "b256c25f787b45dd04cdee34facf5cdd049a03eee3eddedd49e7d37238553e4e"
+    },
+    "handler-boundary": {
+      "mode": "run",
+      "sourceSha256": "67dcdc685c166eed0b45936e1c76061fcfbe8dfd64e9b4b19453d171e61f9fe0"
+    },
+    "scale": {
+      "mode": "module",
+      "sourceSha256": "9808916341b141714d79a331518aae9c072659edd82224a534462220229d5dbb"
+    },
+    "scale-client": {
+      "mode": "client:scale",
+      "sourceSha256": "c367cc617d9164c98ddfbf066d7090035e641887bf6b8eaa6314a8f119e22364"
+    },
+    "collection-lookup": {
+      "mode": "run",
+      "sourceSha256": "d145146edf2abc58db87b2991d4e7009bdfd32c8dce1b1d5a6a4ee49e32ed051"
+    },
+    "sort-int32": {
+      "mode": "run",
+      "sourceSha256": "06d6c077c38976536b8b744f526bab20c4bfa0a6a4171e2d6a7491338800b63e"
+    },
+    "json-query": {
+      "mode": "run",
+      "sourceSha256": "3f84f3ba54f8141b9242de23aac1abf4efe11b26a5e6603ee21692b777640ee9"
+    },
+    "joined-loan": {
+      "mode": "run",
+      "sourceSha256": "12452ea279b9cb584fe98582f492c5d92f0991a753b134e42f2a36c0a9a7212f"
+    },
+    "terminal-run-as": {
+      "mode": "run",
+      "sourceSha256": "83ba5085d6ea5c3a9ebdc7a9772d69cef7e65a2061259fb314bb07412091ae93"
+    },
+    "worker-exception": {
+      "mode": "run",
+      "sourceSha256": "e22bb2e54039259cb38ac2e6f4e1393b6100686ed85f9bda325d5816ff646569"
+    }
+  }
+}

@@ -1,0 +1,1 @@
+{"datasets":["../summary.csv","history.csv"],"history":"../latest.json","schema_version":1,"separate_by":["comparison_group","unit","machine","track","phase"]}

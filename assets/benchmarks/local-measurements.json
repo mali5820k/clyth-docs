@@ -1,0 +1,5617 @@
+{
+  "schemaVersion": 1,
+  "scope": "Local measurements",
+  "timestamp": "2026-11-08T18:14:22.337632+00:00",
+  "settings": {
+    "cpus": [
+      2
+    ],
+    "repetitions": 10,
+    "warmup": 1,
+    "seed": 20261020,
+    "memory_limit_bytes": 8589934592
+  },
+  "environment": {
+    "cpuinfo": "processor\t: 0\nvendor_id\t: GenuineIntel\ncpu family\t: 6\nmodel\t\t: 183\nmodel name\t: 13th Gen Intel(R) Core(TM) i5-13600K\nstepping\t: 1\nmicrocode\t: 0x133\ncpu MHz\t\t: 5100.000\ncache size\t: 24576 KB\nphysical id\t: 0\nsiblings\t: 20\ncore id\t\t: 0\ncpu cores\t: 14\napicid\t\t: 0\ninitial apicid\t: 0\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 32\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt clwb intel_pt sha_ni xsaveopt xsavec xgetbv1 xsaves user_shstk avx_vnni dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp hwp_pkg_req hfi vnmi umip pku ospke waitpkg gfni vaes vpclmulqdq rdpid movdiri movdir64b fsrm md_clear serialize pconfig arch_lbr ibt flush_l1d arch_capabilities\nvmx flags\t: vnmi preemption_timer posted_intr invvpid ept_x_only ept_ad ept_1gb flexpriority apicv tsc_offset vtpr mtf vapic ept vpid unrestricted_guest vapic_reg vid ple shadow_vmcs ept_violation_ve ept_mode_based_exec tsc_scaling usr_wait_pause\nbugs\t\t: spectre_v1 spectre_v2 spec_store_bypass swapgs eibrs_pbrsb rfds bhi spectre_v2_user vmscape\nbogomips\t: 6988.80\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 46 bits physical, 48 bits virtual\npower management:",
+    "kernel": "7.2.9-200.nobara.fc44.x86_64",
+    "topology": [
+      {
+        "logical_cpu": 0,
+        "core": "0",
+        "package": "0",
+        "siblings": "0-1",
+        "core_type": null,
+        "governor": "powersave"
+      },
+      {
+        "logical_cpu": 1,
+        "core": "0",
+        "package": "0",
+        "siblings": "0-1",
+        "core_type": null,
+        "governor": "powersave"
+      },
+      {
+        "logical_cpu": 2,
+        "core": "4",
+        "package": "0",
+        "siblings": "2-3",
+        "core_type": null,
+        "governor": "powersave"
+      },
+      {
+        "logical_cpu": 3,
+        "core": "4",
+        "package": "0",
+        "siblings": "2-3",
+        "core_type": null,
+        "governor": "powersave"
+      },
+      {
+        "logical_cpu": 4,
+        "core": "8",
+        "package": "0",
+        "siblings": "4-5",
+        "core_type": null,
+        "governor": "powersave"
+      },
+      {
+        "logical_cpu": 5,
+        "core": "8",
+        "package": "0",
+        "siblings": "4-5",
+        "core_type": null,
+        "governor": "powersave"
+      },
+      {
+        "logical_cpu": 6,
+        "core": "12",
+        "package": "0",
+        "siblings": "6-7",
+        "core_type": null,
+        "governor": "powersave"
+      },
+      {
+        "logical_cpu": 7,
+        "core": "12",
+        "package": "0",
+        "siblings": "6-7",
+        "core_type": null,
+        "governor": "powersave"
+      },
+      {
+        "logical_cpu": 8,
+        "core": "16",
+        "package": "0",
+        "siblings": "8-9",
+        "core_type": null,
+        "governor": "powersave"
+      },
+      {
+        "logical_cpu": 9,
+        "core": "16",
+        "package": "0",
+        "siblings": "8-9",
+        "core_type": null,
+        "governor": "powersave"
+      },
+      {
+        "logical_cpu": 10,
+        "core": "20",
+        "package": "0",
+        "siblings": "10-11",
+        "core_type": null,
+        "governor": "powersave"
+      },
+      {
+        "logical_cpu": 11,
+        "core": "20",
+        "package": "0",
+        "siblings": "10-11",
+        "core_type": null,
+        "governor": "powersave"
+      },
+      {
+        "logical_cpu": 12,
+        "core": "24",
+        "package": "0",
+        "siblings": "12",
+        "core_type": null,
+        "governor": "powersave"
+      },
+      {
+        "logical_cpu": 13,
+        "core": "25",
+        "package": "0",
+        "siblings": "13",
+        "core_type": null,
+        "governor": "powersave"
+      },
+      {
+        "logical_cpu": 14,
+        "core": "26",
+        "package": "0",
+        "siblings": "14",
+        "core_type": null,
+        "governor": "powersave"
+      },
+      {
+        "logical_cpu": 15,
+        "core": "27",
+        "package": "0",
+        "siblings": "15",
+        "core_type": null,
+        "governor": "powersave"
+      },
+      {
+        "logical_cpu": 16,
+        "core": "28",
+        "package": "0",
+        "siblings": "16",
+        "core_type": null,
+        "governor": "powersave"
+      },
+      {
+        "logical_cpu": 17,
+        "core": "29",
+        "package": "0",
+        "siblings": "17",
+        "core_type": null,
+        "governor": "powersave"
+      },
+      {
+        "logical_cpu": 18,
+        "core": "30",
+        "package": "0",
+        "siblings": "18",
+        "core_type": null,
+        "governor": "powersave"
+      },
+      {
+        "logical_cpu": 19,
+        "core": "31",
+        "package": "0",
+        "siblings": "19",
+        "core_type": null,
+        "governor": "powersave"
+      }
+    ],
+    "cgroup_memory_max": null,
+    "policy": {
+      "core": true,
+      "llvm": "O2",
+      "lto": "off",
+      "mecc": true
+    }
+  },
+  "versions": {
+    "tools": {
+      "clythc": {
+        "version": "Clyth V1.0.0 self-host bootstrap",
+        "sha256": "7fef2923f02a5f4dedf644d868e2a5ace1fbca0b948b92de434871f474bb5738"
+      },
+      "zig": {
+        "version": "0.16.0",
+        "sha256": "2317bbb91798556d9d0f38aabdac23db83f0979b25f767259ae474546724087c"
+      },
+      "bench-kernel": {
+        "version": "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, stripped",
+        "sha256": "f5d8b2a5604e2a6e339f23ade821d49c1c6235511a761f61fe50b6a67b6bb6d2"
+      },
+      "native-control": {
+        "version": "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/native-control: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, stripped",
+        "sha256": "6ed0ee07d71fdfb60bc1e9583a16e99a5e7f2739c735c12d47c55a44f0f1d951"
+      },
+      "comparators/yyjson-c": {
+        "version": "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-c: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, with debug_info, not stripped",
+        "sha256": "dafede82ad116c617adcdc08a96a54aaa12a12f8afc3bae929f5ced0e1a032f0"
+      },
+      "comparators/yyjson-clyth": {
+        "version": "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-clyth: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, stripped",
+        "sha256": "03594e8c6a2253f1769211b0629bbc631f0f3e64bf67ed290182081aa58e16b4"
+      }
+    },
+    "modules": {
+      "module-src/runtime/h2o_tls/src/tls.clyth": "2f2fe46a8a72b716862ecb37a6ae7fa8ff3a4bbb6d0847e1b9beb03a44cf5f34",
+      "module-src/runtime/yyjson_clyth/src/number_tables.clyth": "523f2618543c99ca9757db6d6da70fb7e653ef1ebbf7985db69e0748587bd19c",
+      "module-src/runtime/yyjson_clyth/src/storage.clyth": "2ed711eaf59311df7cd57721d63bac8c1f5e76d222080be56f35af5043d23cd2",
+      "module-src/runtime/yyjson_clyth/src/numbers.clyth": "62ffef557167422c1911c754877193af583814833664b9913819452fdddf6ebb",
+      "module-src/runtime/yyjson_clyth/src/allocators.clyth": "4a6893d0508f7fcc455e733e3e0d02a4614bf9f1840321ea9285aed8f7acdc5d",
+      "module-src/runtime/yyjson_clyth/src/incremental.clyth": "70b54b791f18bdd1de5467f9d7085e602f660be4a65b024d4c9722d0957a9b0e",
+      "module-src/runtime/yyjson_clyth/src/utilities.clyth": "f826f09a7906180038ab87514de8b83db1504631d5bb680f1b860c9da1fec24c",
+      "module-src/runtime/yyjson_clyth/src/yyjson.clyth": "777414b65417a53d166fb2198cc233c99c32b2e8a6b0969e32b6ab0e006a8204",
+      "module-src/runtime/yyjson_clyth/src/mutation_ops.clyth": "1c157995b00f53f227bd5322be16ab83619699b44d56022351639c5e8b2c0122",
+      "module-src/runtime/yyjson_clyth/src/api.clyth": "ae3fed61ad78ad32aae6ea0bcdd5f8ea32c1edbc215e1f0e3d13dd1c5610d40b",
+      "module-src/runtime/yyjson_clyth/src/mutable.clyth": "d9eecd84f60f965ee0870614bfe77bc9b389897d78c47eb1eef3016e89a7b69d",
+      "module-src/runtime/yyjson_clyth/src/options.clyth": "4fd60d26069f3e160ad4634dbb79c9b5596455f6af11b47097fdec6e97a4963f",
+      "module-src/runtime/yyjson_clyth/src/diagnostics.clyth": "055ea717e91813e700ee7c26b5dab40842feab12deac2b9cb2a43ae5d76fd02e",
+      "module-src/runtime/string/src/string.clyth": "db17d11dedd9cff19975f57b7080d86f40188b1147096297c82e3f8ba791168e",
+      "module-src/runtime/h2o_clyth/src/http2_frame.clyth": "edcf9fc3ffef930360d82bf5bd2387b96858045459bfe00a909cca41a9a68104",
+      "module-src/runtime/h2o_clyth/src/http2_priority.clyth": "2fb0b87a8f9e70d54aeb38ffca64f6afc71e23141ec106d4b5c3016bc256ff7a",
+      "module-src/runtime/h2o_clyth/src/pico.clyth": "05d1fc89354563e26a75dff3bec3be6c14586536cbbc8c3ec67ceb65e8c1d69f",
+      "module-src/runtime/h2o_clyth/src/listener.clyth": "951dedfa5e8297caa18d035a64ee68c65362b1b3799cdf2bd40d0d83506b372c",
+      "module-src/runtime/h2o_clyth/src/file_text.clyth": "3b72c1431905937e7b6ec44936db16dbcae621e76cd4afcb69ebfa060948d9a3",
+      "module-src/runtime/h2o_clyth/src/http2_upgrade.clyth": "a25a1a81602b8ec62700fc4139954de462904c1414cc0739da4b01f33109e113",
+      "module-src/runtime/h2o_clyth/src/http2_stream.clyth": "9c59ac57af94a3cbc85f2568417fe0848e8b1d7f102b35b23f194cee2399a1ad",
+      "module-src/runtime/h2o_clyth/src/timerwheel.clyth": "7aeca0b0809347cd954f57b1fcfad59e94493e9df88c665cbf97200318e03305",
+      "module-src/runtime/h2o_clyth/src/mimemap.clyth": "2e1ed1b7f15040708d524fc6a346e7598f67ea94708eb6506f79977f0eb38ad5",
+      "module-src/runtime/h2o_clyth/src/socket.clyth": "1c1e9ce262571568533b8b420fb4c58d095b39718e69c12f72d6b60e689ec24f",
+      "module-src/runtime/h2o_clyth/src/hpack_tables.clyth": "f39500469f1be51a23d08aaada15bb1f7995c16c0fe765cc2601f3c1281447a8",
+      "module-src/runtime/h2o_clyth/src/file_directory.clyth": "5cc6a6ae20d02ef828ffb9962fd5ac1899cdaa11889f3acd45263c4c3c30e275",
+      "module-src/runtime/h2o_clyth/src/config.clyth": "bd254dae0a8642d8eb7d13122b9651e9e8c41b526e6a00c587bf8de7d8c1f834",
+      "module-src/runtime/h2o_clyth/src/file_metadata.clyth": "7c2b78b164530386f8cf255a8f4c972831ccda330057d1053396f40254096c87",
+      "module-src/runtime/h2o_clyth/src/url.clyth": "4277d9144b38605c91bde78a7867bf48acd823e0093805f6cfab6a506f87a2f0",
+      "module-src/runtime/h2o_clyth/src/http2_push.clyth": "dcbbd7e00d2571798e9c6209299397dba32f96c3c19de98d7ea8ba5957fb27ac",
+      "module-src/runtime/h2o_clyth/src/file.clyth": "cef329daa52c2fd97353d322f02985ef2bbdb0a143c889b4daca76195a47fbfe",
+      "module-src/runtime/h2o_clyth/src/http1.clyth": "e34ecf4e8e83c0d51339c93f6240ed2eb432995ec4bb1764ad9d309a5ab0c5cb",
+      "module-src/runtime/h2o_clyth/src/http2_scheduler.clyth": "7a14f8536366217a39c0e9f8def44f795f90bef11903e5b38486a44b87f9fb48",
+      "module-src/runtime/h2o_clyth/src/response.clyth": "05e907d1d26da941982e4e6c83b35edd46d39d1e065b8ba1351b32a6f7e840f9",
+      "module-src/runtime/h2o_clyth/src/chunked.clyth": "ce228390f13e7821f4d822fc8daf508b5cd09862ff6cf5e7a915df15f1273542",
+      "module-src/runtime/h2o_clyth/src/request_cleanup.clyth": "a54382e1cbde885d09b903e77091823283a4a97b81c3b148310538efacdadb79",
+      "module-src/runtime/h2o_clyth/src/mime_defaults.clyth": "e97b02fc21521352b147885b17a48a63de18b1fac16a37fcd5a2b591e37ccf62",
+      "module-src/runtime/h2o_clyth/src/http2_connection.clyth": "ecad66db02c7bf5ec53726bfc3c62c399a925630cf858745a914dc3918eb7855",
+      "module-src/runtime/h2o_clyth/src/request_streaming.clyth": "796b95b5098ba1de62fd78066f0960b06c58379bcf2e9a0d31f0b54fd8d77b7d",
+      "module-src/runtime/h2o_clyth/src/http2_response.clyth": "02f5c2687f8b905171fb264e632c61e4242044406e62230936185f74dec681b3",
+      "module-src/runtime/h2o_clyth/src/hpack.clyth": "dc35102e3773d8b0421f1afb672d2b23007bdef5bbc349bfa0e8d4248ed71b35",
+      "module-src/runtime/h2o_clyth/src/buffer.clyth": "4662368cc2fb58c315ba7e73003b7b0d444302bd8c53c8a58742d1d4c94de13b",
+      "module-src/runtime/h2o_clyth/src/hpack_block.clyth": "6d4635cdd0627b497e8dff0342b07f630bf24099d1c9618d28b9520cf228b13a",
+      "module-src/runtime/h2o_clyth/src/hpack_encode.clyth": "2d27f6bd1aef5aaf6aba8a50530773838d42f3a978644e27b9663cb15565bacd",
+      "module-src/runtime/raylib_clyth/src/shapes.clyth": "03d9e50f4239920f23f7b34670edb191b7606b38443b55e5a663be1d096d8ecf",
+      "module-src/runtime/raylib_clyth/src/input.clyth": "802b5825627f5a1074834c6f08c76e959208514b4f780d6087d118099454e819",
+      "module-src/runtime/json/src/json.clyth": "298bdc01adc9419e2069411d90fd5affea7ad7714bfc374eb840536e805a42fb",
+      "module-src/runtime/collections/src/list.clyth": "4eb1ef7d8c8ca09fed09d76876cb7443a17a588f769221e9c26c57efa2795744",
+      "module-src/runtime/collections/src/set.clyth": "8fbef0c6d3f4d292d01b029523a930504a0028e490d7adf907bdd3b186d5d272",
+      "module-src/runtime/collections/src/map.clyth": "cd9ba40d8c763e57d645374b13a0b49a2a0f398fa3933bf55c8723337d7fb537",
+      "module-src/runtime/process/src/process.clyth": "b84c3eab16ef57104a244638fcd535ae9cea6de744259211c85f50f3258a7cb3",
+      "module-src/runtime/concurrency/src/concurrency.clyth": "6a66576d85521b4bf649f2f9463c71defced84ad836baae3d736fbb1619a61e5",
+      "module-src/runtime/clyth-ui/src/ui.clyth": "35ed42dec5309a0224ae6e25743cd0d4f894a93460c446d5eace3bd326198cc5",
+      "module-src/runtime/hash/src/hash.clyth": "7da099ff510d1f4ae68dd7788456f83d58435387f763840457926d15bfbf6de4",
+      "module-src/runtime/dma/src/dma.clyth": "187d92ce22344c0e9942f40886e36afdb6a331289bc0dd2ffe8a06e0e8074eb3",
+      "module-src/runtime/bootstrap_string/src/string.clyth": "391cfeeaf6cdde1a0fdb37721633cc0368b168350c9b3706e78a69b78a3f1555",
+      "module-src/runtime/file-io/src/file-io.clyth": "c757d45b30c5933dade1068661b72a021bc11fbc9b15a8b9b0f289f4274b4b71"
+    },
+    "comparators": {
+      "yyjson": {
+        "project": "yyjson",
+        "upstream": "https://github.com/ibireme/yyjson",
+        "revision": "8b4a38dc994a110abaec8a400615567bd996105f",
+        "version": "0.12.0",
+        "sha256": {
+          "LICENSE": "45e384d3d52c73cba3a64d6e6c25d47cd738cd8a55c30629e3201046eda62947",
+          "src/yyjson.c": "ac2e9bbb2e2d9149d90878d40506a1d624fa0b33c979a11b61075c54782c6d6a",
+          "src/yyjson.h": "175867c5493a5df648cec566717fa1c29aa2f6096f5f0cf1efad0b65e1f6d7b3",
+          "README.md": "d80f1b4b6d5a8e32af5df5e2cc06fe618db67962c9e1015c5d607c4a105b8259"
+        },
+        "package_version": "0.12.0",
+        "foreign_observer": "disabled: conservative foreign fallback; Core/O2/LTO/MECC unchanged"
+      }
+    }
+  },
+  "labStatus": "PASS",
+  "lab": [
+    {
+      "group": "primitives",
+      "workload": "lcg",
+      "lane": "native-clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "primitives",
+        "lcg",
+        "1000000"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "primitives",
+        "check",
+        "1"
+      ],
+      "status": "PASS",
+      "median": 3.2435335,
+      "min": 3.21206,
+      "max": 3.291534,
+      "samples": [
+        3.242093,
+        3.244962,
+        3.240471,
+        3.222466,
+        3.291534,
+        3.248669,
+        3.21206,
+        3.242105,
+        3.280289,
+        3.245667
+      ],
+      "operations": 1000000,
+      "checksum": 1638534622
+    },
+    {
+      "group": "primitives",
+      "workload": "lcg",
+      "lane": "equivalent-C",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/native-control",
+        "primitives",
+        "lcg",
+        "1000000"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/native-control",
+        "primitives",
+        "check",
+        "1"
+      ],
+      "status": "PASS",
+      "median": 2.8757135,
+      "min": 2.851773,
+      "max": 2.907567,
+      "samples": [
+        2.889507,
+        2.892829,
+        2.852646,
+        2.894027,
+        2.86192,
+        2.907567,
+        2.851773,
+        2.855747,
+        2.854723,
+        2.896288
+      ],
+      "operations": 1000000,
+      "checksum": 1638534622
+    },
+    {
+      "group": "strings",
+      "workload": "find",
+      "lane": "native-clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "strings",
+        "find",
+        "100000"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "strings",
+        "check",
+        "1"
+      ],
+      "status": "PASS",
+      "median": 64.24775500000001,
+      "min": 64.08226,
+      "max": 64.70684,
+      "samples": [
+        64.43737,
+        64.70684,
+        64.34362,
+        64.1316,
+        64.08226,
+        64.16298,
+        64.27549,
+        64.09664,
+        64.22002,
+        64.3899
+      ],
+      "operations": 100000,
+      "checksum": 250000
+    },
+    {
+      "group": "collections",
+      "workload": "list",
+      "lane": "native-clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "collections",
+        "list",
+        "100000"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "collections",
+        "check",
+        "1"
+      ],
+      "status": "PASS",
+      "median": 0.541945,
+      "min": 0.52377,
+      "max": 0.58557,
+      "samples": [
+        0.57139,
+        0.54512,
+        0.58557,
+        0.52377,
+        0.54201,
+        0.53892,
+        0.5433,
+        0.52389,
+        0.52396,
+        0.54188
+      ],
+      "operations": 100000,
+      "checksum": 153095184
+    },
+    {
+      "group": "collections",
+      "workload": "map",
+      "lane": "native-clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "collections",
+        "map",
+        "100000"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "collections",
+        "check",
+        "1"
+      ],
+      "status": "PASS",
+      "median": 73.73172,
+      "min": 72.83565,
+      "max": 76.20833,
+      "samples": [
+        73.02837,
+        73.22706,
+        72.83565,
+        75.98363,
+        73.54295,
+        73.31979,
+        76.20833,
+        75.12579,
+        75.41209,
+        73.92049
+      ],
+      "operations": 100000,
+      "checksum": 153095184
+    },
+    {
+      "group": "collections",
+      "workload": "set",
+      "lane": "native-clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "collections",
+        "set",
+        "100000"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "collections",
+        "check",
+        "1"
+      ],
+      "status": "PASS",
+      "median": 73.801565,
+      "min": 72.71565,
+      "max": 75.79181,
+      "samples": [
+        74.68802,
+        75.79181,
+        72.71565,
+        72.79922,
+        73.2789,
+        74.41029,
+        73.90749,
+        73.63476,
+        74.05989,
+        73.69564
+      ],
+      "operations": 100000,
+      "checksum": 100000
+    },
+    {
+      "group": "hashing",
+      "workload": "i64",
+      "lane": "native-clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "hashing",
+        "i64",
+        "100000"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "hashing",
+        "check",
+        "1"
+      ],
+      "status": "PASS",
+      "median": 1.28179,
+      "min": 1.27541,
+      "max": 1.32566,
+      "samples": [
+        1.28181,
+        1.28182,
+        1.28177,
+        1.2813,
+        1.28218,
+        1.28153,
+        1.27554,
+        1.27541,
+        1.28476,
+        1.32566
+      ],
+      "operations": 100000,
+      "checksum": 8564432316990570617
+    },
+    {
+      "group": "hashing",
+      "workload": "i64",
+      "lane": "equivalent-C",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/native-control",
+        "hashing",
+        "i64",
+        "100000"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/native-control",
+        "hashing",
+        "check",
+        "1"
+      ],
+      "status": "PASS",
+      "median": 1.363395,
+      "min": 1.35705,
+      "max": 1.41408,
+      "samples": [
+        1.41408,
+        1.36363,
+        1.36343,
+        1.3635,
+        1.40935,
+        1.35785,
+        1.35751,
+        1.35705,
+        1.35742,
+        1.36336
+      ],
+      "operations": 100000,
+      "checksum": 8564432316990570617
+    },
+    {
+      "group": "concurrency",
+      "workload": "roundtrip",
+      "lane": "native-clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "concurrency",
+        "roundtrip",
+        "1000"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "concurrency",
+        "check",
+        "1"
+      ],
+      "status": "PASS",
+      "median": 14562.881000000001,
+      "min": 14509.81,
+      "max": 14701.063,
+      "samples": [
+        14530.646,
+        14684.934,
+        14538.135,
+        14587.627,
+        14531.195,
+        14701.063,
+        14635.54,
+        14589.455,
+        14516.018,
+        14509.81
+      ],
+      "operations": 1000,
+      "checksum": 42000
+    },
+    {
+      "group": "file-io",
+      "workload": "cached-write-read",
+      "lane": "native-clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "file-io",
+        "cached-write-read",
+        "100",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/file-io-timed.scratch"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "file-io",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/file-io-check.scratch"
+      ],
+      "status": "PASS",
+      "median": 13138.11,
+      "min": 12734.24,
+      "max": 14410.05,
+      "samples": [
+        13399.51,
+        14410.05,
+        13407.27,
+        13264.42,
+        12792.03,
+        13201.78,
+        12921.27,
+        12997.98,
+        12734.24,
+        13074.44
+      ],
+      "operations": 100,
+      "checksum": 409600
+    },
+    {
+      "group": "json",
+      "workload": "tiny-config-parse",
+      "lane": "native-clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "json",
+        "parse",
+        "200",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/tiny-config.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "json",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/tiny-config.json"
+      ],
+      "status": "PASS",
+      "median": 4074.35,
+      "min": 4011.28,
+      "max": 4681.645,
+      "samples": [
+        4119.54,
+        4041.745,
+        4422.275,
+        4067.77,
+        4080.93,
+        4082.92,
+        4065.575,
+        4041.0,
+        4681.645,
+        4011.28
+      ],
+      "operations": 200,
+      "checksum": 1000
+    },
+    {
+      "group": "json",
+      "workload": "tiny-config-parse",
+      "lane": "yyjson-C",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-c",
+        "parse",
+        "200",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/tiny-config.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-c",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/tiny-config.json"
+      ],
+      "status": "PASS",
+      "median": 73.6925,
+      "min": 71.015,
+      "max": 86.0,
+      "samples": [
+        73.665,
+        73.72,
+        72.91,
+        77.11,
+        71.48,
+        86.0,
+        71.015,
+        73.99,
+        72.43,
+        76.21
+      ],
+      "operations": 200,
+      "checksum": 1400
+    },
+    {
+      "group": "json",
+      "workload": "tiny-config-parse",
+      "lane": "yyjson-Clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-clyth",
+        "parse",
+        "200",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/tiny-config.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-clyth",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/tiny-config.json"
+      ],
+      "status": "PASS",
+      "median": 69.7825,
+      "min": 68.46,
+      "max": 91.63,
+      "samples": [
+        73.02,
+        69.655,
+        78.48,
+        69.91,
+        68.46,
+        69.125,
+        69.135,
+        76.48,
+        91.63,
+        68.74
+      ],
+      "operations": 200,
+      "checksum": 1400
+    },
+    {
+      "group": "json",
+      "workload": "tiny-config-stringify",
+      "lane": "native-clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "json",
+        "stringify",
+        "200",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/tiny-config.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "json",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/tiny-config.json"
+      ],
+      "status": "PASS",
+      "median": 7065.425,
+      "min": 7004.095,
+      "max": 7565.535,
+      "samples": [
+        7047.235,
+        7004.095,
+        7083.205,
+        7076.415,
+        7053.86,
+        7565.535,
+        7067.925,
+        7051.11,
+        7062.925,
+        7427.6
+      ],
+      "operations": 200,
+      "checksum": 8600
+    },
+    {
+      "group": "json",
+      "workload": "tiny-config-stringify",
+      "lane": "yyjson-C",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-c",
+        "stringify",
+        "200",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/tiny-config.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-c",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/tiny-config.json"
+      ],
+      "status": "PASS",
+      "median": 33.375,
+      "min": 30.775,
+      "max": 39.595,
+      "samples": [
+        37.24,
+        33.425,
+        34.665,
+        33.325,
+        31.18,
+        39.595,
+        30.775,
+        31.855,
+        32.575,
+        37.09
+      ],
+      "operations": 200,
+      "checksum": 8600
+    },
+    {
+      "group": "json",
+      "workload": "tiny-config-stringify",
+      "lane": "yyjson-Clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-clyth",
+        "stringify",
+        "200",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/tiny-config.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-clyth",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/tiny-config.json"
+      ],
+      "status": "PASS",
+      "median": 38.042500000000004,
+      "min": 35.25,
+      "max": 40.255,
+      "samples": [
+        38.415,
+        39.0,
+        35.74,
+        35.25,
+        38.745,
+        37.67,
+        36.605,
+        36.785,
+        40.255,
+        38.72
+      ],
+      "operations": 200,
+      "checksum": 8600
+    },
+    {
+      "group": "json",
+      "workload": "tiny-config-traverse",
+      "lane": "native-clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "json",
+        "traverse",
+        "200",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/tiny-config.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "json",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/tiny-config.json"
+      ],
+      "status": "PASS",
+      "median": 17.200000000000003,
+      "min": 16.77,
+      "max": 18.26,
+      "samples": [
+        17.225,
+        17.175,
+        16.88,
+        16.97,
+        17.225,
+        17.26,
+        18.26,
+        17.685,
+        16.77,
+        17.115
+      ],
+      "operations": 200,
+      "checksum": 800
+    },
+    {
+      "group": "json",
+      "workload": "tiny-config-traverse",
+      "lane": "yyjson-C",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-c",
+        "traverse",
+        "200",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/tiny-config.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-c",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/tiny-config.json"
+      ],
+      "status": "PASS",
+      "median": 9.7075,
+      "min": 9.32,
+      "max": 10.825,
+      "samples": [
+        9.695,
+        10.16,
+        9.66,
+        10.6,
+        9.32,
+        9.665,
+        9.53,
+        10.16,
+        9.72,
+        10.825
+      ],
+      "operations": 200,
+      "checksum": 800
+    },
+    {
+      "group": "json",
+      "workload": "tiny-config-traverse",
+      "lane": "yyjson-Clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-clyth",
+        "traverse",
+        "200",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/tiny-config.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-clyth",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/tiny-config.json"
+      ],
+      "status": "PASS",
+      "median": 9.1675,
+      "min": 8.87,
+      "max": 9.46,
+      "samples": [
+        8.98,
+        8.87,
+        9.18,
+        9.43,
+        9.21,
+        9.21,
+        9.05,
+        9.46,
+        9.125,
+        9.155
+      ],
+      "operations": 200,
+      "checksum": 800
+    },
+    {
+      "group": "json",
+      "workload": "tiny-config-stream-4096",
+      "lane": "native-clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "stream",
+        "stream",
+        "200",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/tiny-config.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "stream",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/tiny-config.json"
+      ],
+      "status": "PASS",
+      "median": 10415.0325,
+      "min": 10321.185,
+      "max": 10843.38,
+      "samples": [
+        10342.875,
+        10843.38,
+        10534.5,
+        10502.21,
+        10321.185,
+        10340.42,
+        10586.02,
+        10452.39,
+        10377.675,
+        10358.16
+      ],
+      "operations": 200,
+      "checksum": 1000
+    },
+    {
+      "group": "json",
+      "workload": "rest-parse",
+      "lane": "native-clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "json",
+        "parse",
+        "38",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/rest.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "json",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/rest.json"
+      ],
+      "status": "PASS",
+      "median": 96520.06578947368,
+      "min": 94799.42105263157,
+      "max": 98390.21052631579,
+      "samples": [
+        96375.68421052632,
+        96005.26315789473,
+        97129.92105263157,
+        98390.21052631579,
+        97662.02631578948,
+        97416.23684210527,
+        96664.44736842105,
+        94848.47368421052,
+        95577.73684210527,
+        94799.42105263157
+      ],
+      "operations": 38,
+      "checksum": 190
+    },
+    {
+      "group": "json",
+      "workload": "rest-parse",
+      "lane": "yyjson-C",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-c",
+        "parse",
+        "38",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/rest.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-c",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/rest.json"
+      ],
+      "status": "PASS",
+      "median": 2401.342105263158,
+      "min": 2279.2105263157896,
+      "max": 2555.3684210526317,
+      "samples": [
+        2345.1315789473683,
+        2426.7894736842104,
+        2284.7894736842104,
+        2430.0,
+        2555.3684210526317,
+        2279.2105263157896,
+        2468.657894736842,
+        2377.1315789473683,
+        2425.5526315789475,
+        2330.6052631578946
+      ],
+      "operations": 38,
+      "checksum": 266
+    },
+    {
+      "group": "json",
+      "workload": "rest-parse",
+      "lane": "yyjson-Clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-clyth",
+        "parse",
+        "38",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/rest.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-clyth",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/rest.json"
+      ],
+      "status": "PASS",
+      "median": 2281.394736842105,
+      "min": 2201.342105263158,
+      "max": 4016.6315789473683,
+      "samples": [
+        2234.0263157894738,
+        2441.5526315789475,
+        2350.4736842105262,
+        2201.342105263158,
+        4016.6315789473683,
+        2214.3947368421054,
+        2218.7368421052633,
+        2343.1315789473683,
+        2258.657894736842,
+        2304.1315789473683
+      ],
+      "operations": 38,
+      "checksum": 266
+    },
+    {
+      "group": "json",
+      "workload": "rest-stringify",
+      "lane": "native-clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "json",
+        "stringify",
+        "38",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/rest.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "json",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/rest.json"
+      ],
+      "status": "PASS",
+      "median": 357767.14473684214,
+      "min": 356307.63157894736,
+      "max": 361975.4736842105,
+      "samples": [
+        357931.63157894736,
+        357939.3947368421,
+        356307.63157894736,
+        357219.3157894737,
+        357167.36842105264,
+        357030.9736842105,
+        359974.34210526315,
+        361975.4736842105,
+        357602.65789473685,
+        358136.0263157895
+      ],
+      "operations": 38,
+      "checksum": 99218
+    },
+    {
+      "group": "json",
+      "workload": "rest-stringify",
+      "lane": "yyjson-C",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-c",
+        "stringify",
+        "38",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/rest.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-c",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/rest.json"
+      ],
+      "status": "PASS",
+      "median": 974.7368421052631,
+      "min": 943.6052631578947,
+      "max": 1154.7105263157894,
+      "samples": [
+        1112.3684210526317,
+        964.2105263157895,
+        987.6315789473684,
+        998.1052631578947,
+        969.5263157894736,
+        1154.7105263157894,
+        964.8421052631579,
+        979.9473684210526,
+        943.6052631578947,
+        963.6842105263158
+      ],
+      "operations": 38,
+      "checksum": 99218
+    },
+    {
+      "group": "json",
+      "workload": "rest-stringify",
+      "lane": "yyjson-Clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-clyth",
+        "stringify",
+        "38",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/rest.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-clyth",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/rest.json"
+      ],
+      "status": "PASS",
+      "median": 1116.7105263157896,
+      "min": 1078.1052631578948,
+      "max": 1139.4473684210527,
+      "samples": [
+        1103.421052631579,
+        1121.0,
+        1100.5,
+        1115.5526315789473,
+        1118.7105263157894,
+        1107.3947368421052,
+        1133.7894736842106,
+        1139.4473684210527,
+        1078.1052631578948,
+        1117.8684210526317
+      ],
+      "operations": 38,
+      "checksum": 99218
+    },
+    {
+      "group": "json",
+      "workload": "rest-traverse",
+      "lane": "native-clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "json",
+        "traverse",
+        "38",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/rest.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "json",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/rest.json"
+      ],
+      "status": "PASS",
+      "median": 209.23684210526315,
+      "min": 205.28947368421052,
+      "max": 211.73684210526315,
+      "samples": [
+        209.28947368421052,
+        205.6578947368421,
+        211.73684210526315,
+        210.52631578947367,
+        206.6315789473684,
+        208.26315789473685,
+        209.81578947368422,
+        209.18421052631578,
+        205.28947368421052,
+        209.78947368421052
+      ],
+      "operations": 38,
+      "checksum": 10716
+    },
+    {
+      "group": "json",
+      "workload": "rest-traverse",
+      "lane": "yyjson-C",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-c",
+        "traverse",
+        "38",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/rest.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-c",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/rest.json"
+      ],
+      "status": "PASS",
+      "median": 525.3815789473684,
+      "min": 492.94736842105266,
+      "max": 544.1052631578947,
+      "samples": [
+        509.7894736842105,
+        499.89473684210526,
+        492.94736842105266,
+        531.2894736842105,
+        526.7894736842105,
+        538.8157894736842,
+        523.9736842105264,
+        544.1052631578947,
+        507.2368421052632,
+        530.3157894736842
+      ],
+      "operations": 38,
+      "checksum": 10716
+    },
+    {
+      "group": "json",
+      "workload": "rest-traverse",
+      "lane": "yyjson-Clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-clyth",
+        "traverse",
+        "38",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/rest.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-clyth",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/rest.json"
+      ],
+      "status": "PASS",
+      "median": 568.7368421052631,
+      "min": 542.421052631579,
+      "max": 641.7105263157895,
+      "samples": [
+        548.8157894736842,
+        542.421052631579,
+        573.078947368421,
+        580.1578947368421,
+        641.7105263157895,
+        543.5526315789474,
+        574.9473684210526,
+        566.6578947368421,
+        565.5263157894736,
+        570.8157894736842
+      ],
+      "operations": 38,
+      "checksum": 10716
+    },
+    {
+      "group": "json",
+      "workload": "rest-stream-4096",
+      "lane": "native-clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "stream",
+        "stream",
+        "38",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/rest.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "stream",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/rest.json"
+      ],
+      "status": "PASS",
+      "median": 274135.97368421056,
+      "min": 272953.44736842107,
+      "max": 276129.8157894737,
+      "samples": [
+        274117.5,
+        274938.7894736842,
+        274154.44736842107,
+        273657.2631578947,
+        276129.8157894737,
+        275900.4210526316,
+        274709.15789473685,
+        273137.63157894736,
+        273340.5263157895,
+        272953.44736842107
+      ],
+      "operations": 38,
+      "checksum": 190
+    },
+    {
+      "group": "json",
+      "workload": "string-heavy-parse",
+      "lane": "native-clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "json",
+        "parse",
+        "10",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/string-heavy.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "json",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/string-heavy.json"
+      ],
+      "status": "PASS",
+      "median": 30186.85,
+      "min": 29437.0,
+      "max": 36077.6,
+      "samples": [
+        29954.7,
+        29437.0,
+        30578.8,
+        29981.4,
+        30392.3,
+        29971.7,
+        34251.8,
+        30597.2,
+        29464.6,
+        36077.6
+      ],
+      "operations": 10,
+      "checksum": 40
+    },
+    {
+      "group": "json",
+      "workload": "string-heavy-parse",
+      "lane": "yyjson-C",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-c",
+        "parse",
+        "10",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/string-heavy.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-c",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/string-heavy.json"
+      ],
+      "status": "PASS",
+      "median": 2127.05,
+      "min": 2084.3,
+      "max": 2192.5,
+      "samples": [
+        2182.4,
+        2192.5,
+        2134.6,
+        2119.5,
+        2084.3,
+        2140.4,
+        2096.0,
+        2104.1,
+        2103.5,
+        2139.5
+      ],
+      "operations": 10,
+      "checksum": 60
+    },
+    {
+      "group": "json",
+      "workload": "string-heavy-parse",
+      "lane": "yyjson-Clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-clyth",
+        "parse",
+        "10",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/string-heavy.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-clyth",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/string-heavy.json"
+      ],
+      "status": "PASS",
+      "median": 2474.3,
+      "min": 2441.2,
+      "max": 2538.5,
+      "samples": [
+        2441.2,
+        2538.5,
+        2493.8,
+        2449.9,
+        2454.8,
+        2442.3,
+        2527.1,
+        2511.1,
+        2523.0,
+        2450.4
+      ],
+      "operations": 10,
+      "checksum": 60
+    },
+    {
+      "group": "json",
+      "workload": "string-heavy-stringify",
+      "lane": "native-clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "json",
+        "stringify",
+        "10",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/string-heavy.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "json",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/string-heavy.json"
+      ],
+      "status": "PASS",
+      "median": 1820.55,
+      "min": 1780.8,
+      "max": 1928.1,
+      "samples": [
+        1928.1,
+        1856.0,
+        1817.3,
+        1780.8,
+        1823.8,
+        1812.9,
+        1827.7,
+        1842.8,
+        1809.5,
+        1807.2
+      ],
+      "operations": 10,
+      "checksum": 92710
+    },
+    {
+      "group": "json",
+      "workload": "string-heavy-stringify",
+      "lane": "yyjson-C",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-c",
+        "stringify",
+        "10",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/string-heavy.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-c",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/string-heavy.json"
+      ],
+      "status": "PASS",
+      "median": 3012.8999999999996,
+      "min": 2754.2,
+      "max": 3126.5,
+      "samples": [
+        3016.1,
+        3126.5,
+        3021.2,
+        2754.2,
+        3009.7,
+        2970.4,
+        2853.7,
+        2858.1,
+        3070.6,
+        3057.1
+      ],
+      "operations": 10,
+      "checksum": 92710
+    },
+    {
+      "group": "json",
+      "workload": "string-heavy-stringify",
+      "lane": "yyjson-Clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-clyth",
+        "stringify",
+        "10",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/string-heavy.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-clyth",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/string-heavy.json"
+      ],
+      "status": "PASS",
+      "median": 3354.6,
+      "min": 3126.2,
+      "max": 3783.8,
+      "samples": [
+        3247.9,
+        3569.3,
+        3126.2,
+        3534.5,
+        3783.8,
+        3258.6,
+        3707.4,
+        3148.8,
+        3450.6,
+        3197.4
+      ],
+      "operations": 10,
+      "checksum": 92710
+    },
+    {
+      "group": "json",
+      "workload": "string-heavy-traverse",
+      "lane": "native-clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "json",
+        "traverse",
+        "10",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/string-heavy.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "json",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/string-heavy.json"
+      ],
+      "status": "PASS",
+      "median": 66.45,
+      "min": 62.2,
+      "max": 75.3,
+      "samples": [
+        71.4,
+        62.2,
+        64.1,
+        75.3,
+        68.7,
+        66.2,
+        66.0,
+        66.7,
+        65.3,
+        67.2
+      ],
+      "operations": 10,
+      "checksum": 810
+    },
+    {
+      "group": "json",
+      "workload": "string-heavy-traverse",
+      "lane": "yyjson-C",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-c",
+        "traverse",
+        "10",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/string-heavy.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-c",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/string-heavy.json"
+      ],
+      "status": "PASS",
+      "median": 120.15,
+      "min": 113.7,
+      "max": 123.0,
+      "samples": [
+        119.6,
+        115.7,
+        120.0,
+        120.1,
+        122.1,
+        121.7,
+        113.7,
+        123.0,
+        120.2,
+        121.1
+      ],
+      "operations": 10,
+      "checksum": 810
+    },
+    {
+      "group": "json",
+      "workload": "string-heavy-traverse",
+      "lane": "yyjson-Clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-clyth",
+        "traverse",
+        "10",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/string-heavy.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-clyth",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/string-heavy.json"
+      ],
+      "status": "PASS",
+      "median": 113.9,
+      "min": 111.4,
+      "max": 118.5,
+      "samples": [
+        118.5,
+        115.6,
+        113.9,
+        113.1,
+        117.2,
+        112.7,
+        112.7,
+        113.9,
+        111.4,
+        114.4
+      ],
+      "operations": 10,
+      "checksum": 810
+    },
+    {
+      "group": "json",
+      "workload": "string-heavy-stream-4096",
+      "lane": "native-clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "stream",
+        "stream",
+        "10",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/string-heavy.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "stream",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/string-heavy.json"
+      ],
+      "status": "PASS",
+      "median": 97767.35,
+      "min": 96556.5,
+      "max": 102469.1,
+      "samples": [
+        99972.4,
+        97277.0,
+        97861.8,
+        96717.4,
+        97672.9,
+        96556.5,
+        102469.1,
+        97459.8,
+        98872.7,
+        98027.8
+      ],
+      "operations": 10,
+      "checksum": 40
+    },
+    {
+      "group": "json",
+      "workload": "number-heavy-parse",
+      "lane": "native-clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "json",
+        "parse",
+        "10",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/number-heavy.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "json",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/number-heavy.json"
+      ],
+      "status": "PASS",
+      "median": 231437.7,
+      "min": 227501.4,
+      "max": 240213.2,
+      "samples": [
+        233243.3,
+        227501.4,
+        234409.0,
+        229830.1,
+        230022.4,
+        235885.7,
+        240213.2,
+        229432.0,
+        228036.7,
+        232853.0
+      ],
+      "operations": 10,
+      "checksum": 40
+    },
+    {
+      "group": "json",
+      "workload": "number-heavy-parse",
+      "lane": "yyjson-C",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-c",
+        "parse",
+        "10",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/number-heavy.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-c",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/number-heavy.json"
+      ],
+      "status": "PASS",
+      "median": 7970.25,
+      "min": 7739.7,
+      "max": 8362.1,
+      "samples": [
+        8118.9,
+        7940.8,
+        8296.3,
+        7937.6,
+        7739.7,
+        7999.7,
+        7860.4,
+        8269.0,
+        7936.0,
+        8362.1
+      ],
+      "operations": 10,
+      "checksum": 60
+    },
+    {
+      "group": "json",
+      "workload": "number-heavy-parse",
+      "lane": "yyjson-Clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-clyth",
+        "parse",
+        "10",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/number-heavy.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-clyth",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/number-heavy.json"
+      ],
+      "status": "PASS",
+      "median": 8179.2,
+      "min": 8068.7,
+      "max": 8788.4,
+      "samples": [
+        8509.7,
+        8161.9,
+        8085.5,
+        8132.1,
+        8241.9,
+        8147.6,
+        8068.7,
+        8196.5,
+        8258.7,
+        8788.4
+      ],
+      "operations": 10,
+      "checksum": 60
+    },
+    {
+      "group": "json",
+      "workload": "number-heavy-stringify",
+      "lane": "native-clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "json",
+        "stringify",
+        "10",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/number-heavy.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "json",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/number-heavy.json"
+      ],
+      "status": "PASS",
+      "median": 314576.45,
+      "min": 312297.0,
+      "max": 321221.3,
+      "samples": [
+        312297.0,
+        313776.8,
+        312890.6,
+        312487.0,
+        321091.8,
+        319039.6,
+        315741.1,
+        321221.3,
+        314460.7,
+        314692.2
+      ],
+      "operations": 10,
+      "checksum": 99960
+    },
+    {
+      "group": "json",
+      "workload": "number-heavy-stringify",
+      "lane": "yyjson-C",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-c",
+        "stringify",
+        "10",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/number-heavy.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-c",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/number-heavy.json"
+      ],
+      "status": "PASS",
+      "median": 14877.099999999999,
+      "min": 14552.9,
+      "max": 15309.4,
+      "samples": [
+        15309.4,
+        14925.3,
+        14552.9,
+        14828.9,
+        14725.6,
+        15212.4,
+        15145.6,
+        15008.7,
+        14553.0,
+        14689.8
+      ],
+      "operations": 10,
+      "checksum": 99960
+    },
+    {
+      "group": "json",
+      "workload": "number-heavy-stringify",
+      "lane": "yyjson-Clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-clyth",
+        "stringify",
+        "10",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/number-heavy.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-clyth",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/number-heavy.json"
+      ],
+      "status": "PASS",
+      "median": 15082.599999999999,
+      "min": 14865.3,
+      "max": 15564.4,
+      "samples": [
+        15391.0,
+        15414.6,
+        14894.8,
+        15193.8,
+        14909.8,
+        14865.3,
+        14971.4,
+        15541.5,
+        14913.0,
+        15564.4
+      ],
+      "operations": 10,
+      "checksum": 99960
+    },
+    {
+      "group": "json",
+      "workload": "number-heavy-traverse",
+      "lane": "native-clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "json",
+        "traverse",
+        "10",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/number-heavy.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "json",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/number-heavy.json"
+      ],
+      "status": "PASS",
+      "median": 623.25,
+      "min": 620.9,
+      "max": 635.0,
+      "samples": [
+        627.5,
+        624.1,
+        635.0,
+        627.3,
+        621.1,
+        621.3,
+        621.0,
+        626.1,
+        622.4,
+        620.9
+      ],
+      "operations": 10,
+      "checksum": 15010
+    },
+    {
+      "group": "json",
+      "workload": "number-heavy-traverse",
+      "lane": "yyjson-C",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-c",
+        "traverse",
+        "10",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/number-heavy.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-c",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/number-heavy.json"
+      ],
+      "status": "PASS",
+      "median": 1791.5500000000002,
+      "min": 1789.0,
+      "max": 1797.0,
+      "samples": [
+        1791.4,
+        1790.0,
+        1792.1,
+        1789.0,
+        1791.7,
+        1797.0,
+        1793.6,
+        1789.3,
+        1793.2,
+        1790.6
+      ],
+      "operations": 10,
+      "checksum": 15010
+    },
+    {
+      "group": "json",
+      "workload": "number-heavy-traverse",
+      "lane": "yyjson-Clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-clyth",
+        "traverse",
+        "10",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/number-heavy.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-clyth",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/number-heavy.json"
+      ],
+      "status": "PASS",
+      "median": 1646.35,
+      "min": 1642.8,
+      "max": 1650.8,
+      "samples": [
+        1650.8,
+        1644.3,
+        1649.5,
+        1643.9,
+        1646.3,
+        1647.3,
+        1646.1,
+        1642.8,
+        1647.0,
+        1646.4
+      ],
+      "operations": 10,
+      "checksum": 15010
+    },
+    {
+      "group": "json",
+      "workload": "number-heavy-stream-4096",
+      "lane": "native-clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "stream",
+        "stream",
+        "10",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/number-heavy.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "stream",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/number-heavy.json"
+      ],
+      "status": "PASS",
+      "median": 971852.35,
+      "min": 969818.2,
+      "max": 986363.6,
+      "samples": [
+        971512.6,
+        973253.3,
+        974587.1,
+        971481.1,
+        970394.2,
+        969818.2,
+        972192.1,
+        983252.9,
+        986363.6,
+        971347.7
+      ],
+      "operations": 10,
+      "checksum": 40
+    },
+    {
+      "group": "json",
+      "workload": "flat-array-parse",
+      "lane": "native-clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "json",
+        "parse",
+        "25",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/flat-array.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "json",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/flat-array.json"
+      ],
+      "status": "PASS",
+      "median": 134133.88,
+      "min": 133290.36,
+      "max": 137442.84,
+      "samples": [
+        134674.68,
+        134155.24,
+        136238.04,
+        133290.36,
+        133884.04,
+        134112.52,
+        133926.08,
+        135627.52,
+        137442.84,
+        133406.36
+      ],
+      "operations": 25,
+      "checksum": 100
+    },
+    {
+      "group": "json",
+      "workload": "flat-array-parse",
+      "lane": "yyjson-C",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-c",
+        "parse",
+        "25",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/flat-array.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-c",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/flat-array.json"
+      ],
+      "status": "PASS",
+      "median": 5496.46,
+      "min": 5333.96,
+      "max": 6275.92,
+      "samples": [
+        5333.96,
+        6275.92,
+        5728.2,
+        5542.16,
+        5503.0,
+        5365.72,
+        5484.12,
+        5489.92,
+        5341.92,
+        5575.08
+      ],
+      "operations": 25,
+      "checksum": 150
+    },
+    {
+      "group": "json",
+      "workload": "flat-array-parse",
+      "lane": "yyjson-Clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-clyth",
+        "parse",
+        "25",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/flat-array.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-clyth",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/flat-array.json"
+      ],
+      "status": "PASS",
+      "median": 5891.48,
+      "min": 5622.24,
+      "max": 6408.56,
+      "samples": [
+        6169.72,
+        5868.72,
+        5920.84,
+        5622.24,
+        5914.24,
+        6408.56,
+        5818.76,
+        5785.84,
+        5759.88,
+        6203.6
+      ],
+      "operations": 25,
+      "checksum": 150
+    },
+    {
+      "group": "json",
+      "workload": "flat-array-stringify",
+      "lane": "native-clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "json",
+        "stringify",
+        "25",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/flat-array.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "json",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/flat-array.json"
+      ],
+      "status": "PASS",
+      "median": 170105.28,
+      "min": 168703.08,
+      "max": 171786.4,
+      "samples": [
+        168959.84,
+        170733.04,
+        169264.56,
+        170562.88,
+        170299.8,
+        171786.4,
+        169910.76,
+        171067.08,
+        168703.08,
+        168882.36
+      ],
+      "operations": 25,
+      "checksum": 97275
+    },
+    {
+      "group": "json",
+      "workload": "flat-array-stringify",
+      "lane": "yyjson-C",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-c",
+        "stringify",
+        "25",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/flat-array.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-c",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/flat-array.json"
+      ],
+      "status": "PASS",
+      "median": 1584.1,
+      "min": 1554.44,
+      "max": 1721.92,
+      "samples": [
+        1621.32,
+        1613.64,
+        1568.76,
+        1562.04,
+        1554.44,
+        1721.92,
+        1581.08,
+        1587.12,
+        1598.0,
+        1573.92
+      ],
+      "operations": 25,
+      "checksum": 97275
+    },
+    {
+      "group": "json",
+      "workload": "flat-array-stringify",
+      "lane": "yyjson-Clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-clyth",
+        "stringify",
+        "25",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/flat-array.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-clyth",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/flat-array.json"
+      ],
+      "status": "PASS",
+      "median": 1672.48,
+      "min": 1649.76,
+      "max": 1830.2,
+      "samples": [
+        1649.76,
+        1660.72,
+        1734.52,
+        1651.04,
+        1830.2,
+        1668.64,
+        1660.12,
+        1766.88,
+        1719.36,
+        1676.32
+      ],
+      "operations": 25,
+      "checksum": 97275
+    },
+    {
+      "group": "json",
+      "workload": "flat-array-traverse",
+      "lane": "native-clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "json",
+        "traverse",
+        "25",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/flat-array.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "json",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/flat-array.json"
+      ],
+      "status": "PASS",
+      "median": 417.58,
+      "min": 416.92,
+      "max": 420.96,
+      "samples": [
+        420.08,
+        416.92,
+        417.44,
+        419.28,
+        417.44,
+        419.8,
+        420.96,
+        417.12,
+        417.64,
+        417.52
+      ],
+      "operations": 25,
+      "checksum": 25025
+    },
+    {
+      "group": "json",
+      "workload": "flat-array-traverse",
+      "lane": "yyjson-C",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-c",
+        "traverse",
+        "25",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/flat-array.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-c",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/flat-array.json"
+      ],
+      "status": "PASS",
+      "median": 1193.2,
+      "min": 1190.6,
+      "max": 1304.8,
+      "samples": [
+        1304.8,
+        1190.6,
+        1193.44,
+        1194.12,
+        1192.96,
+        1192.4,
+        1192.24,
+        1198.16,
+        1194.56,
+        1191.68
+      ],
+      "operations": 25,
+      "checksum": 25025
+    },
+    {
+      "group": "json",
+      "workload": "flat-array-traverse",
+      "lane": "yyjson-Clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-clyth",
+        "traverse",
+        "25",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/flat-array.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-clyth",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/flat-array.json"
+      ],
+      "status": "PASS",
+      "median": 1096.32,
+      "min": 1093.72,
+      "max": 1097.6,
+      "samples": [
+        1095.32,
+        1095.48,
+        1097.4,
+        1096.28,
+        1097.6,
+        1093.72,
+        1096.04,
+        1096.96,
+        1097.56,
+        1096.36
+      ],
+      "operations": 25,
+      "checksum": 25025
+    },
+    {
+      "group": "json",
+      "workload": "flat-array-stream-4096",
+      "lane": "native-clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "stream",
+        "stream",
+        "25",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/flat-array.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "stream",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/flat-array.json"
+      ],
+      "status": "PASS",
+      "median": 613939.3999999999,
+      "min": 612106.8,
+      "max": 617703.56,
+      "samples": [
+        613793.44,
+        613502.12,
+        612947.88,
+        616626.36,
+        617703.56,
+        617059.24,
+        614085.36,
+        613381.4,
+        615346.52,
+        612106.8
+      ],
+      "operations": 25,
+      "checksum": 100
+    },
+    {
+      "group": "json",
+      "workload": "large-object-parse",
+      "lane": "native-clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "json",
+        "parse",
+        "14",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/large-object.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "json",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/large-object.json"
+      ],
+      "status": "PASS",
+      "median": 177197.0,
+      "min": 175211.64285714287,
+      "max": 180867.2142857143,
+      "samples": [
+        177273.2857142857,
+        175211.64285714287,
+        177120.7142857143,
+        179990.35714285713,
+        178485.07142857142,
+        176359.35714285713,
+        176784.64285714287,
+        180867.2142857143,
+        175735.85714285713,
+        177322.85714285713
+      ],
+      "operations": 14,
+      "checksum": 70
+    },
+    {
+      "group": "json",
+      "workload": "large-object-parse",
+      "lane": "yyjson-C",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-c",
+        "parse",
+        "14",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/large-object.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-c",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/large-object.json"
+      ],
+      "status": "PASS",
+      "median": 2925.7142857142853,
+      "min": 2859.1428571428573,
+      "max": 3124.0,
+      "samples": [
+        2872.8571428571427,
+        2887.9285714285716,
+        3124.0,
+        2962.214285714286,
+        2859.1428571428573,
+        2930.3571428571427,
+        2933.9285714285716,
+        2921.0714285714284,
+        2956.4285714285716,
+        2893.5714285714284
+      ],
+      "operations": 14,
+      "checksum": 98
+    },
+    {
+      "group": "json",
+      "workload": "large-object-parse",
+      "lane": "yyjson-Clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-clyth",
+        "parse",
+        "14",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/large-object.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-clyth",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/large-object.json"
+      ],
+      "status": "PASS",
+      "median": 3470.5714285714284,
+      "min": 3401.214285714286,
+      "max": 3506.285714285714,
+      "samples": [
+        3411.5,
+        3481.785714285714,
+        3506.285714285714,
+        3401.214285714286,
+        3492.4285714285716,
+        3426.9285714285716,
+        3432.0,
+        3459.3571428571427,
+        3501.0,
+        3487.5
+      ],
+      "operations": 14,
+      "checksum": 98
+    },
+    {
+      "group": "json",
+      "workload": "large-object-stringify",
+      "lane": "native-clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "json",
+        "stringify",
+        "14",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/large-object.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "json",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/large-object.json"
+      ],
+      "status": "PASS",
+      "median": 639395.9285714286,
+      "min": 636537.8571428572,
+      "max": 647256.7857142857,
+      "samples": [
+        639997.2142857143,
+        647083.7857142857,
+        647256.7857142857,
+        636537.8571428572,
+        638693.7857142857,
+        641663.7857142857,
+        638446.7142857143,
+        639652.8571428572,
+        638674.0,
+        639139.0
+      ],
+      "operations": 14,
+      "checksum": 94934
+    },
+    {
+      "group": "json",
+      "workload": "large-object-stringify",
+      "lane": "yyjson-C",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-c",
+        "stringify",
+        "14",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/large-object.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-c",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/large-object.json"
+      ],
+      "status": "PASS",
+      "median": 2292.214285714286,
+      "min": 2246.0714285714284,
+      "max": 2346.0714285714284,
+      "samples": [
+        2301.9285714285716,
+        2346.0714285714284,
+        2273.1428571428573,
+        2282.5,
+        2246.0714285714284,
+        2338.9285714285716,
+        2246.785714285714,
+        2274.5714285714284,
+        2311.5714285714284,
+        2340.285714285714
+      ],
+      "operations": 14,
+      "checksum": 94934
+    },
+    {
+      "group": "json",
+      "workload": "large-object-stringify",
+      "lane": "yyjson-Clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-clyth",
+        "stringify",
+        "14",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/large-object.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-clyth",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/large-object.json"
+      ],
+      "status": "PASS",
+      "median": 2417.464285714286,
+      "min": 2285.285714285714,
+      "max": 2478.4285714285716,
+      "samples": [
+        2404.5714285714284,
+        2459.214285714286,
+        2478.4285714285716,
+        2412.5,
+        2422.4285714285716,
+        2379.1428571428573,
+        2285.285714285714,
+        2311.5714285714284,
+        2465.9285714285716,
+        2460.785714285714
+      ],
+      "operations": 14,
+      "checksum": 94934
+    },
+    {
+      "group": "json",
+      "workload": "large-object-traverse",
+      "lane": "native-clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "json",
+        "traverse",
+        "14",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/large-object.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "json",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/large-object.json"
+      ],
+      "status": "PASS",
+      "median": 424.53571428571433,
+      "min": 422.07142857142856,
+      "max": 428.14285714285717,
+      "samples": [
+        424.64285714285717,
+        423.7142857142857,
+        428.14285714285717,
+        427.07142857142856,
+        423.0,
+        422.07142857142856,
+        428.0,
+        424.42857142857144,
+        424.2142857142857,
+        424.64285714285717
+      ],
+      "operations": 14,
+      "checksum": 7014
+    },
+    {
+      "group": "json",
+      "workload": "large-object-traverse",
+      "lane": "yyjson-C",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-c",
+        "traverse",
+        "14",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/large-object.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-c",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/large-object.json"
+      ],
+      "status": "PASS",
+      "median": 611.6071428571429,
+      "min": 608.5714285714286,
+      "max": 615.3571428571429,
+      "samples": [
+        613.5,
+        610.8571428571429,
+        608.5714285714286,
+        614.5714285714286,
+        612.6428571428571,
+        610.6428571428571,
+        609.9285714285714,
+        611.0,
+        612.2142857142857,
+        615.3571428571429
+      ],
+      "operations": 14,
+      "checksum": 7014
+    },
+    {
+      "group": "json",
+      "workload": "large-object-traverse",
+      "lane": "yyjson-Clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-clyth",
+        "traverse",
+        "14",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/large-object.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-clyth",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/large-object.json"
+      ],
+      "status": "PASS",
+      "median": 610.3928571428571,
+      "min": 606.9285714285714,
+      "max": 614.2142857142857,
+      "samples": [
+        611.6428571428571,
+        612.5714285714286,
+        611.6428571428571,
+        608.9285714285714,
+        609.7142857142857,
+        606.9285714285714,
+        611.0714285714286,
+        609.5,
+        609.6428571428571,
+        614.2142857142857
+      ],
+      "operations": 14,
+      "checksum": 7014
+    },
+    {
+      "group": "json",
+      "workload": "large-object-stream-4096",
+      "lane": "native-clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "stream",
+        "stream",
+        "14",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/large-object.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "stream",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/large-object.json"
+      ],
+      "status": "PASS",
+      "median": 626680.4285714286,
+      "min": 623017.5,
+      "max": 638522.8571428572,
+      "samples": [
+        638522.8571428572,
+        628410.5,
+        630822.9285714285,
+        631462.0714285715,
+        625426.7857142857,
+        623017.5,
+        627934.0714285715,
+        625242.9285714285,
+        625420.3571428572,
+        624345.9285714285
+      ],
+      "operations": 14,
+      "checksum": 70
+    },
+    {
+      "group": "json",
+      "workload": "nested-parse",
+      "lane": "native-clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "json",
+        "parse",
+        "71",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/nested.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "json",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/nested.json"
+      ],
+      "status": "PASS",
+      "median": 85804.02112676056,
+      "min": 84982.69014084506,
+      "max": 86189.78873239437,
+      "samples": [
+        84982.69014084506,
+        85867.08450704225,
+        85171.74647887323,
+        85852.11267605633,
+        85973.22535211267,
+        84990.28169014085,
+        85131.49295774648,
+        85942.59154929577,
+        85755.92957746479,
+        86189.78873239437
+      ],
+      "operations": 71,
+      "checksum": 355
+    },
+    {
+      "group": "json",
+      "workload": "nested-parse",
+      "lane": "yyjson-C",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-c",
+        "parse",
+        "71",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/nested.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-c",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/nested.json"
+      ],
+      "status": "PASS",
+      "median": 2798.9084507042253,
+      "min": 2729.154929577465,
+      "max": 3207.0845070422533,
+      "samples": [
+        2782.492957746479,
+        2793.056338028169,
+        2848.9859154929577,
+        2809.9718309859154,
+        2774.718309859155,
+        2804.760563380282,
+        2850.788732394366,
+        3207.0845070422533,
+        2729.154929577465,
+        2732.9859154929577
+      ],
+      "operations": 71,
+      "checksum": 497
+    },
+    {
+      "group": "json",
+      "workload": "nested-parse",
+      "lane": "yyjson-Clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-clyth",
+        "parse",
+        "71",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/nested.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-clyth",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/nested.json"
+      ],
+      "status": "PASS",
+      "median": 2995.760563380282,
+      "min": 2886.281690140845,
+      "max": 3119.6338028169016,
+      "samples": [
+        3107.507042253521,
+        2892.394366197183,
+        2973.549295774648,
+        3014.521126760563,
+        3040.605633802817,
+        2886.281690140845,
+        2989.887323943662,
+        3119.6338028169016,
+        2970.112676056338,
+        3001.6338028169016
+      ],
+      "operations": 71,
+      "checksum": 497
+    },
+    {
+      "group": "json",
+      "workload": "nested-stringify",
+      "lane": "native-clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "json",
+        "stringify",
+        "71",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/nested.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "json",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/nested.json"
+      ],
+      "status": "PASS",
+      "median": 250352.76760563382,
+      "min": 248692.42253521126,
+      "max": 253140.04225352113,
+      "samples": [
+        253140.04225352113,
+        250080.95774647887,
+        249994.0,
+        250154.98591549296,
+        249942.22535211267,
+        250550.54929577466,
+        250555.2394366197,
+        250936.4084507042,
+        248692.42253521126,
+        251788.42253521126
+      ],
+      "operations": 71,
+      "checksum": 99897
+    },
+    {
+      "group": "json",
+      "workload": "nested-stringify",
+      "lane": "yyjson-C",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-c",
+        "stringify",
+        "71",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/nested.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-c",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/nested.json"
+      ],
+      "status": "PASS",
+      "median": 1058.4014084507044,
+      "min": 1025.0140845070423,
+      "max": 1092.2676056338028,
+      "samples": [
+        1025.0140845070423,
+        1069.4225352112676,
+        1092.2676056338028,
+        1045.338028169014,
+        1085.4929577464789,
+        1074.3098591549297,
+        1047.380281690141,
+        1035.225352112676,
+        1087.5492957746478,
+        1044.4225352112676
+      ],
+      "operations": 71,
+      "checksum": 99897
+    },
+    {
+      "group": "json",
+      "workload": "nested-stringify",
+      "lane": "yyjson-Clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-clyth",
+        "stringify",
+        "71",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/nested.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-clyth",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/nested.json"
+      ],
+      "status": "PASS",
+      "median": 1072.0140845070423,
+      "min": 1036.3661971830986,
+      "max": 1150.056338028169,
+      "samples": [
+        1045.1971830985915,
+        1090.394366197183,
+        1045.0,
+        1036.3661971830986,
+        1069.380281690141,
+        1080.4225352112676,
+        1150.056338028169,
+        1128.5915492957747,
+        1074.6478873239437,
+        1065.4929577464789
+      ],
+      "operations": 71,
+      "checksum": 99897
+    },
+    {
+      "group": "json",
+      "workload": "nested-traverse",
+      "lane": "native-clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "json",
+        "traverse",
+        "71",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/nested.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "json",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/nested.json"
+      ],
+      "status": "PASS",
+      "median": 280.8380281690141,
+      "min": 279.0422535211268,
+      "max": 291.71830985915494,
+      "samples": [
+        279.0422535211268,
+        279.11267605633805,
+        279.49295774647885,
+        279.4225352112676,
+        281.0,
+        288.7323943661972,
+        291.71830985915494,
+        291.0,
+        289.5492957746479,
+        280.67605633802816
+      ],
+      "operations": 71,
+      "checksum": 28542
+    },
+    {
+      "group": "json",
+      "workload": "nested-traverse",
+      "lane": "yyjson-C",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-c",
+        "traverse",
+        "71",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/nested.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-c",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/nested.json"
+      ],
+      "status": "PASS",
+      "median": 703.3802816901408,
+      "min": 672.0985915492957,
+      "max": 736.2676056338029,
+      "samples": [
+        707.7464788732394,
+        714.5211267605633,
+        702.3802816901408,
+        672.0985915492957,
+        676.6338028169014,
+        698.3802816901408,
+        733.112676056338,
+        684.2112676056338,
+        704.3802816901408,
+        736.2676056338029
+      ],
+      "operations": 71,
+      "checksum": 28542
+    },
+    {
+      "group": "json",
+      "workload": "nested-traverse",
+      "lane": "yyjson-Clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-clyth",
+        "traverse",
+        "71",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/nested.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-clyth",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/nested.json"
+      ],
+      "status": "PASS",
+      "median": 862.7464788732395,
+      "min": 837.169014084507,
+      "max": 918.5633802816901,
+      "samples": [
+        875.9577464788732,
+        918.5633802816901,
+        847.3943661971831,
+        839.5352112676056,
+        855.943661971831,
+        869.5492957746479,
+        853.0,
+        837.169014084507,
+        905.4084507042254,
+        892.2112676056338
+      ],
+      "operations": 71,
+      "checksum": 28542
+    },
+    {
+      "group": "json",
+      "workload": "nested-stream-4096",
+      "lane": "native-clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "stream",
+        "stream",
+        "71",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/nested.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "stream",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/nested.json"
+      ],
+      "status": "PASS",
+      "median": 252365.14084507042,
+      "min": 251134.12676056338,
+      "max": 253039.53521126762,
+      "samples": [
+        251831.3661971831,
+        252289.84507042254,
+        252440.4366197183,
+        253039.53521126762,
+        252283.95774647887,
+        252643.87323943662,
+        251134.12676056338,
+        252521.4084507042,
+        251535.04225352113,
+        252680.9014084507
+      ],
+      "operations": 71,
+      "checksum": 355
+    },
+    {
+      "group": "json",
+      "workload": "unicode-parse",
+      "lane": "native-clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "json",
+        "parse",
+        "23",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/unicode.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "json",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/unicode.json"
+      ],
+      "status": "PASS",
+      "median": 34112.891304347824,
+      "min": 33917.17391304348,
+      "max": 35717.217391304344,
+      "samples": [
+        34172.739130434784,
+        34123.260869565216,
+        34102.52173913043,
+        33917.17391304348,
+        34215.608695652176,
+        33935.782608695656,
+        34202.52173913043,
+        34010.913043478264,
+        34088.52173913043,
+        35717.217391304344
+      ],
+      "operations": 23,
+      "checksum": 92
+    },
+    {
+      "group": "json",
+      "workload": "unicode-parse",
+      "lane": "yyjson-C",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-c",
+        "parse",
+        "23",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/unicode.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-c",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/unicode.json"
+      ],
+      "status": "PASS",
+      "median": 2048.021739130435,
+      "min": 2000.9565217391305,
+      "max": 2074.608695652174,
+      "samples": [
+        2040.9565217391305,
+        2068.1739130434785,
+        2000.9565217391305,
+        2052.913043478261,
+        2008.3478260869565,
+        2055.7391304347825,
+        2055.9565217391305,
+        2043.1304347826087,
+        2031.2173913043478,
+        2074.608695652174
+      ],
+      "operations": 23,
+      "checksum": 138
+    },
+    {
+      "group": "json",
+      "workload": "unicode-parse",
+      "lane": "yyjson-Clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-clyth",
+        "parse",
+        "23",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/unicode.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-clyth",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/unicode.json"
+      ],
+      "status": "PASS",
+      "median": 1773.9565217391305,
+      "min": 1753.8260869565217,
+      "max": 1824.8260869565217,
+      "samples": [
+        1760.695652173913,
+        1781.4347826086957,
+        1766.1304347826087,
+        1808.3478260869565,
+        1763.304347826087,
+        1753.8260869565217,
+        1809.7826086956522,
+        1766.4782608695652,
+        1824.8260869565217,
+        1822.8260869565217
+      ],
+      "operations": 23,
+      "checksum": 138
+    },
+    {
+      "group": "json",
+      "workload": "unicode-stringify",
+      "lane": "native-clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "json",
+        "stringify",
+        "23",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/unicode.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "json",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/unicode.json"
+      ],
+      "status": "PASS",
+      "median": 1740.5652173913045,
+      "min": 1724.7391304347825,
+      "max": 1757.9130434782608,
+      "samples": [
+        1724.7391304347825,
+        1748.608695652174,
+        1725.1739130434783,
+        1755.3478260869565,
+        1732.0,
+        1752.0434782608695,
+        1757.9130434782608,
+        1736.695652173913,
+        1744.4347826086957,
+        1729.7826086956522
+      ],
+      "operations": 23,
+      "checksum": 98693
+    },
+    {
+      "group": "json",
+      "workload": "unicode-stringify",
+      "lane": "yyjson-C",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-c",
+        "stringify",
+        "23",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/unicode.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-c",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/unicode.json"
+      ],
+      "status": "PASS",
+      "median": 1260.1304347826087,
+      "min": 1210.0434782608695,
+      "max": 1403.4782608695652,
+      "samples": [
+        1237.6521739130435,
+        1220.7391304347825,
+        1210.0434782608695,
+        1403.4782608695652,
+        1225.0,
+        1282.391304347826,
+        1261.6521739130435,
+        1292.0434782608695,
+        1273.608695652174,
+        1258.608695652174
+      ],
+      "operations": 23,
+      "checksum": 98693
+    },
+    {
+      "group": "json",
+      "workload": "unicode-stringify",
+      "lane": "yyjson-Clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-clyth",
+        "stringify",
+        "23",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/unicode.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-clyth",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/unicode.json"
+      ],
+      "status": "PASS",
+      "median": 1358.0869565217392,
+      "min": 1277.0434782608695,
+      "max": 1389.0869565217392,
+      "samples": [
+        1277.0434782608695,
+        1358.0869565217392,
+        1298.7391304347825,
+        1370.695652173913,
+        1383.5217391304348,
+        1389.0869565217392,
+        1358.0869565217392,
+        1283.1304347826087,
+        1362.608695652174,
+        1297.9130434782608
+      ],
+      "operations": 23,
+      "checksum": 98693
+    },
+    {
+      "group": "json",
+      "workload": "unicode-traverse",
+      "lane": "native-clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "json",
+        "traverse",
+        "23",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/unicode.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "json",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/unicode.json"
+      ],
+      "status": "PASS",
+      "median": 67.97826086956522,
+      "min": 63.95652173913044,
+      "max": 69.73913043478261,
+      "samples": [
+        63.95652173913044,
+        69.21739130434783,
+        65.04347826086956,
+        66.82608695652173,
+        64.0,
+        65.95652173913044,
+        69.73913043478261,
+        69.17391304347827,
+        69.1304347826087,
+        69.1304347826087
+      ],
+      "operations": 23,
+      "checksum": 2323
+    },
+    {
+      "group": "json",
+      "workload": "unicode-traverse",
+      "lane": "yyjson-C",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-c",
+        "traverse",
+        "23",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/unicode.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-c",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/unicode.json"
+      ],
+      "status": "PASS",
+      "median": 135.5,
+      "min": 133.0,
+      "max": 147.30434782608697,
+      "samples": [
+        135.65217391304347,
+        137.3913043478261,
+        147.30434782608697,
+        134.56521739130434,
+        135.34782608695653,
+        133.95652173913044,
+        135.82608695652175,
+        133.0,
+        133.91304347826087,
+        135.7391304347826
+      ],
+      "operations": 23,
+      "checksum": 2323
+    },
+    {
+      "group": "json",
+      "workload": "unicode-traverse",
+      "lane": "yyjson-Clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-clyth",
+        "traverse",
+        "23",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/unicode.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-clyth",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/unicode.json"
+      ],
+      "status": "PASS",
+      "median": 125.26086956521739,
+      "min": 124.26086956521739,
+      "max": 127.3913043478261,
+      "samples": [
+        124.69565217391305,
+        126.56521739130434,
+        124.3913043478261,
+        126.47826086956522,
+        125.17391304347827,
+        125.21739130434783,
+        125.30434782608695,
+        124.26086956521739,
+        127.3913043478261,
+        126.34782608695652
+      ],
+      "operations": 23,
+      "checksum": 2323
+    },
+    {
+      "group": "json",
+      "workload": "unicode-stream-4096",
+      "lane": "native-clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "stream",
+        "stream",
+        "23",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/unicode.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "stream",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/unicode.json"
+      ],
+      "status": "PASS",
+      "median": 94166.82608695651,
+      "min": 93340.69565217392,
+      "max": 98263.34782608696,
+      "samples": [
+        93561.30434782608,
+        93999.47826086957,
+        98263.34782608696,
+        96386.21739130435,
+        94185.73913043478,
+        93638.60869565218,
+        93340.69565217392,
+        94147.91304347826,
+        94946.91304347826,
+        95569.56521739131
+      ],
+      "operations": 23,
+      "checksum": 92
+    },
+    {
+      "group": "json",
+      "workload": "escape-heavy-parse",
+      "lane": "native-clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "json",
+        "parse",
+        "19",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/escape-heavy.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "json",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/escape-heavy.json"
+      ],
+      "status": "PASS",
+      "median": 39399.39473684211,
+      "min": 38765.73684210526,
+      "max": 39982.05263157895,
+      "samples": [
+        39638.73684210526,
+        39517.31578947369,
+        38765.73684210526,
+        39106.89473684211,
+        39464.84210526316,
+        39362.36842105263,
+        39982.05263157895,
+        39262.31578947369,
+        39436.42105263158,
+        38975.31578947369
+      ],
+      "operations": 19,
+      "checksum": 76
+    },
+    {
+      "group": "json",
+      "workload": "escape-heavy-parse",
+      "lane": "yyjson-C",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-c",
+        "parse",
+        "19",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/escape-heavy.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-c",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/escape-heavy.json"
+      ],
+      "status": "PASS",
+      "median": 2036.7105263157896,
+      "min": 2009.7368421052631,
+      "max": 2094.684210526316,
+      "samples": [
+        2052.7368421052633,
+        2085.1052631578946,
+        2017.4736842105262,
+        2018.578947368421,
+        2009.7368421052631,
+        2047.0,
+        2026.842105263158,
+        2046.578947368421,
+        2018.9473684210527,
+        2094.684210526316
+      ],
+      "operations": 19,
+      "checksum": 114
+    },
+    {
+      "group": "json",
+      "workload": "escape-heavy-parse",
+      "lane": "yyjson-Clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-clyth",
+        "parse",
+        "19",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/escape-heavy.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-clyth",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/escape-heavy.json"
+      ],
+      "status": "PASS",
+      "median": 1736.3157894736842,
+      "min": 1715.5263157894738,
+      "max": 1782.5263157894738,
+      "samples": [
+        1782.5263157894738,
+        1756.3684210526317,
+        1725.842105263158,
+        1715.5263157894738,
+        1734.8947368421052,
+        1737.7368421052631,
+        1726.157894736842,
+        1717.2631578947369,
+        1774.157894736842,
+        1758.0526315789473
+      ],
+      "operations": 19,
+      "checksum": 114
+    },
+    {
+      "group": "json",
+      "workload": "escape-heavy-stringify",
+      "lane": "native-clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "json",
+        "stringify",
+        "19",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/escape-heavy.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "json",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/escape-heavy.json"
+      ],
+      "status": "PASS",
+      "median": 5803.105263157895,
+      "min": 5216.210526315789,
+      "max": 6383.578947368421,
+      "samples": [
+        5504.894736842105,
+        5867.736842105263,
+        5302.105263157895,
+        5738.473684210527,
+        6109.473684210527,
+        5376.736842105263,
+        6383.578947368421,
+        5216.210526315789,
+        5889.263157894737,
+        6291.315789473684
+      ],
+      "operations": 19,
+      "checksum": 98819
+    },
+    {
+      "group": "json",
+      "workload": "escape-heavy-stringify",
+      "lane": "yyjson-C",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-c",
+        "stringify",
+        "19",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/escape-heavy.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-c",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/escape-heavy.json"
+      ],
+      "status": "PASS",
+      "median": 2706.9473684210525,
+      "min": 2627.5263157894738,
+      "max": 2777.8947368421054,
+      "samples": [
+        2731.684210526316,
+        2729.842105263158,
+        2715.157894736842,
+        2777.8947368421054,
+        2689.6315789473683,
+        2688.2631578947367,
+        2627.5263157894738,
+        2688.684210526316,
+        2700.157894736842,
+        2713.7368421052633
+      ],
+      "operations": 19,
+      "checksum": 98819
+    },
+    {
+      "group": "json",
+      "workload": "escape-heavy-stringify",
+      "lane": "yyjson-Clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-clyth",
+        "stringify",
+        "19",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/escape-heavy.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-clyth",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/escape-heavy.json"
+      ],
+      "status": "PASS",
+      "median": 3333.684210526316,
+      "min": 3292.4736842105262,
+      "max": 3577.6315789473683,
+      "samples": [
+        3333.7894736842104,
+        3350.7894736842104,
+        3370.842105263158,
+        3333.5789473684213,
+        3577.6315789473683,
+        3350.842105263158,
+        3292.4736842105262,
+        3314.5263157894738,
+        3298.6315789473683,
+        3321.4736842105262
+      ],
+      "operations": 19,
+      "checksum": 98819
+    },
+    {
+      "group": "json",
+      "workload": "escape-heavy-traverse",
+      "lane": "native-clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "json",
+        "traverse",
+        "19",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/escape-heavy.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "json",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/escape-heavy.json"
+      ],
+      "status": "PASS",
+      "median": 66.76315789473685,
+      "min": 65.36842105263158,
+      "max": 71.21052631578948,
+      "samples": [
+        69.57894736842105,
+        68.42105263157895,
+        71.21052631578948,
+        65.36842105263158,
+        66.26315789473684,
+        65.42105263157895,
+        69.73684210526316,
+        67.05263157894737,
+        65.47368421052632,
+        66.47368421052632
+      ],
+      "operations": 19,
+      "checksum": 1919
+    },
+    {
+      "group": "json",
+      "workload": "escape-heavy-traverse",
+      "lane": "yyjson-C",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-c",
+        "traverse",
+        "19",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/escape-heavy.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-c",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/escape-heavy.json"
+      ],
+      "status": "PASS",
+      "median": 136.81578947368422,
+      "min": 134.47368421052633,
+      "max": 140.05263157894737,
+      "samples": [
+        137.21052631578948,
+        135.1578947368421,
+        139.3684210526316,
+        136.94736842105263,
+        136.68421052631578,
+        140.05263157894737,
+        136.47368421052633,
+        134.78947368421052,
+        134.47368421052633,
+        139.73684210526315
+      ],
+      "operations": 19,
+      "checksum": 1919
+    },
+    {
+      "group": "json",
+      "workload": "escape-heavy-traverse",
+      "lane": "yyjson-Clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-clyth",
+        "traverse",
+        "19",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/escape-heavy.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-clyth",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/escape-heavy.json"
+      ],
+      "status": "PASS",
+      "median": 126.63157894736842,
+      "min": 125.42105263157895,
+      "max": 128.89473684210526,
+      "samples": [
+        125.42105263157895,
+        125.6842105263158,
+        126.73684210526316,
+        127.26315789473684,
+        125.52631578947368,
+        128.89473684210526,
+        126.84210526315789,
+        126.52631578947368,
+        126.89473684210526,
+        126.3157894736842
+      ],
+      "operations": 19,
+      "checksum": 1919
+    },
+    {
+      "group": "json",
+      "workload": "escape-heavy-stream-4096",
+      "lane": "native-clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "stream",
+        "stream",
+        "19",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/escape-heavy.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "stream",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/escape-heavy.json"
+      ],
+      "status": "PASS",
+      "median": 108904.68421052632,
+      "min": 108475.36842105263,
+      "max": 114538.15789473684,
+      "samples": [
+        108679.36842105263,
+        114538.15789473684,
+        108495.0,
+        108843.21052631579,
+        108966.15789473684,
+        108475.36842105263,
+        111826.42105263157,
+        112094.52631578948,
+        108509.26315789473,
+        110593.42105263157
+      ],
+      "operations": 19,
+      "checksum": 76
+    },
+    {
+      "group": "json",
+      "workload": "100MB-parse",
+      "lane": "native-clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "json",
+        "parse",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/100MB.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "json",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/100MB.json"
+      ],
+      "status": "PASS",
+      "median": 38143906.5,
+      "min": 33629038.0,
+      "max": 38472814.0,
+      "samples": [
+        38472814.0,
+        38173346.0,
+        37855901.0,
+        33629038.0,
+        33716251.0,
+        33928907.0,
+        38425622.0,
+        38114467.0,
+        38337835.0,
+        38406098.0
+      ],
+      "operations": 1,
+      "checksum": 4
+    },
+    {
+      "group": "json",
+      "workload": "100MB-parse",
+      "lane": "yyjson-C",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-c",
+        "parse",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/100MB.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-c",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/100MB.json"
+      ],
+      "status": "PASS",
+      "median": 27832796.5,
+      "min": 23852501.0,
+      "max": 28120065.0,
+      "samples": [
+        27991759.0,
+        23852501.0,
+        27772738.0,
+        27808712.0,
+        27856881.0,
+        28062103.0,
+        28120065.0,
+        23876470.0,
+        28117967.0,
+        27751447.0
+      ],
+      "operations": 1,
+      "checksum": 6
+    },
+    {
+      "group": "json",
+      "workload": "100MB-parse",
+      "lane": "yyjson-Clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-clyth",
+        "parse",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/100MB.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-clyth",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/100MB.json"
+      ],
+      "status": "PASS",
+      "median": 29519204.0,
+      "min": 29471297.0,
+      "max": 31548519.0,
+      "samples": [
+        29513653.0,
+        29926434.0,
+        29492157.0,
+        29484788.0,
+        29758668.0,
+        29471297.0,
+        29524755.0,
+        31548519.0,
+        29505878.0,
+        29913138.0
+      ],
+      "operations": 1,
+      "checksum": 6
+    },
+    {
+      "group": "json",
+      "workload": "100MB-stringify",
+      "lane": "native-clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "json",
+        "stringify",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/100MB.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "json",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/100MB.json"
+      ],
+      "status": "PASS",
+      "median": 10068396.5,
+      "min": 9733706.0,
+      "max": 10667728.0,
+      "samples": [
+        9733706.0,
+        10150664.0,
+        9743058.0,
+        10073962.0,
+        9809777.0,
+        10003222.0,
+        10119943.0,
+        10062831.0,
+        10416333.0,
+        10667728.0
+      ],
+      "operations": 1,
+      "checksum": 100000301
+    },
+    {
+      "group": "json",
+      "workload": "100MB-stringify",
+      "lane": "yyjson-C",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-c",
+        "stringify",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/100MB.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-c",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/100MB.json"
+      ],
+      "status": "PASS",
+      "median": 12399053.5,
+      "min": 11998697.0,
+      "max": 12876138.0,
+      "samples": [
+        12876138.0,
+        12094369.0,
+        12429171.0,
+        12647908.0,
+        12407730.0,
+        11998697.0,
+        12390377.0,
+        12377689.0,
+        12008073.0,
+        12861447.0
+      ],
+      "operations": 1,
+      "checksum": 100000301
+    },
+    {
+      "group": "json",
+      "workload": "100MB-stringify",
+      "lane": "yyjson-Clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-clyth",
+        "stringify",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/100MB.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-clyth",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/100MB.json"
+      ],
+      "status": "PASS",
+      "median": 12040038.0,
+      "min": 11730865.0,
+      "max": 12499979.0,
+      "samples": [
+        11949858.0,
+        11752596.0,
+        12499979.0,
+        12115507.0,
+        12251705.0,
+        11865357.0,
+        12312645.0,
+        11730865.0,
+        12344043.0,
+        11964569.0
+      ],
+      "operations": 1,
+      "checksum": 100000301
+    },
+    {
+      "group": "json",
+      "workload": "100MB-traverse",
+      "lane": "native-clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "json",
+        "traverse",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/100MB.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/bench-kernel",
+        "json",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/100MB.json"
+      ],
+      "status": "PASS",
+      "median": 361.5,
+      "min": 289.0,
+      "max": 662.0,
+      "samples": [
+        535.0,
+        662.0,
+        382.0,
+        378.0,
+        289.0,
+        345.0,
+        291.0,
+        298.0,
+        458.0,
+        322.0
+      ],
+      "operations": 1,
+      "checksum": 101
+    },
+    {
+      "group": "json",
+      "workload": "100MB-traverse",
+      "lane": "yyjson-C",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-c",
+        "traverse",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/100MB.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-c",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/100MB.json"
+      ],
+      "status": "PASS",
+      "median": 591.5,
+      "min": 435.0,
+      "max": 784.0,
+      "samples": [
+        490.0,
+        437.0,
+        676.0,
+        644.0,
+        435.0,
+        450.0,
+        655.0,
+        557.0,
+        784.0,
+        626.0
+      ],
+      "operations": 1,
+      "checksum": 101
+    },
+    {
+      "group": "json",
+      "workload": "100MB-traverse",
+      "lane": "yyjson-Clyth",
+      "command": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-clyth",
+        "traverse",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/100MB.json"
+      ],
+      "correctnessCommand": [
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/comparators/yyjson-clyth",
+        "check",
+        "1",
+        "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/bench/corpora/100MB.json"
+      ],
+      "status": "PASS",
+      "median": 384.5,
+      "min": 305.0,
+      "max": 2480.0,
+      "samples": [
+        305.0,
+        386.0,
+        318.0,
+        2480.0,
+        360.0,
+        505.0,
+        398.0,
+        409.0,
+        383.0,
+        372.0
+      ],
+      "operations": 1,
+      "checksum": 101
+    }
+  ],
+  "h2": {
+    "status": "PASS",
+    "protocol": "HTTP/2 prior knowledge, plaintext GET /, 13 bytes, one connection, pipeline 16",
+    "settings": {
+      "clyth": "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/inline-slot-servers/candidate",
+      "upstream": "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/upstream-musl/h2o",
+      "work": "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/inline-slot-matched",
+      "clyth_baseline": "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/inline-slot-servers/baseline",
+      "server_cpu": 2,
+      "client_cpu": 6,
+      "pairs": 12,
+      "requests": 4096,
+      "warmup": 256
+    },
+    "cpuScope": "Server process CPU through exit, including setup and shutdown, divided by warmup plus timed requests",
+    "binaries": {
+      "Clyth H2O": "45c057dd6d8646efc52c7f88cb970d31eb6c75edbe98b0172af445b68e42a45d",
+      "C H2O": "20076ab4185e63bef7728143867ca4632037e589b35b1b324522a63b5508fa01",
+      "Clyth H2O baseline": "8601624c5cb39ab1de04fdeed0c7332d4decf4df1aa38144df4533c1f74a6d0b"
+    },
+    "correctness": {
+      "Clyth H2O": {
+        "status": "PASS",
+        "command": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/inline-slot-servers/candidate",
+          "59243"
+        ],
+        "audit": {
+          "liveEntities": 0,
+          "liveRegions": 0,
+          "dynamicGuards": 0,
+          "regionsCreated": 38982,
+          "entitiesCreated": 36024,
+          "entitiesDestroyed": 36024,
+          "guardsCreated": 280939,
+          "guardsEnded": 280939,
+          "staticEntities": 0,
+          "staticBorrows": 0,
+          "moves": 0,
+          "promotions": 0,
+          "splits": 0,
+          "cleanupDrains": 41943,
+          "cleanupRegionsVisited": 108087,
+          "openRegions": 0,
+          "closingRegions": 0,
+          "externalRootGuards": 0,
+          "crossRegionGuards": 0,
+          "closingCrossRegionGuards": 0
+        }
+      },
+      "C H2O": {
+        "status": "PASS",
+        "command": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/upstream-musl/h2o",
+          "-c",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/inline-slot-matched/check-upstream.yaml"
+        ],
+        "audit": null
+      },
+      "Clyth H2O baseline": {
+        "status": "PASS",
+        "command": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/inline-slot-servers/baseline",
+          "44679"
+        ],
+        "audit": {
+          "liveEntities": 0,
+          "liveRegions": 0,
+          "dynamicGuards": 0,
+          "regionsCreated": 38979,
+          "entitiesCreated": 36021,
+          "entitiesDestroyed": 36021,
+          "guardsCreated": 280903,
+          "guardsEnded": 280903,
+          "staticEntities": 0,
+          "staticBorrows": 0,
+          "moves": 0,
+          "promotions": 0,
+          "splits": 0,
+          "cleanupDrains": 41954,
+          "cleanupRegionsVisited": 108094,
+          "openRegions": 0,
+          "closingRegions": 0,
+          "externalRootGuards": 0,
+          "crossRegionGuards": 0,
+          "closingCrossRegionGuards": 0
+        }
+      }
+    },
+    "rows": [
+      {
+        "lane": "Clyth H2O",
+        "trial": 0,
+        "command": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/inline-slot-servers/candidate",
+          "36897"
+        ],
+        "seconds": 0.1727115,
+        "requests_per_second": 23715.849842077685,
+        "p50_us": 658.33,
+        "p95_us": 677.545,
+        "p99_us": 937.987,
+        "server_cpu_ns_per_request": 41766.31433823529,
+        "peak_rss_kib": 25540
+      },
+      {
+        "lane": "C H2O",
+        "trial": 0,
+        "command": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/upstream-musl/h2o",
+          "-c",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/inline-slot-matched/upstream-0.yaml"
+        ],
+        "seconds": 0.011874205,
+        "requests_per_second": 344949.409244661,
+        "p50_us": 38.126,
+        "p95_us": 43.12,
+        "p99_us": 65.738,
+        "server_cpu_ns_per_request": 1511.0294117647059,
+        "peak_rss_kib": 25700
+      },
+      {
+        "lane": "Clyth H2O baseline",
+        "trial": 0,
+        "command": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/inline-slot-servers/baseline",
+          "38701"
+        ],
+        "seconds": 0.189861182,
+        "requests_per_second": 21573.656904758973,
+        "p50_us": 717.416,
+        "p95_us": 927.411,
+        "p99_us": 958.826,
+        "server_cpu_ns_per_request": 45365.34926470588,
+        "peak_rss_kib": 25700
+      },
+      {
+        "lane": "Clyth H2O",
+        "trial": 1,
+        "command": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/inline-slot-servers/candidate",
+          "60073"
+        ],
+        "seconds": 0.169577259,
+        "requests_per_second": 24154.18213594312,
+        "p50_us": 656.176,
+        "p95_us": 663.773,
+        "p99_us": 668.884,
+        "server_cpu_ns_per_request": 41576.976102941175,
+        "peak_rss_kib": 25700
+      },
+      {
+        "lane": "Clyth H2O baseline",
+        "trial": 1,
+        "command": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/inline-slot-servers/baseline",
+          "56393"
+        ],
+        "seconds": 0.183638661,
+        "requests_per_second": 22304.67145477607,
+        "p50_us": 710.952,
+        "p95_us": 719.472,
+        "p99_us": 728.492,
+        "server_cpu_ns_per_request": 45008.04227941176,
+        "peak_rss_kib": 25700
+      },
+      {
+        "lane": "C H2O",
+        "trial": 1,
+        "command": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/upstream-musl/h2o",
+          "-c",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/inline-slot-matched/upstream-1.yaml"
+        ],
+        "seconds": 0.011206556,
+        "requests_per_second": 365500.3374810245,
+        "p50_us": 37.855,
+        "p95_us": 42.444,
+        "p99_us": 43.559,
+        "server_cpu_ns_per_request": 1521.829044117647,
+        "peak_rss_kib": 25700
+      },
+      {
+        "lane": "C H2O",
+        "trial": 2,
+        "command": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/upstream-musl/h2o",
+          "-c",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/inline-slot-matched/upstream-2.yaml"
+        ],
+        "seconds": 0.011219893,
+        "requests_per_second": 365065.8700577626,
+        "p50_us": 37.932,
+        "p95_us": 42.524,
+        "p99_us": 43.261,
+        "server_cpu_ns_per_request": 1426.2408088235295,
+        "peak_rss_kib": 25700
+      },
+      {
+        "lane": "Clyth H2O",
+        "trial": 2,
+        "command": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/inline-slot-servers/candidate",
+          "50939"
+        ],
+        "seconds": 0.170410726,
+        "requests_per_second": 24036.045712286912,
+        "p50_us": 657.746,
+        "p95_us": 666.025,
+        "p99_us": 690.981,
+        "server_cpu_ns_per_request": 41607.99632352941,
+        "peak_rss_kib": 25700
+      },
+      {
+        "lane": "Clyth H2O baseline",
+        "trial": 2,
+        "command": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/inline-slot-servers/baseline",
+          "35271"
+        ],
+        "seconds": 0.183055362,
+        "requests_per_second": 22375.744448283356,
+        "p50_us": 708.884,
+        "p95_us": 716.08,
+        "p99_us": 720.329,
+        "server_cpu_ns_per_request": 44834.788602941175,
+        "peak_rss_kib": 25700
+      },
+      {
+        "lane": "C H2O",
+        "trial": 3,
+        "command": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/upstream-musl/h2o",
+          "-c",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/inline-slot-matched/upstream-3.yaml"
+        ],
+        "seconds": 0.011144707,
+        "requests_per_second": 367528.7291088047,
+        "p50_us": 37.694,
+        "p95_us": 42.241,
+        "p99_us": 42.894,
+        "server_cpu_ns_per_request": 1514.2463235294115,
+        "peak_rss_kib": 25700
+      },
+      {
+        "lane": "Clyth H2O baseline",
+        "trial": 3,
+        "command": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/inline-slot-servers/baseline",
+          "37417"
+        ],
+        "seconds": 0.184239592,
+        "requests_per_second": 22231.9207046442,
+        "p50_us": 713.562,
+        "p95_us": 720.895,
+        "p99_us": 724.766,
+        "server_cpu_ns_per_request": 45095.35845588235,
+        "peak_rss_kib": 25700
+      },
+      {
+        "lane": "Clyth H2O",
+        "trial": 3,
+        "command": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/inline-slot-servers/candidate",
+          "44593"
+        ],
+        "seconds": 0.169367631,
+        "requests_per_second": 24184.078007207885,
+        "p50_us": 654.977,
+        "p95_us": 664.372,
+        "p99_us": 677.094,
+        "server_cpu_ns_per_request": 41491.72794117646,
+        "peak_rss_kib": 25700
+      },
+      {
+        "lane": "Clyth H2O baseline",
+        "trial": 4,
+        "command": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/inline-slot-servers/baseline",
+          "42283"
+        ],
+        "seconds": 0.183371966,
+        "requests_per_second": 22337.111224515094,
+        "p50_us": 708.136,
+        "p95_us": 716.374,
+        "p99_us": 771.281,
+        "server_cpu_ns_per_request": 44827.20588235294,
+        "peak_rss_kib": 25700
+      },
+      {
+        "lane": "Clyth H2O",
+        "trial": 4,
+        "command": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/inline-slot-servers/candidate",
+          "54953"
+        ],
+        "seconds": 0.169786891,
+        "requests_per_second": 24124.359518427133,
+        "p50_us": 654.484,
+        "p95_us": 668.43,
+        "p99_us": 678.626,
+        "server_cpu_ns_per_request": 41493.106617647056,
+        "peak_rss_kib": 25700
+      },
+      {
+        "lane": "C H2O",
+        "trial": 4,
+        "command": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/upstream-musl/h2o",
+          "-c",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/inline-slot-matched/upstream-4.yaml"
+        ],
+        "seconds": 0.0112031,
+        "requests_per_second": 365613.0892342298,
+        "p50_us": 37.869,
+        "p95_us": 42.444,
+        "p99_us": 43.313,
+        "server_cpu_ns_per_request": 1546.6452205882351,
+        "peak_rss_kib": 25700
+      },
+      {
+        "lane": "Clyth H2O baseline",
+        "trial": 5,
+        "command": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/inline-slot-servers/baseline",
+          "51699"
+        ],
+        "seconds": 0.183084029,
+        "requests_per_second": 22372.240890547586,
+        "p50_us": 709.047,
+        "p95_us": 715.834,
+        "p99_us": 719.565,
+        "server_cpu_ns_per_request": 44791.36029411765,
+        "peak_rss_kib": 25700
+      },
+      {
+        "lane": "C H2O",
+        "trial": 5,
+        "command": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/upstream-musl/h2o",
+          "-c",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/inline-slot-matched/upstream-5.yaml"
+        ],
+        "seconds": 0.011209756,
+        "requests_per_second": 365395.9996988338,
+        "p50_us": 37.9,
+        "p95_us": 42.47,
+        "p99_us": 43.256,
+        "server_cpu_ns_per_request": 1489.4301470588234,
+        "peak_rss_kib": 25700
+      },
+      {
+        "lane": "Clyth H2O",
+        "trial": 5,
+        "command": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/inline-slot-servers/candidate",
+          "39661"
+        ],
+        "seconds": 0.169612927,
+        "requests_per_second": 24149.102739085447,
+        "p50_us": 655.92,
+        "p95_us": 663.265,
+        "p99_us": 667.224,
+        "server_cpu_ns_per_request": 41525.50551470588,
+        "peak_rss_kib": 25700
+      },
+      {
+        "lane": "Clyth H2O",
+        "trial": 6,
+        "command": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/inline-slot-servers/candidate",
+          "54709"
+        ],
+        "seconds": 0.169451506,
+        "requests_per_second": 24172.10738746695,
+        "p50_us": 653.717,
+        "p95_us": 663.012,
+        "p99_us": 676.831,
+        "server_cpu_ns_per_request": 41414.29227941176,
+        "peak_rss_kib": 25700
+      },
+      {
+        "lane": "C H2O",
+        "trial": 6,
+        "command": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/upstream-musl/h2o",
+          "-c",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/inline-slot-matched/upstream-6.yaml"
+        ],
+        "seconds": 0.011162147,
+        "requests_per_second": 366954.4936113097,
+        "p50_us": 37.73,
+        "p95_us": 42.301,
+        "p99_us": 42.998,
+        "server_cpu_ns_per_request": 1530.7904411764703,
+        "peak_rss_kib": 25700
+      },
+      {
+        "lane": "Clyth H2O baseline",
+        "trial": 6,
+        "command": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/inline-slot-servers/baseline",
+          "35601"
+        ],
+        "seconds": 0.18309017,
+        "requests_per_second": 22371.49050656297,
+        "p50_us": 709.074,
+        "p95_us": 716.829,
+        "p99_us": 720.445,
+        "server_cpu_ns_per_request": 44804.22794117647,
+        "peak_rss_kib": 25700
+      },
+      {
+        "lane": "Clyth H2O",
+        "trial": 7,
+        "command": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/inline-slot-servers/candidate",
+          "50763"
+        ],
+        "seconds": 0.169547421,
+        "requests_per_second": 24158.432937767895,
+        "p50_us": 656.303,
+        "p95_us": 662.897,
+        "p99_us": 665.345,
+        "server_cpu_ns_per_request": 41559.97242647058,
+        "peak_rss_kib": 25700
+      },
+      {
+        "lane": "Clyth H2O baseline",
+        "trial": 7,
+        "command": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/inline-slot-servers/baseline",
+          "55571"
+        ],
+        "seconds": 0.187422142,
+        "requests_per_second": 21854.4082160794,
+        "p50_us": 711.238,
+        "p95_us": 744.346,
+        "p99_us": 942.122,
+        "server_cpu_ns_per_request": 45024.12683823529,
+        "peak_rss_kib": 25700
+      },
+      {
+        "lane": "C H2O",
+        "trial": 7,
+        "command": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/upstream-musl/h2o",
+          "-c",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/inline-slot-matched/upstream-7.yaml"
+        ],
+        "seconds": 0.011500745,
+        "requests_per_second": 356150.840662931,
+        "p50_us": 38.164,
+        "p95_us": 42.948,
+        "p99_us": 50.87,
+        "server_cpu_ns_per_request": 1527.8033088235293,
+        "peak_rss_kib": 25700
+      },
+      {
+        "lane": "C H2O",
+        "trial": 8,
+        "command": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/upstream-musl/h2o",
+          "-c",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/inline-slot-matched/upstream-8.yaml"
+        ],
+        "seconds": 0.011268378,
+        "requests_per_second": 363495.08332077606,
+        "p50_us": 38.023,
+        "p95_us": 42.643,
+        "p99_us": 45.593,
+        "server_cpu_ns_per_request": 1474.9540441176468,
+        "peak_rss_kib": 25700
+      },
+      {
+        "lane": "Clyth H2O",
+        "trial": 8,
+        "command": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/inline-slot-servers/candidate",
+          "43737"
+        ],
+        "seconds": 0.172505845,
+        "requests_per_second": 23744.122988992054,
+        "p50_us": 658.39,
+        "p95_us": 693.522,
+        "p99_us": 904.171,
+        "server_cpu_ns_per_request": 41667.73897058824,
+        "peak_rss_kib": 25700
+      },
+      {
+        "lane": "Clyth H2O baseline",
+        "trial": 8,
+        "command": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/inline-slot-servers/baseline",
+          "47247"
+        ],
+        "seconds": 0.185160886,
+        "requests_per_second": 22121.302660001315,
+        "p50_us": 709.585,
+        "p95_us": 733.477,
+        "p99_us": 918.874,
+        "server_cpu_ns_per_request": 44901.654411764706,
+        "peak_rss_kib": 25700
+      },
+      {
+        "lane": "C H2O",
+        "trial": 9,
+        "command": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/upstream-musl/h2o",
+          "-c",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/inline-slot-matched/upstream-9.yaml"
+        ],
+        "seconds": 0.011197418,
+        "requests_per_second": 365798.6153593623,
+        "p50_us": 37.833,
+        "p95_us": 42.445,
+        "p99_us": 43.31,
+        "server_cpu_ns_per_request": 1530.1011029411766,
+        "peak_rss_kib": 25700
+      },
+      {
+        "lane": "Clyth H2O baseline",
+        "trial": 9,
+        "command": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/inline-slot-servers/baseline",
+          "48023"
+        ],
+        "seconds": 0.182905098,
+        "requests_per_second": 22394.127035212547,
+        "p50_us": 708.205,
+        "p95_us": 716.108,
+        "p99_us": 722.616,
+        "server_cpu_ns_per_request": 44745.86397058824,
+        "peak_rss_kib": 25700
+      },
+      {
+        "lane": "Clyth H2O",
+        "trial": 9,
+        "command": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/inline-slot-servers/candidate",
+          "47369"
+        ],
+        "seconds": 0.169191241,
+        "requests_per_second": 24209.291070806674,
+        "p50_us": 653.864,
+        "p95_us": 662.392,
+        "p99_us": 677.696,
+        "server_cpu_ns_per_request": 41435.43198529412,
+        "peak_rss_kib": 25700
+      },
+      {
+        "lane": "Clyth H2O baseline",
+        "trial": 10,
+        "command": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/inline-slot-servers/baseline",
+          "46715"
+        ],
+        "seconds": 0.184458359,
+        "requests_per_second": 22205.553720663862,
+        "p50_us": 712.449,
+        "p95_us": 720.844,
+        "p99_us": 738.84,
+        "server_cpu_ns_per_request": 45099.95404411764,
+        "peak_rss_kib": 25700
+      },
+      {
+        "lane": "Clyth H2O",
+        "trial": 10,
+        "command": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/inline-slot-servers/candidate",
+          "35339"
+        ],
+        "seconds": 0.168568292,
+        "requests_per_second": 24298.757206367136,
+        "p50_us": 652.41,
+        "p95_us": 659.607,
+        "p99_us": 662.65,
+        "server_cpu_ns_per_request": 41304.6875,
+        "peak_rss_kib": 25700
+      },
+      {
+        "lane": "C H2O",
+        "trial": 10,
+        "command": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/upstream-musl/h2o",
+          "-c",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/inline-slot-matched/upstream-10.yaml"
+        ],
+        "seconds": 0.011244305,
+        "requests_per_second": 364273.2921243243,
+        "p50_us": 37.972,
+        "p95_us": 42.603,
+        "p99_us": 44.262,
+        "server_cpu_ns_per_request": 1491.7279411764703,
+        "peak_rss_kib": 25700
+      },
+      {
+        "lane": "Clyth H2O baseline",
+        "trial": 11,
+        "command": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/inline-slot-servers/baseline",
+          "50751"
+        ],
+        "seconds": 0.184052502,
+        "requests_per_second": 22254.519528346318,
+        "p50_us": 710.062,
+        "p95_us": 719.026,
+        "p99_us": 742.706,
+        "server_cpu_ns_per_request": 44934.742647058825,
+        "peak_rss_kib": 25700
+      },
+      {
+        "lane": "C H2O",
+        "trial": 11,
+        "command": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/upstream-musl/h2o",
+          "-c",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/inline-slot-matched/upstream-11.yaml"
+        ],
+        "seconds": 0.011214094,
+        "requests_per_second": 365254.6518693351,
+        "p50_us": 37.914,
+        "p95_us": 42.48,
+        "p99_us": 43.248,
+        "server_cpu_ns_per_request": 1525.9650735294115,
+        "peak_rss_kib": 25700
+      },
+      {
+        "lane": "Clyth H2O",
+        "trial": 11,
+        "command": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/inline-slot-servers/candidate",
+          "32801"
+        ],
+        "seconds": 0.169497531,
+        "requests_per_second": 24165.543744705046,
+        "p50_us": 655.532,
+        "p95_us": 663.692,
+        "p99_us": 669.95,
+        "server_cpu_ns_per_request": 41484.37499999999,
+        "peak_rss_kib": 25700
+      }
+    ],
+    "summary": {
+      "Clyth H2O": {
+        "requests_per_second": {
+          "median": 24156.307536855507,
+          "min": 23715.849842077685,
+          "max": 24298.757206367136
+        },
+        "p50_us": {
+          "median": 655.726,
+          "min": 652.41,
+          "max": 658.39
+        },
+        "p95_us": {
+          "median": 663.7325000000001,
+          "min": 659.607,
+          "max": 693.522
+        },
+        "p99_us": {
+          "median": 676.9625000000001,
+          "min": 662.65,
+          "max": 937.987
+        },
+        "server_cpu_ns_per_request": {
+          "median": 41509.30606617647,
+          "min": 41304.6875,
+          "max": 41766.31433823529
+        }
+      },
+      "C H2O": {
+        "requests_per_second": {
+          "median": 365325.32578408445,
+          "min": 344949.409244661,
+          "max": 367528.7291088047
+        },
+        "p50_us": {
+          "median": 37.907,
+          "min": 37.694,
+          "max": 38.164
+        },
+        "p95_us": {
+          "median": 42.474999999999994,
+          "min": 42.241,
+          "max": 43.12
+        },
+        "p99_us": {
+          "median": 43.3115,
+          "min": 42.894,
+          "max": 65.738
+        },
+        "server_cpu_ns_per_request": {
+          "median": 1518.0376838235293,
+          "min": 1426.2408088235295,
+          "max": 1546.6452205882351
+        }
+      },
+      "Clyth H2O baseline": {
+        "requests_per_second": {
+          "median": 22279.595491561195,
+          "min": 21573.656904758973,
+          "max": 22394.127035212547
+        },
+        "p50_us": {
+          "median": 709.8235,
+          "min": 708.136,
+          "max": 717.416
+        },
+        "p95_us": {
+          "median": 719.249,
+          "min": 715.834,
+          "max": 927.411
+        },
+        "p99_us": {
+          "median": 733.6659999999999,
+          "min": 719.565,
+          "max": 958.826
+        },
+        "server_cpu_ns_per_request": {
+          "median": 44918.19852941176,
+          "min": 44745.86397058824,
+          "max": 45365.34926470588
+        }
+      }
+    }
+  },
+  "h2Baseline": {
+    "status": "PASS",
+    "protocol": "HTTP/2 prior knowledge, plaintext GET /, 13 bytes, one connection, pipeline 16",
+    "settings": {
+      "clyth": "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/native/server",
+      "upstream": "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/upstream-musl/h2o",
+      "work": "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/matched-pairs-v2",
+      "server_cpu": 2,
+      "client_cpu": 6,
+      "pairs": 7,
+      "requests": 4096,
+      "warmup": 256
+    },
+    "cpuScope": "Server process CPU through exit, including setup and shutdown, divided by warmup plus timed requests",
+    "binaries": {
+      "Clyth H2O": "957efdbc110c6123fde3b9fb24c32df2e0ec259b2942b3104aea222d0dd84421",
+      "C H2O": "20076ab4185e63bef7728143867ca4632037e589b35b1b324522a63b5508fa01"
+    },
+    "correctness": {
+      "Clyth H2O": {
+        "status": "PASS",
+        "command": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/native/server",
+          "56861"
+        ],
+        "audit": {
+          "liveEntities": 0,
+          "liveRegions": 0,
+          "dynamicGuards": 0,
+          "regionsCreated": 38982,
+          "entitiesCreated": 36024,
+          "entitiesDestroyed": 36024,
+          "guardsCreated": 280943,
+          "guardsEnded": 280943,
+          "staticEntities": 0,
+          "staticBorrows": 0,
+          "moves": 0,
+          "promotions": 0,
+          "splits": 0,
+          "cleanupDrains": 41943,
+          "cleanupRegionsVisited": 108087,
+          "openRegions": 0,
+          "closingRegions": 0,
+          "externalRootGuards": 0,
+          "crossRegionGuards": 0,
+          "closingCrossRegionGuards": 0
+        }
+      },
+      "C H2O": {
+        "status": "PASS",
+        "command": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/upstream-musl/h2o",
+          "-c",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/matched-pairs-v2/check-upstream.yaml"
+        ],
+        "audit": null
+      }
+    },
+    "rows": [
+      {
+        "lane": "Clyth H2O",
+        "trial": 0,
+        "command": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/native/server",
+          "52123"
+        ],
+        "seconds": 0.201576914,
+        "requests_per_second": 20319.787215315737,
+        "p50_us": 780.741,
+        "p95_us": 791.391,
+        "p99_us": 803.489,
+        "server_cpu_ns_per_request": 49320.3125,
+        "peak_rss_kib": 25716
+      },
+      {
+        "lane": "C H2O",
+        "trial": 0,
+        "command": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/upstream-musl/h2o",
+          "-c",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/matched-pairs-v2/upstream-0.yaml"
+        ],
+        "seconds": 0.011515949,
+        "requests_per_second": 355680.6304022361,
+        "p50_us": 38.434,
+        "p95_us": 43.725,
+        "p99_us": 62.467,
+        "server_cpu_ns_per_request": 1538.1433823529412,
+        "peak_rss_kib": 25876
+      },
+      {
+        "lane": "C H2O",
+        "trial": 1,
+        "command": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/upstream-musl/h2o",
+          "-c",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/matched-pairs-v2/upstream-1.yaml"
+        ],
+        "seconds": 0.01129544,
+        "requests_per_second": 362624.2094154809,
+        "p50_us": 38.098,
+        "p95_us": 42.767,
+        "p99_us": 44.978,
+        "server_cpu_ns_per_request": 1492.4172794117646,
+        "peak_rss_kib": 25876
+      },
+      {
+        "lane": "Clyth H2O",
+        "trial": 1,
+        "command": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/native/server",
+          "46061"
+        ],
+        "seconds": 0.201703257,
+        "requests_per_second": 20307.05929552739,
+        "p50_us": 781.143,
+        "p95_us": 792.845,
+        "p99_us": 809.815,
+        "server_cpu_ns_per_request": 49371.09375,
+        "peak_rss_kib": 25876
+      },
+      {
+        "lane": "Clyth H2O",
+        "trial": 2,
+        "command": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/native/server",
+          "33525"
+        ],
+        "seconds": 0.20143026,
+        "requests_per_second": 20334.581308687186,
+        "p50_us": 779.414,
+        "p95_us": 790.181,
+        "p99_us": 813.1,
+        "server_cpu_ns_per_request": 49293.887867647056,
+        "peak_rss_kib": 25876
+      },
+      {
+        "lane": "C H2O",
+        "trial": 2,
+        "command": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/upstream-musl/h2o",
+          "-c",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/matched-pairs-v2/upstream-2.yaml"
+        ],
+        "seconds": 0.011182727,
+        "requests_per_second": 366279.17322849785,
+        "p50_us": 37.742,
+        "p95_us": 42.361,
+        "p99_us": 44.383,
+        "server_cpu_ns_per_request": 1502.0680147058822,
+        "peak_rss_kib": 25876
+      },
+      {
+        "lane": "C H2O",
+        "trial": 3,
+        "command": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/upstream-musl/h2o",
+          "-c",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/matched-pairs-v2/upstream-3.yaml"
+        ],
+        "seconds": 0.011370929,
+        "requests_per_second": 360216.83012883115,
+        "p50_us": 38.235,
+        "p95_us": 43.395,
+        "p99_us": 49.104,
+        "server_cpu_ns_per_request": 1507.3529411764705,
+        "peak_rss_kib": 25876
+      },
+      {
+        "lane": "Clyth H2O",
+        "trial": 3,
+        "command": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/native/server",
+          "42347"
+        ],
+        "seconds": 0.201046888,
+        "requests_per_second": 20373.35688578278,
+        "p50_us": 777.412,
+        "p95_us": 798.068,
+        "p99_us": 819.638,
+        "server_cpu_ns_per_request": 49232.07720588235,
+        "peak_rss_kib": 25876
+      },
+      {
+        "lane": "Clyth H2O",
+        "trial": 4,
+        "command": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/native/server",
+          "44455"
+        ],
+        "seconds": 0.201925516,
+        "requests_per_second": 20284.70735714252,
+        "p50_us": 780.439,
+        "p95_us": 804.358,
+        "p99_us": 832.185,
+        "server_cpu_ns_per_request": 49464.38419117647,
+        "peak_rss_kib": 25876
+      },
+      {
+        "lane": "C H2O",
+        "trial": 4,
+        "command": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/upstream-musl/h2o",
+          "-c",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/matched-pairs-v2/upstream-4.yaml"
+        ],
+        "seconds": 0.012380944,
+        "requests_per_second": 330830.99317790306,
+        "p50_us": 38.76,
+        "p95_us": 48.214,
+        "p99_us": 186.634,
+        "server_cpu_ns_per_request": 1574.4485294117646,
+        "peak_rss_kib": 25876
+      },
+      {
+        "lane": "C H2O",
+        "trial": 5,
+        "command": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/upstream-musl/h2o",
+          "-c",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/matched-pairs-v2/upstream-5.yaml"
+        ],
+        "seconds": 0.011240582,
+        "requests_per_second": 364393.9433029357,
+        "p50_us": 37.906,
+        "p95_us": 42.558,
+        "p99_us": 43.757,
+        "server_cpu_ns_per_request": 1489.8897058823527,
+        "peak_rss_kib": 25876
+      },
+      {
+        "lane": "Clyth H2O",
+        "trial": 5,
+        "command": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/native/server",
+          "44387"
+        ],
+        "seconds": 0.202022554,
+        "requests_per_second": 20274.963952787173,
+        "p50_us": 781.795,
+        "p95_us": 797.514,
+        "p99_us": 815.782,
+        "server_cpu_ns_per_request": 49454.044117647056,
+        "peak_rss_kib": 25876
+      },
+      {
+        "lane": "Clyth H2O",
+        "trial": 6,
+        "command": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/native/server",
+          "49333"
+        ],
+        "seconds": 0.200860349,
+        "requests_per_second": 20392.277621702233,
+        "p50_us": 776.248,
+        "p95_us": 787.69,
+        "p99_us": 831.769,
+        "server_cpu_ns_per_request": 49135.34007352941,
+        "peak_rss_kib": 25876
+      },
+      {
+        "lane": "C H2O",
+        "trial": 6,
+        "command": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/upstream-musl/h2o",
+          "-c",
+          "/home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/matched-pairs-v2/upstream-6.yaml"
+        ],
+        "seconds": 0.011764615,
+        "requests_per_second": 348162.6895567768,
+        "p50_us": 38.446,
+        "p95_us": 44.035,
+        "p99_us": 50.988,
+        "server_cpu_ns_per_request": 1524.1268382352941,
+        "peak_rss_kib": 25876
+      }
+    ],
+    "summary": {
+      "Clyth H2O": {
+        "requests_per_second": {
+          "median": 20319.787215315737,
+          "min": 20274.963952787173,
+          "max": 20392.277621702233
+        },
+        "p50_us": {
+          "median": 780.439,
+          "min": 776.248,
+          "max": 781.795
+        },
+        "p95_us": {
+          "median": 792.845,
+          "min": 787.69,
+          "max": 804.358
+        },
+        "p99_us": {
+          "median": 815.782,
+          "min": 803.489,
+          "max": 832.185
+        },
+        "server_cpu_ns_per_request": {
+          "median": 49320.3125,
+          "min": 49135.34007352941,
+          "max": 49464.38419117647
+        }
+      },
+      "C H2O": {
+        "requests_per_second": {
+          "median": 360216.83012883115,
+          "min": 330830.99317790306,
+          "max": 366279.17322849785
+        },
+        "p50_us": {
+          "median": 38.235,
+          "min": 37.742,
+          "max": 38.76
+        },
+        "p95_us": {
+          "median": 43.395,
+          "min": 42.361,
+          "max": 48.214
+        },
+        "p99_us": {
+          "median": 49.104,
+          "min": 43.757,
+          "max": 186.634
+        },
+        "server_cpu_ns_per_request": {
+          "median": 1507.3529411764705,
+          "min": 1489.8897058823527,
+          "max": 1574.4485294117646
+        }
+      }
+    }
+  },
+  "compiler": {
+    "status": "PASS",
+    "workload": "Public canonical Clyth -j4 release builds on CPUs 2, 4, 6 and 8 with fresh Zig caches and the same output runtime archive. The second compiler was produced by the first build.",
+    "equivalence": "All 114 LLVM units, release executable bytes and shutdown counters matched. The backend reached 4 workers.",
+    "rows": [
+      {
+        "lane": "Separate slot and guard",
+        "wallSeconds": 101.93,
+        "peakRssKiB": 2226260,
+        "phases": {
+          "parse": 0.000976255,
+          "parallel-discovery": 1.698979738,
+          "analysis": 29.210396603,
+          "native-window": 0.765713971,
+          "backend_window": 58.845098144,
+          "link": 10.010052822
+        },
+        "backendPeakWorkers": 4,
+        "linkCompletedMonotonicNs": 194329250597437,
+        "processExitStatus": 0,
+        "shutdown": {
+          "liveEntities": 0,
+          "liveRegions": 0,
+          "dynamicGuards": 0,
+          "regionsCreated": 16858879,
+          "entitiesCreated": 3334900,
+          "entitiesDestroyed": 3334900,
+          "guardsCreated": 362835407,
+          "guardsEnded": 362835407,
+          "staticEntities": 0,
+          "staticBorrows": 0,
+          "moves": 0,
+          "promotions": 0,
+          "splits": 0,
+          "cleanupDrains": 18283540,
+          "cleanupRegionsVisited": 23602699,
+          "openRegions": 0,
+          "closingRegions": 0,
+          "externalRootGuards": 0,
+          "crossRegionGuards": 0,
+          "closingCrossRegionGuards": 0
+        },
+        "command": "taskset -c 2\\,4\\,6\\,8 timeout 480 /home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/module-source-layout/self/clythc build /home/dragoneye/Desktop/Github_Projects/Cobralyth/compiler/clyth/bootstrap-v1/cmd/clyth/main.clyth --mecc=true -j4 -o /home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/canonical-inline-slot/baseline/clythc",
+        "inputSha256": [
+          "7880f03bc675795f457c93f8c82472da00e5a99cd9439821424e88387aeb45c2  /home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/module-source-layout/self/clythc",
+          "976bcbbe640c7d86718ae06d83756635b87d25b90bed327c93bc70ebc7836800  /home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/runtime-inline-slot-v2/libclyth_og.a",
+          "2317bbb91798556d9d0f38aabdac23db83f0979b25f767259ae474546724087c  /home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/compiler-support/zig/x86_64-linux/zig-x86_64-linux-0.16.0/zig"
+        ],
+        "executableSha256": "ae4b18a033f25b508c79830a60f3bfec5537feac3e2d404ab038ac2b928bdd82"
+      },
+      {
+        "lane": "Slot and guard in one allocation",
+        "wallSeconds": 99.28,
+        "peakRssKiB": 2042428,
+        "phases": {
+          "parse": 0.000953108,
+          "parallel-discovery": 1.635845367,
+          "analysis": 28.133823805,
+          "native-window": 0.769763277,
+          "backend_window": 57.410775009,
+          "link": 10.028884824
+        },
+        "backendPeakWorkers": 4,
+        "linkCompletedMonotonicNs": 194428855175828,
+        "processExitStatus": 0,
+        "shutdown": {
+          "liveEntities": 0,
+          "liveRegions": 0,
+          "dynamicGuards": 0,
+          "regionsCreated": 16858879,
+          "entitiesCreated": 3334900,
+          "entitiesDestroyed": 3334900,
+          "guardsCreated": 362835407,
+          "guardsEnded": 362835407,
+          "staticEntities": 0,
+          "staticBorrows": 0,
+          "moves": 0,
+          "promotions": 0,
+          "splits": 0,
+          "cleanupDrains": 18283540,
+          "cleanupRegionsVisited": 23602699,
+          "openRegions": 0,
+          "closingRegions": 0,
+          "externalRootGuards": 0,
+          "crossRegionGuards": 0,
+          "closingCrossRegionGuards": 0
+        },
+        "command": "taskset -c 2\\,4\\,6\\,8 timeout 480 /home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/canonical-inline-slot/baseline/clythc build /home/dragoneye/Desktop/Github_Projects/Cobralyth/compiler/clyth/bootstrap-v1/cmd/clyth/main.clyth --mecc=true -j4 -o /home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/canonical-inline-slot/candidate/clythc",
+        "inputSha256": [
+          "ae4b18a033f25b508c79830a60f3bfec5537feac3e2d404ab038ac2b928bdd82  /home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/canonical-inline-slot/baseline/clythc",
+          "976bcbbe640c7d86718ae06d83756635b87d25b90bed327c93bc70ebc7836800  /home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/h2/runtime-inline-slot-v2/libclyth_og.a",
+          "2317bbb91798556d9d0f38aabdac23db83f0979b25f767259ae474546724087c  /home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/compiler-support/zig/x86_64-linux/zig-x86_64-linux-0.16.0/zig"
+        ],
+        "executableSha256": "ae4b18a033f25b508c79830a60f3bfec5537feac3e2d404ab038ac2b928bdd82"
+      }
+    ]
+  },
+  "compilerJobs": {
+    "status": "PASS",
+    "workload": "Identical public CLI and canonical release source at -j4 and -j8 with fresh Zig caches on CPUs 2,4,6,8,10,12,14,16",
+    "equivalence": "114 exact LLVM units and identical release executable at both job counts",
+    "rows": [
+      {
+        "jobs": 4,
+        "wallSeconds": 93.03,
+        "cpuSeconds": 227.96,
+        "peakRssKiB": 2061728,
+        "backendPeakWorkers": 4,
+        "phases": {
+          "parse": 0.001015116,
+          "parallel-discovery": 1.678635248,
+          "analysis": 28.921856028,
+          "native-window": 0.914569635,
+          "lower": 53.054661093,
+          "backend_window": 54.468114734,
+          "link": 5.749114228
+        },
+        "linkCompletedMonotonicNs": 196302365978298,
+        "exitWallClock": "2026-11-08T22:15:23,473886945-05:00",
+        "shutdown": {
+          "liveEntities": 0,
+          "liveRegions": 0,
+          "dynamicGuards": 0,
+          "regionsCreated": 16858879,
+          "entitiesCreated": 3334900,
+          "entitiesDestroyed": 3334900,
+          "guardsCreated": 362835407,
+          "guardsEnded": 362835407,
+          "staticEntities": 0,
+          "staticBorrows": 0,
+          "moves": 0,
+          "promotions": 0,
+          "splits": 0,
+          "cleanupDrains": 18283540,
+          "cleanupRegionsVisited": 23602699,
+          "openRegions": 0,
+          "closingRegions": 0,
+          "externalRootGuards": 0,
+          "crossRegionGuards": 0,
+          "closingCrossRegionGuards": 0
+        },
+        "command": "taskset -c 2\\,4\\,6\\,8\\,10\\,12\\,14\\,16 timeout 480 /home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/canonical-inline-slot/candidate/clythc build /home/dragoneye/Desktop/Github_Projects/Cobralyth/compiler/clyth/bootstrap-v1/cmd/clyth/main.clyth --mecc=true -j4 -o /home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/canonical-release-jobs/j4/clythc",
+        "executableSha256": "ae4b18a033f25b508c79830a60f3bfec5537feac3e2d404ab038ac2b928bdd82"
+      },
+      {
+        "jobs": 8,
+        "wallSeconds": 95.46000000000001,
+        "cpuSeconds": 237.32,
+        "peakRssKiB": 2050504,
+        "backendPeakWorkers": 7,
+        "phases": {
+          "parse": 0.001591325,
+          "parallel-discovery": 1.708433259,
+          "analysis": 29.837367366,
+          "native-window": 0.903991535,
+          "lower": 54.39634314099998,
+          "backend_window": 55.865025572,
+          "link": 5.816664732
+        },
+        "linkCompletedMonotonicNs": 196398078268523,
+        "exitWallClock": "2026-11-08T22:16:59,211234997-05:00",
+        "shutdown": {
+          "liveEntities": 0,
+          "liveRegions": 0,
+          "dynamicGuards": 0,
+          "regionsCreated": 16858879,
+          "entitiesCreated": 3334900,
+          "entitiesDestroyed": 3334900,
+          "guardsCreated": 362835407,
+          "guardsEnded": 362835407,
+          "staticEntities": 0,
+          "staticBorrows": 0,
+          "moves": 0,
+          "promotions": 0,
+          "splits": 0,
+          "cleanupDrains": 18283540,
+          "cleanupRegionsVisited": 23602699,
+          "openRegions": 0,
+          "closingRegions": 0,
+          "externalRootGuards": 0,
+          "crossRegionGuards": 0,
+          "closingCrossRegionGuards": 0
+        },
+        "command": "taskset -c 2\\,4\\,6\\,8\\,10\\,12\\,14\\,16 timeout 480 /home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/canonical-inline-slot/candidate/clythc build /home/dragoneye/Desktop/Github_Projects/Cobralyth/compiler/clyth/bootstrap-v1/cmd/clyth/main.clyth --mecc=true -j8 -o /home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/canonical-release-jobs/j8/clythc",
+        "executableSha256": "ae4b18a033f25b508c79830a60f3bfec5537feac3e2d404ab038ac2b928bdd82"
+      }
+    ]
+  },
+  "goBootstrap": [
+    {
+      "jobs": 4,
+      "status": "FAIL",
+      "reason": "Ownership analysis stopped before LLVM emission. The first unresolved backing is at core_calls.clyth:172.",
+      "diagnostics": 1018,
+      "command": "timeout 480 /home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/go/go-clyth-cache build /home/dragoneye/Desktop/Github_Projects/Cobralyth/compiler/clyth/bootstrap-v1/cmd/clyth/main.clyth --mecc=true -j4 -o /home/dragoneye/Desktop/Github_Projects/Cobralyth/.build/v1-integration/go/canonical-native-abi/program",
+      "exitCode": 2
+    },
+    {
+      "jobs": 8,
+      "status": "UNAVAILABLE",
+      "reason": "Bootstrap timing requires a linked canonical release build with Clyth parity."
+    }
+  ]
+}

@@ -1,0 +1,594 @@
+{
+  "validationMode": "static-only",
+  "frontendSha256": null,
+  "pages": {
+    "abi": {
+      "title": "Native ABI and trusted resources",
+      "html_sha256": "6bacb8621f0311b5d3a994051b723e91d5d3a771cb850b43a0f022e0bd0e1710",
+      "examples": [
+        {
+          "source_sha256": "d9436cac1fa96c3ad5dd9699c0051c6b2aedf5595f320caef8933f687ecd9df9",
+          "result": "native check not run (static-only)",
+          "priorArticleReceipt": {
+            "article": "abi",
+            "result": "native exit 0"
+          }
+        }
+      ]
+    },
+    "advanced": {
+      "title": "Language design and extension points",
+      "html_sha256": "bf9c295554c07ad36f851954dcf0184c7e232e8cb6764fa9fc63ae4785ed5ab1",
+      "redirect": "compiler-overview"
+    },
+    "architecture": {
+      "title": "Current architecture",
+      "html_sha256": "9746e54bcf2d1ef74b693c03f05f86d7004527ebf37d22211eeda65ee2348cbc"
+    },
+    "basics": {
+      "title": "Basics and control flow",
+      "html_sha256": "01c31cc4a1aee3ea6741df4bd0d7c9fa6482d4d9f91c27c93d6e0a59e2fc17c3",
+      "examples": [
+        {
+          "source_sha256": "7834e0bfd8b8fcdb70e55676ee2c81135512f4829b13dde986a91cde765946b0",
+          "result": "native check not run (static-only)",
+          "priorSpecificationReceipt": "integer-contract"
+        },
+        {
+          "source_sha256": "39f875d1d3105c3b2825265a6235b30d674c59ecd91b7f9de7c15bc9e6013108",
+          "result": "native check not run (static-only)",
+          "priorSpecificationReceipt": "sequence-query"
+        },
+        {
+          "source_sha256": "d770d6b8f60fdf2ac38b5957a899e2abc460f45315eadcfa44d50de2ca8d7366",
+          "result": "native check not run (static-only)",
+          "priorArticleReceipt": {
+            "article": "basics",
+            "result": "native exit 0"
+          }
+        },
+        {
+          "source_sha256": "603f316fbb19404ea15349fe43df46b266c8a26ef8a788a1629d68a607924893",
+          "result": "shell syntax checked",
+          "priorArticleReceipt": {
+            "article": "basics",
+            "result": "shell syntax checked"
+          }
+        }
+      ]
+    },
+    "collections": {
+      "title": "Collections",
+      "html_sha256": "97a954796fc593e1f6fb3efe5081ecdb66a7e7a9d5a9bc31ca73fc47e1da9ee8",
+      "examples": [
+        {
+          "source_sha256": "7d51cd83f08cb0b6d83586d3e170dcad7c8e8c107b4b45da7f0c1fa0d1550b2b",
+          "result": "native check not run (static-only)",
+          "priorArticleReceipt": {
+            "article": "collections",
+            "result": "native exit 0"
+          }
+        },
+        {
+          "source_sha256": "13fa45876458095914dfe1773bea9e0162b802b9484e2f694e2bab671f7e8c5f",
+          "result": "native check not run (static-only)",
+          "priorArticleReceipt": {
+            "article": "collections",
+            "result": "native exit 0"
+          }
+        },
+        {
+          "source_sha256": "d145146edf2abc58db87b2991d4e7009bdfd32c8dce1b1d5a6a4ee49e32ed051",
+          "result": "native check not run (static-only)",
+          "priorSpecificationReceipt": "collection-lookup"
+        },
+        {
+          "source_sha256": "d5df094e4776cffad3d7549e8f1d3ca874981e59c7da459b0958d5c51790d920",
+          "result": "native check not run (static-only)",
+          "priorSpecificationReceipt": "move-across-directories"
+        }
+      ]
+    },
+    "compiler-overview": {
+      "title": "Compiler overview",
+      "html_sha256": "1ee4940f5e4fbb8202457a4fd107ca10c4c5f327417a428d7fda19db279143cf"
+    },
+    "bootstrap-versioning": {
+      "title": "Bootstrap seed and compiler generations",
+      "html_sha256": "5df56ece2627b4a17374b5a525e73642de45f2ebfedd0139918db5caa4c35791",
+      "examples": [
+        {
+          "source_sha256": "0135a8684254983d907e323e1514ac232afba8f236a4925d6e5119794ac4cd91",
+          "result": "shell syntax checked"
+        },
+        {
+          "source_sha256": "58e8f088320894c23021057da8a9047a957495560176a261c7418e171b4c48ad",
+          "result": "shell syntax checked"
+        }
+      ]
+    },
+    "debugging": {
+      "title": "CDB and native debugging (experimental)",
+      "html_sha256": "51cbcfdab59305466900c5d8ac581af325c4479ba452831c777d6ec01b5b28a5",
+      "examples": [
+        {
+          "source_sha256": "91c3427f6fc4223a74dd1b47d8a0201832f6930a6effdc30e1c556e377a1a282",
+          "result": "shell syntax checked"
+        },
+        {
+          "source_sha256": "ff255064f1c94c775947b39527f5407167207517907c7edbcdb72d847904ce4b",
+          "result": "shell syntax checked"
+        },
+        {
+          "source_sha256": "d182cab4ec3597da22bc2f8a5433436fee16d527897dbe91dbd42b4709ae981b",
+          "result": "shell syntax checked"
+        },
+        {
+          "source_sha256": "a50cf9e01cd24aff05fe466004ad84e03752adea41a52efe5bf1f0e21d71e127",
+          "result": "shell syntax checked"
+        },
+        {
+          "source_sha256": "59774b46a0a1de970acad4ff5525ceef8f475c1abe4ff5cab82c43b3b50a34fd",
+          "result": "shell syntax checked"
+        },
+        {
+          "source_sha256": "fa58d8c9181b09e953d41420a3431c074d66ef749e4085f3fa5c5fe129d5f196",
+          "result": "shell syntax checked"
+        }
+      ]
+    },
+    "design-principles": {
+      "title": "Design principles",
+      "html_sha256": "4eaf2dfd3969bd29c6e1b9359adb9491762535a211c4db80786c545c048927b3",
+      "redirect": "why-clyth"
+    },
+    "development-history": {
+      "title": "Development history",
+      "html_sha256": "be717670c3c704bd98656142a3a27e93a14e710713e93d4fd2ae3366601eb034",
+      "historical": true
+    },
+    "distribution": {
+      "title": "Distribution packages and installation",
+      "html_sha256": "056ddf71999e368b0cef6dba378ba4d803e495ae9a30beaf559ae9cb1d132d6a",
+      "examples": [
+        {
+          "source_sha256": "56c61781e94a266a346afc80de6e18d76103cb38e25504e5f960f0b2d23ff544",
+          "result": "shell syntax checked"
+        },
+        {
+          "source_sha256": "868111dd05eeceb12fe1b0a090d9de47c1149af9a149d6db2ff6c6f198ca1c5f",
+          "result": "shell syntax checked"
+        }
+      ]
+    },
+    "faults": {
+      "title": "Exceptions and fault boundaries",
+      "html_sha256": "906876bc9ab10a27ae01c90981124836ebd94640dcde27317cd2efbd11d9d66b",
+      "examples": [
+        {
+          "source_sha256": "da7ffd164ec29d6146e62ffb0e5abf728e7b9819e83041803ced62cad116d6f4",
+          "result": "native check not run (static-only)",
+          "priorArticleReceipt": {
+            "article": "faults",
+            "result": "native exit 0"
+          }
+        },
+        {
+          "source_sha256": "67dcdc685c166eed0b45936e1c76061fcfbe8dfd64e9b4b19453d171e61f9fe0",
+          "result": "native check not run (static-only)",
+          "priorSpecificationReceipt": "handler-boundary"
+        }
+      ]
+    },
+    "file-io": {
+      "title": "File I/O",
+      "html_sha256": "a67fc43ab1a868eac3375da98040c4435a0bd677c95aa7cd7842ae4b3a8e020c",
+      "examples": [
+        {
+          "source_sha256": "a4674ac6b09071d5fb1c3bd2fa87b08d85847c4a5237de587cafb1d99a69f9dd",
+          "result": "native check not run (static-only)",
+          "priorArticleReceipt": {
+            "article": "file-io",
+            "result": "native exit 0"
+          }
+        }
+      ]
+    },
+    "functions": {
+      "title": "Functions and borrowed results",
+      "html_sha256": "914bd37fc8c83f608cd1c8850061e219b7289eb09c1ff129611d3170fc2297a4",
+      "examples": [
+        {
+          "source_sha256": "c73b6734c25a7050e6d137d9dc014b70cdbdbe56ade04a00eef2954c548cf91d",
+          "result": "native check not run (static-only)",
+          "priorArticleReceipt": {
+            "article": "functions",
+            "result": "native exit 0"
+          }
+        }
+      ]
+    },
+    "getting-started": {
+      "title": "Getting started: install, compile and run",
+      "html_sha256": "4d3a86b1a87ff0e8d5275de88bf7e6778e4c31cfa6a3059c3d4769c40a5390c7",
+      "examples": [
+        {
+          "source_sha256": "5023b25c5fc21fd9294c3d2658b80c188ec143b871a533cde04d644b6935bdd9",
+          "result": "shell syntax checked"
+        },
+        {
+          "source_sha256": "de235f7e1ab6e84e7fbd59225c765427ac4958535b2694375d2c5e9c4e481d9a",
+          "result": "native check not run (static-only)"
+        },
+        {
+          "source_sha256": "e247c485b9d3258aa5c67012a2bebdc836144ecf65efce40619bdbf176865c25",
+          "result": "shell syntax checked"
+        }
+      ]
+    },
+    "hashing": {
+      "title": "Hashing and grouped lookup",
+      "html_sha256": "2095ab1b2be5226c8cca9a82a0e4edf9c5ca21c81f50fbe64025bd671906620b",
+      "examples": [
+        {
+          "source_sha256": "b256c25f787b45dd04cdee34facf5cdd049a03eee3eddedd49e7d37238553e4e",
+          "result": "native check not run (static-only)",
+          "priorSpecificationReceipt": "record-key"
+        }
+      ]
+    },
+    "historical-specifications": {
+      "title": "Historical specifications",
+      "html_sha256": "dceaaef95cb5537e7fee660d6e748ea89d046fb60004c086728418947a05dfca"
+    },
+    "https": {
+      "title": "HTTP services and experimental TLS",
+      "html_sha256": "e415d946b94ab98f93f318b9f3ce3168022541e4b45fe83fb86e32b3eeeb3fae",
+      "examples": [
+        {
+          "source_sha256": "35025fe442a7bf0d846c70b3d5b74aac21b2911fa6fe1084da2e2900ed5b566a",
+          "result": "shell syntax checked"
+        },
+        {
+          "source_sha256": "77b9e0d3a0a8a1ae2c52ff4a3142d03f8212ece031b0d310044dee2ae83742d7",
+          "result": "manual service example (optional package required; not executed)"
+        },
+        {
+          "source_sha256": "ec5beeca5eaf5f9f8fbddd5e8ca6f64f2c93bf51843c0cc50f6a50018270f231",
+          "result": "shell syntax checked"
+        },
+        {
+          "source_sha256": "8435e5eeb5e8bdc5fa40a860abf6176fdfe831e9d4361929ae8e549cb2589e9c",
+          "result": "shell syntax checked"
+        }
+      ]
+    },
+    "json": {
+      "title": "JSON",
+      "html_sha256": "559c469150355d11f21724004bb092736890ca5bce6ec20375f290ac75ec7681",
+      "examples": [
+        {
+          "source_sha256": "7949b301f11c434bd82da0e6dad22f0f1c8c87956c0efa3dce9b2c1b86906de3",
+          "result": "native check not run (static-only)",
+          "priorArticleReceipt": {
+            "article": "json",
+            "result": "native exit 0"
+          }
+        },
+        {
+          "source_sha256": "b74ddb4a00dfa9601879d26db83e27040603724a73ef1c1b19b1e42873b2cfc8",
+          "result": "native check not run (static-only)",
+          "priorArticleReceipt": {
+            "article": "json",
+            "result": "native exit 0"
+          }
+        }
+      ]
+    },
+    "language": {
+      "title": "Language guide",
+      "html_sha256": "bc52f67025e3e375718c9e4eb868b1a8a3f1ed6d97cc87dc863263ae7f0dba23"
+    },
+    "mecc": {
+      "title": "Historical ownership architectures",
+      "html_sha256": "96db066564a342f7d7bffc8f3d4a23a413f2b6f94ce27e86536ffd2879dbd7e7",
+      "historical": true
+    },
+    "modules": {
+      "title": "Source modules and imports",
+      "html_sha256": "4b4ebe612c4e5cdd2e99bcb5235b1cf2d923d842488cc6a8f538f5d1798dd3e2",
+      "examples": [
+        {
+          "source_sha256": "8ecefc3549d37fdc21197c738db414143b5e97d863b7600eb8bd11dfd7c5acbe",
+          "result": "native check not run (static-only)",
+          "priorArticleReceipt": {
+            "article": "modules",
+            "result": "module built: meter"
+          }
+        },
+        {
+          "source_sha256": "beb01227c3a72fab385238170d894486365919cbf78553bfa518b92f52d14908",
+          "result": "native check not run (static-only)",
+          "priorArticleReceipt": {
+            "article": "modules",
+            "result": "native exit 0"
+          }
+        },
+        {
+          "source_sha256": "fe44addaf80ef1bf0c475b9e6620bf56fdd6264d8a397b824f5226054a7137b9",
+          "result": "shell syntax checked",
+          "priorArticleReceipt": {
+            "article": "modules",
+            "result": "shell syntax checked"
+          }
+        },
+        {
+          "source_sha256": "74c3de35ab53a4ac8a7c2c4d2aad45b259d4785493eb90e50ca11de7d3d93c3f",
+          "result": "shell syntax checked"
+        }
+      ]
+    },
+    "overview": {
+      "title": "Clyth V1.0.0",
+      "html_sha256": "07cb3d74fcdb5f1ce32b52a847979ad0d0df4531b3e54b39a4da2b21da1a29ab"
+    },
+    "why-clyth": {
+      "title": "Why Clyth exists",
+      "html_sha256": "eabd5afcadf1ff498253ac4a4d6213cb824e4c32e5f675de98690e66fdb96e00"
+    },
+    "ownership": {
+      "title": "Ownership, transfer and failure",
+      "html_sha256": "f132a775d4ea48ab86a515218f54891289309a1da887f86ab86781beb47539e6",
+      "examples": [
+        {
+          "source_sha256": "fe0cc7bf99b9663ed46f9d011fb40de66e5e1c4748ce546aa3537b2d5c4bb752",
+          "result": "native check not run (static-only)",
+          "priorSpecificationReceipt": "copy-and-view"
+        },
+        {
+          "source_sha256": "3e247cab8d98d60a49e271040def08c13191d5be44a666a357a1ca5ddd7768c2",
+          "result": "native check not run (static-only)",
+          "priorArticleReceipt": {
+            "article": "ownership",
+            "result": "rejected CLY2101"
+          }
+        },
+        {
+          "source_sha256": "d5df094e4776cffad3d7549e8f1d3ca874981e59c7da459b0958d5c51790d920",
+          "result": "native check not run (static-only)",
+          "priorSpecificationReceipt": "move-across-directories"
+        }
+      ]
+    },
+    "package-manager": {
+      "title": "Package management with clythp",
+      "html_sha256": "f5771fdbe40302d2d3d11ca9e94e1133fd6b4f562751e10148a073e32acb0c9d",
+      "examples": [
+        {
+          "source_sha256": "4ea7932c905493ac907fc7650c7ffbf47d3912b36cb3d36b8dff93dc81c6695e",
+          "result": "JSON syntax checked"
+        },
+        {
+          "source_sha256": "5fcf991da4c1e59e239080524588d767bd7369f5a1cc5662ea2eeb48be2355e3",
+          "result": "shell syntax checked"
+        },
+        {
+          "source_sha256": "2e6ab5ca616289ca0a5f25a26159b0ea45dd0241fb835f3ba98ebd41b61dc114",
+          "result": "shell syntax checked"
+        },
+        {
+          "source_sha256": "f392a7cd37959c0c9b91ee84662808fb2764247dd2632fd7626276cc658d6f69",
+          "result": "shell syntax checked"
+        },
+        {
+          "source_sha256": "df45cc3c967724546497b568f693d2f8deca49b038ff103944d8914bc23fbc3d",
+          "result": "shell syntax checked"
+        }
+      ]
+    },
+    "pointers": {
+      "title": "Views and trusted native pointers",
+      "html_sha256": "65f6b6bbeb5d6c9467322f1d8a34449ec3572ca9a3de4b23e586dad922093b87",
+      "redirect": "ownership"
+    },
+    "roadmap": {
+      "title": "Release and post-V1 roadmap",
+      "html_sha256": "c77777cb78702409bcdba0fe108456d9a202130987d26e2f48aab97cc547e98e",
+      "redirect": "status"
+    },
+    "runtime": {
+      "title": "Runtime, allocation and operating system",
+      "html_sha256": "f3e05245c1982764949007ba789b6f1de517c788ecd749264eefc814956d685d"
+    },
+    "standard-library": {
+      "title": "Standard library and runtime surface",
+      "html_sha256": "5cb13ac5e0946508e8697c460c7cd197a6705cb43b09b601122fb44d33e9c998",
+      "examples": [
+        {
+          "source_sha256": "7da8ebe1064a726af305a69b6e1b7990e4636882a90c064ab2fbb294ab85d5f6",
+          "result": "native check not run (static-only)",
+          "priorArticleReceipt": {
+            "article": "standard-library",
+            "result": "native exit 0"
+          }
+        }
+      ]
+    },
+    "status": {
+      "title": "Release status and implementation limits",
+      "html_sha256": "27a872e6986b41cf9d0dcd8dba51db99f0e5d652d17ebb0487bb6d303e9cf048"
+    },
+    "strings": {
+      "title": "Strings and characters",
+      "html_sha256": "02f7274e653ee6a34573e45ebe068d110d4be623ea1ac0448811b218564d32c4",
+      "examples": [
+        {
+          "source_sha256": "fdcabb2258c81541d5aa0fc3abca316b3f990d722e96f115911643e84684e353",
+          "result": "native check not run (static-only)",
+          "priorArticleReceipt": {
+            "article": "strings",
+            "result": "native exit 0"
+          }
+        }
+      ]
+    },
+    "structs": {
+      "title": "Structs, methods and protocols",
+      "html_sha256": "814c77874dc8b13896c762f5f3f555e3a096413a944c2018aa0b64fb720a636f",
+      "examples": [
+        {
+          "source_sha256": "7aceb87737c1c2c2fd63af3b1c455048a9f78e89aa2db7635938386dfd810de3",
+          "result": "native check not run (static-only)",
+          "priorSpecificationReceipt": "generic-record"
+        },
+        {
+          "source_sha256": "46b6039d3d92655ec1e4e9f065e1ece42c6dd1dd382809b8f994ba90659694cd",
+          "result": "native check not run (static-only)",
+          "priorArticleReceipt": {
+            "article": "structs",
+            "result": "native exit 0"
+          }
+        },
+        {
+          "source_sha256": "321ea67047b3af487a5cc397711aca8cec635af8f166e96a1329936cf2a5e9d3",
+          "result": "native check not run (static-only)",
+          "priorArticleReceipt": {
+            "article": "structs",
+            "result": "native exit 0"
+          }
+        }
+      ]
+    },
+    "third-party": {
+      "title": "Third-party foundations and attribution",
+      "html_sha256": "753bb286b4c48cec4e9537307b62d1a2f4952c35fc9857ba09e76653b1c3624d"
+    },
+    "tooling": {
+      "title": "Build tooling",
+      "html_sha256": "88f200757a57bd34969da499f4aa0e1723bb79736123c728377eda509a546419",
+      "examples": [
+        {
+          "source_sha256": "2d45c5d34b21cf968b625f33eea819dc1ab8b62a10f2e6ba3585b810e13d6513",
+          "result": "shell syntax checked"
+        }
+      ]
+    },
+    "types": {
+      "title": "Types and conversions",
+      "html_sha256": "d91bfa703683e060e02e2d6a3998d988f50d11b7cf9a52efd09ff57e519c718f",
+      "examples": [
+        {
+          "source_sha256": "c4035a8f860d524cd86ac1748411cc8a509fc8930cb8959041cbfc008ebc1100",
+          "result": "native check not run (static-only)",
+          "priorArticleReceipt": {
+            "article": "types",
+            "result": "native exit 0"
+          }
+        },
+        {
+          "source_sha256": "7834e0bfd8b8fcdb70e55676ee2c81135512f4829b13dde986a91cde765946b0",
+          "result": "native check not run (static-only)",
+          "priorSpecificationReceipt": "integer-contract"
+        }
+      ]
+    },
+    "runtime-type-information": {
+      "title": "Selective runtime type information",
+      "html_sha256": "db73b56cbd8a9f5f48ca9adce65f801b6bb804ba079ee260eea44717c20190cf",
+      "redirect": "types"
+    },
+    "language-freeze": {
+      "title": "V1.0.0 language freeze",
+      "html_sha256": "c77777cb78702409bcdba0fe108456d9a202130987d26e2f48aab97cc547e98e",
+      "redirect": "status"
+    },
+    "bootstrap-performance": {
+      "title": "Compiler performance and production policy",
+      "html_sha256": "2d8c71d74f8c3a4a246a36872c37e0bf98e94c3bfb2e463b7753a5d6243f582b",
+      "redirect": "bootstrap-versioning"
+    },
+    "core-ir": {
+      "title": "Core IR \u00b7 Kite compiler map",
+      "html_sha256": "b6920ecff5315fcdb409ca88fc394828c7dcbdb827738d00223979e8bffe1114"
+    },
+    "benchmarking": {
+      "title": "Benchmarking and publication",
+      "html_sha256": "e31fa543d24cc431b4c37fdbe238599578238785988e1706ba81d18cc9845373",
+      "examples": [
+        {
+          "source_sha256": "356a61f749b4503e714591a63c4501462f6eab562851f6c30283c2f997b306fd",
+          "result": "shell syntax checked"
+        }
+      ]
+    },
+    "v1-0-1-planning": {
+      "title": "Post-V1 language evolution",
+      "html_sha256": "70429a7d583ec3f1c3bfe5fc6459a5a4a37637873f5f2d2a053971743b1f5e8a",
+      "historical": true
+    },
+    "concurrency": {
+      "title": "Clythroutines and concurrency",
+      "html_sha256": "6d6a50a17f70fdcaa11818cfe4c41bab1966d0e93fc0a525fb1bc0fb7b798c20",
+      "examples": [
+        {
+          "source_sha256": "a3db26f441507de957dc8213ff86dc43e69b6f1fe5414f8645f3df9304a3a15a",
+          "result": "native check not run (static-only)",
+          "priorArticleReceipt": {
+            "article": "concurrency",
+            "result": "native exit 0"
+          }
+        },
+        {
+          "source_sha256": "daf714cec5875fdaeb390df655aa434680c18135b52ab599d56fdc1d7c2fce0b",
+          "result": "native check not run (static-only)",
+          "priorArticleReceipt": {
+            "article": "concurrency",
+            "result": "native exit 0"
+          }
+        },
+        {
+          "source_sha256": "12452ea279b9cb584fe98582f492c5d92f0991a753b134e42f2a36c0a9a7212f",
+          "result": "native check not run (static-only)",
+          "priorSpecificationReceipt": "joined-loan"
+        },
+        {
+          "source_sha256": "83ba5085d6ea5c3a9ebdc7a9772d69cef7e65a2061259fb314bb07412091ae93",
+          "result": "native check not run (static-only)",
+          "priorSpecificationReceipt": "terminal-run-as"
+        }
+      ]
+    },
+    "kite-ir": {
+      "title": "Kite engine",
+      "html_sha256": "12de1376eb163032aaa9fe450689229dd6dde57518c34255b67de4a31ff00aaa",
+      "redirect": "core-ir"
+    },
+    "mecc-og": {
+      "title": "Historical MECC / LAEC-OG architecture",
+      "html_sha256": "11354efe7ca08af23de89c67034d2e9dcbf10b9dd147f5d6fc62604447167dad",
+      "redirect": "mecc",
+      "historical": true
+    },
+    "ownership-redesign-history": {
+      "title": "Ownership redesign \u00b7 historical rationale",
+      "html_sha256": "31263bf99117e331314023fb811e4b62adfdaa2d66f08d575b2d7bc8c66d1af3",
+      "historical": true
+    },
+    "value-ownership": {
+      "title": "Value ownership",
+      "html_sha256": "65f6b6bbeb5d6c9467322f1d8a34449ec3572ca9a3de4b23e586dad922093b87",
+      "redirect": "ownership"
+    },
+    "specification-migration-audit": {
+      "title": "Specification migration audit",
+      "html_sha256": "ba53dab45d5518839682c6b16d5866cb86206d476d9cb88e249bb3daf6530139",
+      "historical": true
+    }
+  },
+  "notes": [
+    "Editorial and static documentation checks only. No production Clyth executable was available for a fresh native example run.",
+    "Original native qualification receipts are preserved, including their original frontend identities. A matching historical source hash is not a new execution result.",
+    "Browser validation used the actual React and data scripts embedded locally because direct HTTP navigation is blocked in this environment. All 48 routes rendered, history outline navigation and benchmark phase selection worked, and the getting-started mobile viewport had no horizontal overflow. No JavaScript errors were observed.",
+    "The optional HTTP service listing is a release-source example requiring a separate manual package/server test. The current public GitHub registry and package downloads were not independently tested."
+  ]
+}

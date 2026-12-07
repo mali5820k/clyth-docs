@@ -1,0 +1,2235 @@
+\documentclass[11pt,openany,oneside]{book}
+\usepackage[a4paper,margin=0.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,xcolor,hyperref,enumitem,listings,tikz}
+\usepackage{xurl}
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black,pdftitle={Clyth V1.0.0 Language Standard},pdfauthor={Muhammad H. Ali},pdfsubject={Clyth V1.0.0 Language Specification}}
+\definecolor{shade}{RGB}{247,248,250}
+\lstdefinelanguage{Clyth}{morekeywords={import,from,C,as,enum,exception,struct,intrinsic_struct,protocol,constructor,destructor,on_free,return,if,else,while,for,switch,case,default,break,continue,new,free,try,catch,raise,cast,const,extern,auto,private,public,void,bool,int8,int16,int32,int64,uint8,uint16,uint32,uint64,uintptr,string,null,this,is,typeof,in,Parents,Protocols,super},morecomment=[l]{//},morestring=[b]"}
+\lstset{language=Clyth,basicstyle=\ttfamily\small,backgroundcolor=\color{shade},frame=single,breaklines=true,showstringspaces=false}
+\setlist{nosep,leftmargin=*}
+\title{Clyth Language Standard}
+\author{Muhammad H. Ali}
+\date{Version 1.0.0\\Architecture amendment: November 6, 2026\\Final surface amendment: October 2026\\Ownership architecture note: MECC OG candidate}
+\begin{document}
+\frontmatter
+\maketitle
+
+\chapter*{Copyright, License, and Project Resources}
+\addcontentsline{toc}{chapter}{Copyright, License, and Project Resources}
+\noindent Copyright \textcopyright{} 2026 Muhammad H. Ali. All copyright in this written specification remains with the author.
+
+\medskip
+\noindent This written specification is licensed under the \textbf{Creative Commons Attribution 4.0 International License (CC BY 4.0)}. You may share, quote, redistribute, and adapt this specification in other documents, websites, forums, presentations, and formats, provided appropriate attribution is given to Muhammad H. Ali, a link to the license is provided, and changes are indicated when applicable.
+
+\medskip
+\noindent License: \href{https://creativecommons.org/licenses/by/4.0/}{creativecommons.org/licenses/by/4.0/}
+
+\medskip
+\noindent The CC BY 4.0 license in this document applies to the \emph{written Clyth language specification}. Source code, compiler implementations, runtime modules, vendored dependencies, and other software artifacts may be distributed under their own applicable software licenses and notices.
+
+\section*{Canonical project links}
+\begin{itemize}
+\item \textbf{Cobralyth compiler repository:} \url{https://github.com/mali5820k/Cobralyth}
+\item \textbf{Clyth documentation website:} \url{https://mali5820k.github.io/clyth-docs/}
+\end{itemize}
+
+\noindent This document is the normative V1.0.0 language-standard reference. The Clyth documentation website is the living companion documentation for expanded explanations, compiler-standard modules, module APIs, usage examples, tutorials, and other practical guidance. Where explanatory documentation and this standard differ on normative V1.0.0 language behavior, this specification is authoritative until a formally revised standard is published.
+
+\tableofcontents
+\mainmatter
+
+
+\chapter{About the V1.0.0 Edition}
+\section{Status and authority}
+Clyth V1.0.0 is the first stable, canonical language contract for the project. This
+specification defines normative source-language behavior. The documentation website is
+the explanatory companion, while compiler source, runtime modules, build scripts, and
+release artifacts are implementations of this contract. An implementation detail does
+not silently revise the standard; an incompatible language change requires a formally
+revised specification.
+
+The bootstrap implementation is versioned separately from the production language. The
+separately maintained seed is \emph{Clyth Bootstrap Seed 0.8.0}, implemented in Go. Its
+purpose is to compile the canonical \emph{Clyth Compiler 1.0.0} source directly. That first
+V1.0.0 compiler then recompiles the same canonical source to establish self-host
+convergence. These bootstrap generations are build artifacts of the same V1.0.0 compiler
+source, not additional maintained compiler implementations or separate language releases.
+
+\section{Standalone compiler architecture amendment}
+This November 6, 2026 amendment revises build-tool responsibilities while retaining
+the V1.0.0 source language and integrated MECC OG architecture. It supersedes earlier
+package-manager assignments for native builds and source translation.
+
+\texttt{clythc} performs source/module compilation, native input compilation, target
+selection, code generation, final linkage, and distribution/license output through its
+pinned Zig driver. It works offline with local dependencies and without
+\texttt{clyth-pkg} installed. The package manager manages exact packages, dependency graphs,
+archives, and local/remote registries, and may forward build arguments to the compiler.
+Linux is the supported operating-system target.
+
+MECC OG remains a core component of the compiler's Kite/Core semantic and lowering
+pipeline. There is one Clyth language, one compiler pipeline, and integrated ownership,
+lifetime, and cleanup analysis. The production compiler and its MECC OG solver/runtime
+are implemented in Clyth. Explicit \texttt{extern C} bindings remain available for platform
+services and declared external libraries. Python serves as the semantic test oracle.
+Historical bootstrap implementations provide recovery evidence rather than replacing
+Clyth ownership logic in a production self-rebuild.
+
+Statically proven ownership and borrows lower to ordinary native storage, pointers, moves,
+and deterministic cleanup. Surviving dynamic EC operations require a concrete lifetime
+obligation and preserve a single owner. Release validation includes the integrated
+self-rebuild and correctness/performance evidence for both static and dynamic paths.
+
+\section{V1.0.0 concurrency finalization amendment}
+Before the V1.0.0 release baseline was finalized, the normative standard runtime surface was
+amended to include typed threads, promises, mutexes, condition variables, semaphores, and
+thread pools. This addition ensures that ordinary V1.0.0 programs can express practical
+multithreaded workloads without requiring each application to construct its own pthread
+wrapper layer. It is a standard-library/runtime contract built on the language's existing
+typed callable and lambda facilities; it does not introduce separate thread-expression,
+\texttt{spawn}, or \texttt{async} grammar.
+
+This recorded amendment does not reopen unrelated V1.0.0 syntax or semantics. Header-aware
+\texttt{extern C from "header.h"} verification and other possible source-language additions
+are deferred beyond the 1.x language line. Clyth 1.x remains source-surface frozen; any
+future source-language expansion is reserved for a deliberately versioned 2.0 effort if
+such expansion is ever justified.
+
+\section{V1.0.0 final surface amendment}
+Before the V1.0.0 release baseline was finalized, the remaining string, membership, JSON,
+and pointer-member-access decisions were recorded explicitly so the implementation and
+tooling have one stable target. This amendment adds the \texttt{in} operator for
+membership and foreach iteration, specifies content-value semantics and the core operation
+surface of \texttt{string}, moves JSON from an intrinsic language type to the standard
+\texttt{json} library, and confirms automatic pointer dereference for ordinary
+\texttt{.} member access. These decisions, together with the finalized exception/recovery model below, complete the
+intended V1.0.0 source surface. Clyth 1.x is thereafter source-language frozen. New syntax
+or semantic features are not planned for V1.0.1 or later 1.x releases; future language
+expansion is reserved for Clyth 2.0 if a concrete need justifies reopening the language.
+
+\section{V1.0.0 exception finalization and 1.x freeze}
+The final V1.0.0 exception model uses compiler-generated exceptional Core control flow and
+ownership-aware scope cleanup rather than requiring a general-purpose stack unwinder for
+ordinary Clyth-to-Clyth propagation. Pointer dereferences receive implicit null guards only
+when non-nullness cannot be proven; explicit programmer null handling remains ordinary
+control flow; uncaught exceptions perform required cleanup and terminate with a Clyth
+diagnostic at the execution boundary.
+
+With this exception/recovery finalization, Clyth V1.0.0 closes the 1.x language-design
+phase. V1.x maintenance may fix bugs, improve diagnostics, optimize Core/lowering, replace
+or port library/runtime providers, and expand tooling/ecosystem packages, but it does not
+add new source-language syntax or semantics. Any future language expansion is reserved for
+a deliberately scoped Clyth 2.0 effort if ecosystem experience demonstrates a real need.
+
+\section{Historical 0.5.0 Alpha}
+Clyth 0.5.0 Alpha was the public proof-of-concept foundation that preceded this standard.
+It used a C++-hosted ahead-of-time compiler and established practical LLVM lowering,
+native Linux builds, runtime/module boundaries, callbacks, structs, generics, collections,
+file I/O, JSON, hashing, and server experiments. Its public regression corpus provided
+the first repeatable compatibility baseline for the project.
+
+The alpha and later pre-V1 design drafts are intentionally preserved as development
+history. In particular, the final pre-pivot V1 draft specified virtual \texttt{T*}
+identities backed by an object directory, generation checks, address-of registration,
+stack-to-heap promotion, pinning, and compiler-controlled compactable storage. That design
+was implemented far enough to establish the actual requirements for stable aliases,
+escaping locals, native ABI calls, exactly-once destruction, and allocator movement. It
+is no longer normative, but it remains part of the project's engineering record.
+
+\section{What the V1.0.0 release entails}
+The V1.0.0 release combines the stable language standard with a reproducible self-hosting
+LLVM toolchain. Bootstrapping begins with Clyth Bootstrap Seed 0.8.0. The Go seed provides
+the frontend, semantic and hoisting passes, allocation-centric lifetime and ownership analysis, textual LLVM IR lowering, local project/module resolution, and native build orchestration
+needed to compile the canonical Clyth Compiler 1.0.0 source directly. The resulting V1.0.0
+compiler must then compile that same canonical source without invoking or falling back to
+the Go seed. The Go seed therefore implements every V1.0.0 language feature actually used
+by the canonical compiler source, but it remains bootstrap infrastructure rather than a
+second production compiler or production module ecosystem.
+
+LLVM IR remains Clyth's native compiler output. The reference build does not require
+Clyth to distribute independent \texttt{llc}, \texttt{lld}, or musl-sysroot products.
+Instead, a pinned Zig toolchain is the native compiler driver: it accepts Clyth-emitted
+LLVM IR, compiles required C and C++ translation units, provides the selected target's
+musl/libc++ environment where required, and performs the final static link. The compiler
+therefore owns Clyth semantics and LLVM lowering while Zig owns ordinary native compiler-
+driver responsibilities.
+
+The V1 allocator strategy preserves ordinary machine-pointer semantics. The reference
+runtime integrates Mesh, a fragmentation-recovering allocator that can mesh compatible
+virtual pages onto shared physical pages without changing application-visible virtual
+addresses. Clyth therefore does not require a relocation handle or object-directory
+lookup merely to permit allocator-level physical compaction. Escaping lexical objects are
+handled by compiler escape analysis and are placed in suitably long-lived storage before
+their address can outlive the lexical frame.
+
+The V1 standard collection surface is Clyth-owned and implemented from native Clyth source.
+The reference implementation is permitted to translate and adapt the algorithms of the CC
+(Convenient Containers) project, preserving its MIT license, copyright, provenance, and
+required attribution. Raw \texttt{array<T>} remains a compiler/Core primitive;
+\texttt{Vector<T>}, \texttt{LinkedList<T>}, \texttt{Map<K,V>}, and \texttt{Set<T>}
+form the standard dynamic collection surface. Hashed collections use the Clyth rapidhash
+binding for their default hash primitive. String storage may reuse the same native Clyth
+contiguous-vector foundation while retaining a distinct language-level \texttt{string}
+contract.
+
+Exceptions are Clyth language semantics and are represented in Core IR as explicit
+exceptional control-flow edges with compiler-planned scope cleanup. Clyth does not require
+C++ exception classes, libc++abi, or a general-purpose stack unwinder for ordinary Clyth
+exception propagation. Each potentially raising Clyth operation has a normal continuation
+and an exceptional continuation; the exceptional path performs the deterministic MECC and
+destructor cleanup for the current scope, then dispatches to a matching handler or
+propagates to the parent scope. LLVM lowers this already-defined control flow to ordinary
+native code.
+
+The compiler-owned source-translation work previously described as a V1.1 direction is
+part of the V1.0.0 scope. The reduction in custom runtime/toolchain work makes curated
+C-to-Clyth translation practical within the first stable release, including the planned
+native Clyth translation of CC-derived container implementations with explicit upstream
+attribution and provenance.
+
+Reference release validation includes the shared LLVM regression corpus, targeted
+semantic/lowering regressions, native execution checks, native module builds, static-link
+and ABI auditing, seed-to-V1 independence checks, direct V1 self-rebuild,
+and convergence verification. Integration tests additionally validate the pinned Zig
+compiler-driver path, allocator integration, exception unwinding, native container
+translation, and third-party license/provenance output.
+
+GPU compilation, a C-emitting Clyth backend, a built-in replacement C/C++ compiler, and
+an embedded/freestanding runtime profile are outside V1.0.0. Their absence does not weaken
+the V1.0.0 language contract.
+
+\section{Bootstrap and conformance}
+The bootstrap chain used to establish the production compiler is:
+\begin{lstlisting}[language={}]
+Clyth Bootstrap Seed 0.8.0 / Go
+  -> first Clyth Compiler 1.0.0 build
+  -> Clyth Compiler 1.0.0 rebuilds the same canonical source
+  -> convergence verification
+\end{lstlisting}
+The first V1.0.0 compiler build may be produced by the Go seed only. Once that compiler
+exists, its self-host rebuild must not invoke, discover, delegate to, shell out to, reuse,
+or fall back to the Go seed during Clyth compilation. Older compiler binaries, cached LLVM
+IR, or compatibility shims that replace Clyth semantic work do not satisfy bootstrap
+conformance. Invoking the configured Zig compiler driver for native code generation,
+runtime compilation, and final linking is part of the normal backend and is not a fallback
+to the Go seed.
+
+Bootstrap generation numbers do not define language versions. Bootstrap Seed 0.8.0 must
+correctly accept and lower every V1.0.0 construct used by the canonical compiler source,
+but it need not carry unrelated production libraries, tools, or application modules. This
+keeps the maintained compiler set to the Go seed and the canonical Clyth compiler while
+allowing the production compiler source to use normative V1.0.0 syntax directly.
+
+\chapter{Language Contract}
+Clyth V1.0.0 is the canonical language target. The former 0.5.0/0.6.0 alpha and beta nomenclature is historical and does not define current language variants. Clyth is a native systems language emphasizing explicit semantics, ordinary native pointer
+representation, static linking, musl-libc interoperability through the configured Zig
+toolchain, allocation-aware deterministic lifetime analysis, and opt-in MECC runtime estate
+management for lifetime graphs that cannot be resolved completely at compile time.
+
+\section{Imports and the standard prelude}
+Unquoted imports name package-manager modules; quoted imports name local Clyth source
+paths.
+\begin{lstlisting}
+import utilities
+import "support/helpers.clyth" as helpers
+\end{lstlisting}
+
+Every translation unit also receives the compiler-owned Clyth Core and V1 standard
+prelude automatically. Programs do not manually import the fundamental scalar aliases,
+raw arrays, strings, standard collection types, hashing surface, JSON APIs, built-in exception identities, or
+the protocol identities used by those standard types. Standard-library facilities may
+be organized internally as modules, but ordinary source code need not repeat imports
+merely to use the installed V1 standard surface. Optional third-party packages and
+project-local modules remain explicit imports.
+
+C interoperability is an ABI boundary rather than a second safe-language mode. The
+canonical V1 mechanism is an \texttt{extern C} declaration whose signature is type
+checked by Clyth and linked against native object code. Tooling may associate such
+declarations with C headers, C source, or C++ implementation units behind C ABI wrappers,
+but V1.0.0 does not require a built-in C/C++ parser in the normal Clyth frontend and never
+reinterprets rejected Clyth source as another language. Ordinary Clyth \texttt{T*} values
+use the target's native machine-pointer representation, so ABI-compatible pointer
+arguments cross a C boundary directly. Custody and lifetime effects remain Clyth semantic
+metadata even though pointer bits do not require translation.
+
+\section{Clyth Core, protocols, and intrinsic structural types}
+Clyth ships a compiler-owned \emph{Clyth Core} module with every conforming toolchain.
+The Core source is intentionally inspectable as ordinary Clyth source so programmers can
+understand the language's structural native types and protocol contracts.  An ordinary
+project may not shadow, replace, or redefine the installed Core identities.  Core is
+implicitly visible to every translation unit; compile-time-only Core declarations require
+no runtime object code, while Core implementations that do require code are specialized and linked lazily by the
+normal build pipeline. Core, strings, collections, hashing, JSON, and the foundational
+prelude are compiler-owned Clyth sources bundled into the self-hosted compiler build.
+Their source remains inspectable, but changing an installed source file cannot change
+compiler behavior: rebuilding \texttt{clythc} is required. Package bindings cannot replace
+or shadow these identities. Optional third-party modules remain explicit imports.
+
+The frontend recognizes reserved types, protocols, and ABI contracts; it does not
+hardcode collection algorithms. Ordinary Clyth method implementations are available to
+Kite optimization and MECC-OG analysis. Unused builtin implementations need not contribute
+application object code. JSON remains an ordinary standard facility, not an
+\texttt{intrinsic\_struct}.
+
+Scalar primitives remain direct compiler/native primitives rather than aggregate wrappers:
+\texttt{bool}, \texttt{char}, the signed and unsigned integer widths,
+\texttt{float32}, \texttt{float64}, and \texttt{void} lower directly to native scalar
+representations. The ordinary Clyth pointer spelling \texttt{T*} likewise denotes an
+ordinary target machine address to a live \texttt{T}. Pointer equality compares that
+address value. Clyth lifetime analysis may associate compiler/runtime bookkeeping with an
+allocation, but such bookkeeping is not encoded into the source-visible pointer bits and
+does not require an object-directory lookup on dereference.
+
+Structural native types may instead be declared with \texttt{intrinsic\_struct}.  This form
+is reserved to Clyth Core.  It lets the language define the visible shape and capabilities
+of a compiler-recognized surface type in Clyth while preserving a compiler-controlled ABI.
+User code cannot declare \texttt{intrinsic\_struct}.
+
+\begin{lstlisting}
+intrinsic_struct array<T> : Protocols(Indexable) {
+    T* array_ptr
+    uint64 length
+
+    T on_read_index(uint64 index) {
+        return array_ptr[index]
+    }
+
+    void on_write_index(uint64 index, T value) {
+        array_ptr[index] = value
+    }
+}
+\end{lstlisting}
+
+The surface type \texttt{T[]} maps to the Core \texttt{array<T>} structural primitive.
+Its value is conceptually only a pointer to contiguous element storage plus its element
+count.  Raw arrays do not track collection size/capacity separately, never grow or
+reallocate themselves implicitly, and expose exactly one built-in member:
+\texttt{.length}.  Index reads and writes are intentionally unchecked at runtime.  A
+programmer who requires runtime bounds safety must implement that policy explicitly or use
+a higher-level collection whose API provides it.
+
+Dynamic raw-array storage is created explicitly with \texttt{array<T>(length)}.  This is a
+construction operation, not a mutating collection operation: it returns a fresh \texttt{T[]}
+descriptor whose \texttt{length} is the requested element count and whose backing storage is
+zero-initialized.  It does not add \texttt{resize}, capacity, or growth semantics to raw arrays.
+Code that needs to grow storage allocates a replacement array, copies the elements it intends to
+retain, and explicitly rebinds the owning variable.
+
+Protocols describe syntax capabilities without repeating implementation types on the
+implementing struct declaration.  For example:
+\begin{lstlisting}
+protocol Indexable {
+    auto on_read_index(auto index)
+    void on_write_index(auto index, auto value)
+}
+
+struct MyTest : Protocols(Indexable) {
+    Widget on_read_index(uint64 index) { /* ... */ }
+    void on_write_index(uint64 index, Widget value) { /* ... */ }
+}
+\end{lstlisting}
+
+\texttt{struct MyTest : Protocols(Indexable)} is sufficient; it is neither necessary nor valid to
+repeat an index or result type as protocol arguments.  The compiler infers those concrete
+types from the protocol methods implemented by \texttt{MyTest}.  For
+\texttt{Indexable}, the read/write index parameter types must agree, the read return type
+must agree with the write value parameter type, and \texttt{on\_write\_index} returns
+\texttt{void}.  Once the protocol is satisfied, \texttt{x[i]} and \texttt{x[i] = value}
+are compiler syntax sugar for those operations.
+
+\section{Struct inheritance and explicit relationship groups}
+Production Clyth V1.0.0 separates physical struct inheritance from protocol conformance
+explicitly in source. The preferred declaration form is:
+\begin{lstlisting}
+struct Child :
+    Parents(ParentA, ParentB),
+    Protocols(Indexable, Hashable)
+{
+    // child fields and methods
+}
+\end{lstlisting}
+\texttt{Parents(...)} accepts struct types only. Each parent contributes a physical
+subobject, inherited implementation, and a statically known subtype view.
+\texttt{Protocols(...)} accepts protocol identities only and contributes no inherited
+storage. Either group may be omitted. A protocol inside \texttt{Parents(...)} or a struct
+inside \texttt{Protocols(...)} is a compile-time error.
+
+Parent ordering is semantically meaningful for layout. \texttt{Parents(A, B)} places the
+\texttt{A} subobject before the \texttt{B} subobject, followed by fields declared by the
+child. Converting \texttt{Child*} to a parent pointer is therefore a compile-time pointer
+adjustment; later parents may have a non-zero fixed offset. Protocol ordering has no
+layout meaning.
+
+Struct inheritance is intentionally static. Clyth does not insert a hidden vptr or
+per-object method table, and there is no virtual inheritance. When dataflow still proves
+the concrete subtype behind a base view, an overridden call resolves directly to the
+concrete implementation. If that proof has been erased, subtype-specific polymorphic
+behavior requires checked narrowing before use. Protocols remain the mechanism for
+open-ended behavioral polymorphism.
+
+Multiple parents are permitted. Diamond inheritance uses duplicated subobjects rather
+than shared virtual bases. Ambiguous inherited fields or implementations must be
+qualified through the relevant parent path. Parent implementations and constructors are
+explicitly addressable through namespaced \texttt{super}, for example:
+\begin{lstlisting}
+child.ParentA.value
+ParentA.super.foo()
+ParentB.super()
+\end{lstlisting}
+These operations resolve statically.
+
+\texttt{this} denotes the current method receiver in expression position; it is not a type spelling. Recursive self-typed fields use the declared struct name directly. While checking a struct declaration, an occurrence of that struct's own type name in a recursive member type is recognized as self-relative:
+\begin{lstlisting}
+struct Node {
+    Node* next
+}
+
+struct IntNode : Parents(Node) {
+    int64 value
+}
+\end{lstlisting}
+For \texttt{IntNode}, the inherited self-relative \texttt{next} field is treated as
+\texttt{IntNode*} while the concrete inherited type is proven to be \texttt{IntNode}. No separate \texttt{Self} keyword exists, and \texttt{this} is not accepted in type position. A recursive by-value field of the declaring type remains invalid when it would imply infinite object size.
+
+Parent construction initializes the parent subobjects contained in the child allocation; it does not allocate separate parent objects. A parent constructor is selected through its namespace:
+\begin{lstlisting}
+struct Base {
+    int64 value
+
+    constructor(int64 value) {
+        this.value = value
+    }
+}
+
+struct Child : Parents(Base) {
+    int64 extra
+
+    constructor(int64 value, int64 extra) {
+        Base.super(value)
+        this.extra = extra
+    }
+}
+\end{lstlisting}
+\texttt{Base.super(...)} invokes the \texttt{Base} constructor with \texttt{this} adjusted by the compile-time parent offset. A parent requiring constructor arguments must be explicitly constructed. A parent with an available zero-argument/default constructor may be constructed implicitly when omitted. Each parent subobject is constructed exactly once, and explicit parent-constructor calls follow \texttt{Parents(...)} declaration order.
+
+Parent destruction is compiler-generated rather than manually chained by user code. The child user destructor body runs first, followed by compiler-generated cleanup of child-owned fields, then parent destructors and their generated cleanup in reverse \texttt{Parents(...)} order. For \texttt{Parents(A, B)}, construction is conceptually \texttt{A}, then \texttt{B}, then the child, while destruction is the child, then \texttt{B}, then \texttt{A}. Every parent subobject is destroyed exactly once even if the child declares no explicit destructor. Manual \texttt{Parent.super.destructor()} calls are not part of V1.0.0 and must not be used to duplicate compiler-generated cleanup.
+
+This relationship syntax is normative Clyth V1.0.0 source. The canonical compiler may
+use it directly. Bootstrap Seed 0.8.0 must therefore implement the parsing, semantic,
+layout, and lowering behavior required to compile any such uses in the canonical compiler
+source. That seed support exists for bootstrapping and does not turn unrelated V1.0.0
+libraries or tooling into seed dependencies.
+
+
+\section{Selective runtime type information}
+Clyth V1.0.0 provides explicit runtime type queries without imposing a type header,
+hidden vptr, or permanent RTTI field on every object. Runtime type information is
+\emph{selective}: the compiler preserves or emits it only for value flows that actually
+require an operation such as \texttt{typeof(...)}, checked \texttt{is} narrowing, or an
+equivalent explicit runtime type query. Ordinary values that never participate in such a
+query retain their normal representation.
+
+\texttt{typeof(expr)} forms a type-identity expression. When the concrete type is already
+known statically, the compiler should fold the query at compile time and emit no runtime
+type metadata. For a pointer or parent view whose concrete object type has been erased,
+\texttt{typeof} reports the concrete object identity preserved for that value flow:
+\begin{lstlisting}
+Base* value = get_unknown_base()
+
+if typeof(value) == Child {
+    // the runtime object is a Child
+}
+\end{lstlisting}
+The type name on the right side denotes the canonical type identity in this comparison;
+\texttt{typeof} does not produce a general reflection object and does not expose arbitrary
+field or method enumeration.
+
+Checked narrowing uses the same selective runtime identity:
+\begin{lstlisting}
+Base* value = get_unknown_base()
+
+if value is Child* child {
+    child.foo() // direct Child call inside the successful branch
+}
+\end{lstlisting}
+The check succeeds only when the runtime concrete object is compatible with the requested
+target type. After a successful narrowing, the bound value has the ordinary statically
+known target type and subsequent calls use normal static resolution. Clyth does not turn
+checked narrowing into implicit virtual dispatch.
+
+Runtime type metadata follows dataflow rather than object layout. A conforming
+implementation may carry hidden metadata beside a value through internal Clyth locals,
+parameters, returns, or aggregate slots when a later runtime type query requires it. For a
+multiple-inheritance parent view, that metadata may include the complete-object address in
+addition to the current parent-view pointer and the concrete type descriptor so checked
+narrowing can recover the containing object without address guessing. For example, a
+\texttt{B*} view into \texttt{Child : Parents(A, B)} may point at a non-zero parent offset
+while the hidden runtime-typed flow still identifies the complete \texttt{Child} object.
+
+This metadata is independent from MECC ownership. A type query does not create an estate,
+acquire custody, release custody, or change destruction. Stack objects, escaped locals,
+and heap objects may all participate in selective runtime typing when required; RTTI is
+therefore not defined as an allocator header. The source-level \texttt{T*} representation
+remains an ordinary native pointer.
+
+Compiler-generated type descriptors are emitted only for types that require runtime type
+operations. A descriptor shall provide a canonical concrete type identity and enough
+ancestry/path information to validate parent relationships and perform the fixed-offset
+adjustments required by checked conversions. The exact binary representation of the
+identity is implementation-defined, but identical canonical types in one linked program
+must compare equal and distinct canonical types must not alias. Generic specializations
+are distinct canonical types. Full reflection, runtime field enumeration, runtime method
+enumeration, and construction by string name are outside the V1.0.0 RTTI contract.
+
+Selective RTTI is part of Clyth's internal ABI only where analysis proves it is required.
+The compiler must not blanket-add type metadata to every pointer parameter or result.
+Ordinary \texttt{extern C} calls and callbacks continue to use only their declared C ABI
+arguments; hidden Clyth type metadata is not appended to the C ABI. If Clyth must preserve
+a runtime type identity across a foreign call, a Clyth-side wrapper or other explicit
+language mechanism retains that metadata on the Clyth side.
+
+The V1 Core \texttt{string} is a distinct compiler-owned structural text value. It is
+modeled through the protected \texttt{intrinsic\_struct} mechanism rather than as an
+ordinary user-declared \texttt{struct}. A string is logically contiguous text with an
+explicit logical length; its language contract does not freeze one heap layout, one small
+string optimization, one interning policy, or one third-party provider representation.
+The implementation may reuse native array/vector storage machinery while preserving the
+distinct \texttt{string} contract.
+
+String semantics are value semantics. In:
+\begin{lstlisting}
+string a = source;
+string b = a;
+\end{lstlisting}
+\texttt{b} receives the same text value as \texttt{a}; later rebinding or mutation-like
+operations on one variable do not mutate the other's logical contents. A conforming
+compiler may nevertheless share immutable backing storage, form views, intern literals,
+or eliminate physical copies whenever backing identity is not observable. MECC may keep
+shared backing alive. The optimizer may update storage in place only when uniqueness and
+non-observability are proven; that optimization does not change value semantics.
+
+A conforming representation retains logical string length independently from C
+NUL-termination. Conversion to a NUL-terminated C view is an explicit FFI-boundary
+operation when a native API requires it. \texttt{string*} remains an ordinary native
+pointer to a \texttt{string} value/object; it is not a separate string-view type. Ordinary
+pointer identity and explicit pointer aliasing therefore remain available without making
+string backing identity part of normal string equality.
+
+The standard V1 string surface includes:
+\begin{lstlisting}
+value.length
+value.copy()
+value.view(range)
+value.capitalize()
+value.lowercase()
+\end{lstlisting}
+\texttt{.length} is the logical character/storage-unit count carried by the value and does
+not require a C-style NUL scan. \texttt{copy()} requests independently owned backing
+storage. \texttt{view(range)} returns an ordinary \texttt{string} value representing the
+selected interval and should be zero-copy/shared-backed when legal; the exact standard
+range helper representation is a library/API detail and this amendment does not introduce
+a new range-literal grammar. Case-conversion operations follow the implementation's
+published V1 character-mapping policy; this amendment does not introduce a separate
+Unicode text model.
+
+String equality is content equality, never backing-pointer equality. The standard
+operators have the following meanings:
+\begin{lstlisting}
+string c = a + b;          // concatenate
+string d = a - needle;     // remove last occurrence of needle
+string e = a * 3;          // repeat
+List<string> p = a / sep;  // split on sep
+string f = a % needle;     // remove all occurrences of needle
+\end{lstlisting}
+The compound forms \texttt{+=}, \texttt{-=}, \texttt{*=}, and \texttt{\%=} rebind the
+left-hand string to the corresponding result. \texttt{/=} is not defined for
+\texttt{string} because splitting returns \texttt{List<string>} rather than a string.
+Implementations should compute exact output sizes and avoid repeated temporary allocation
+where practical. Split results and other substrings may share backing storage when their
+lifetimes are valid. An explicit \texttt{copy()} detaches such a value when independent
+storage is required.
+
+Core retains string operations semantically long enough to optimize them. In particular,
+copy elimination, view formation, literal interning, substring search, exact-size
+concatenation/repetition, removal, split, and uniqueness-proven in-place updates are
+permitted implementation optimizations as long as the source-visible value semantics
+remain unchanged.
+
+This intrinsic layer is not a textual preprocessor. Parsing, type checking, protocol
+conformance, ownership/lifetime analysis, and LLVM lowering operate on the desugared typed
+representation. The mechanism exists so structural native behavior can be expressed in
+one protected Core definition rather than independently reimplemented by every compiler
+frontend/backend.
+
+\section{Standard JSON library model}
+JSON is a V1.0.0 standard-library data-format facility, not an intrinsic language type and
+not a general dynamic \texttt{any}. Its APIs are implicitly available through the compiler-owned
+prelude. Programs operate on an in-memory tree model built from ordinary Clyth values and containers.
+
+The core V1 surface is conceptually:
+\begin{lstlisting}
+JSONModel model = JSON.parse(source);
+string text = JSON.stringify(model);
+JSONValue root = model.root();
+\end{lstlisting}
+\texttt{JSON.parse(string)} parses JSON text into a mutable \texttt{JSONModel}; streaming
+reader/file entry points may feed the same parser incrementally through bounded buffers.
+\texttt{JSON.stringify(...)} serializes a model/value to valid JSON text. The parser must
+preserve lexical state across buffer boundaries so strings, escapes, numbers, literals,
+and nested containers need not fit in one buffer.
+
+A \texttt{JSONValue} represents exactly the JSON data-model alternatives: null, boolean,
+number, string, array, or object. Arrays are iterable sequences of JSON values. Objects
+provide string-key field lookup and iterable key/value entries. Typical use is:
+\begin{lstlisting}
+if ("field" in root) {
+    JSONValue value = root["field"];
+}
+
+for (entry in root.entries()) {
+    print(entry.key);
+}
+
+for (value in root["items"]) {
+    print(value);
+}
+\end{lstlisting}
+A conforming implementation may use a contiguous node arena, native \texttt{Map} indexes,
+shared document-owned string storage, or other layouts. These are library implementation
+details rather than language ABI. The initial Clyth implementation is intentionally
+clean-room and may be benchmarked after completion against external native JSON libraries
+such as yyjson as black-box performance/correctness references; no external JSON parser
+implementation is part of the V1 language contract.
+
+\section{Standard collection surface}
+The V1 standard collection identities are \texttt{array<T>}, \texttt{Vector<T>},
+\texttt{LinkedList<T>}, \texttt{Map<K,V>}, and \texttt{Set<T>}. Their public methods,
+properties, protocol conformance, and lifetime effects are part of the installed Clyth
+Core/standard runtime and are directly visible to tooling and programmers.
+
+\texttt{array<T>} is the fixed-length raw structural array described above.
+\texttt{Vector<T>} provides growable contiguous sequence storage.
+\texttt{LinkedList<T>} provides a doubly linked sequence with stable node identity except
+for removed nodes. \texttt{Map<K,V>} provides key/value lookup and \texttt{Set<T>}
+provides unique-key membership. The reference V1 implementation is derived by a maintained
+translation/adaptation of the CC container algorithms into native Clyth source. The Clyth
+public API and lifetime semantics remain Clyth-owned and need not expose CC's C macro API.
+
+Conceptually, the standard map exposes a Clyth-visible surface similar to:
+\begin{lstlisting}
+struct Map<K, V> : Protocols(Indexable) {
+    uint64 length
+    uint64 capacity
+
+    V get(K key) { /* native Clyth implementation */ }
+    void put(K key, V value) { /* native Clyth implementation */ }
+    bool contains_key(K key) { /* ... */ }
+    bool remove(K key) { /* ... */ }
+    void clear() { /* ... */ }
+
+    V on_read_index(K key) { return get(key) }
+    void on_write_index(K key, V value) { put(key, value) }
+}
+\end{lstlisting}
+\texttt{Map} and \texttt{Set} use the Clyth rapidhash binding as the V1.0.0 default
+runtime hash primitive. Primitive keys hash by their value contract. Pointer keys hash
+the native pointer value while the allocation is live. User-defined by-value structs are
+permitted as keys when they provide an explicit compatible hash/equality contract; this
+matches the capability that motivated the CC-derived implementation rather than forcing
+all user-defined keys through string conversion.
+
+Collection lifetime behavior is part of Clyth semantics. Insertion/adoption,
+replacement, removal, clearing, and collection destruction report their custody effects
+to lifetime analysis and MECC. A retained allocation is destroyed exactly once according
+to the same lifetime and estate rules used outside containers.
+
+\section{Struct member visibility}
+Struct fields and methods are public by default. The optional \texttt{public} modifier
+states that default explicitly. A \texttt{private} member is accessible only from the
+declaring struct's methods, constructors, and destruction logic (including
+\texttt{on\_free}). Access through another type or unrelated source scope is a
+semantic error.
+\begin{lstlisting}
+struct Vector<T> {
+    private T[] data;
+    private int64 capacity;
+
+    private void ensure_capacity(int64 required) {
+        // implementation detail
+    }
+
+    void append(T value) {
+        ensure_capacity(length + 1);
+    }
+}
+\end{lstlisting}
+Visibility is a semantic property and does not alter physical struct layout.
+
+\section{Callable values, lambdas, and casts}
+Callable/function-pointer types use lambda-style return-first syntax:
+\begin{lstlisting}
+int32(int32) transform
+void(string, int32) callback
+\end{lstlisting}
+Legacy \texttt{function<...>} syntax is not part of V1.0.0.
+
+Clyth intentionally keeps the lambda surface small. A self-typed lambda carries its
+complete callable signature before \texttt{=>}:
+\begin{lstlisting}
+auto custom_lambda = void(int32 value) => {
+    print(value);
+};
+\end{lstlisting}
+Here \texttt{auto} resolves to \texttt{void(int32)}. A lambda with no value-returning
+path has return type \texttt{void}; otherwise its explicit return type must agree with
+all reachable value-returning paths.
+
+When the receiving callable type is already known, the lambda may omit redundant
+signature information:
+\begin{lstlisting}
+void(int32) explicit_lambda = void(int32 value) => {
+    print(value);
+};
+
+void(int32) contextual_lambda = (int32 value) => {
+    print(value);
+};
+
+void(int32) concise_contextual = (value) => {
+    print(value);
+};
+\end{lstlisting}
+In the final form the receiving \texttt{void(int32)} type supplies the type of
+\texttt{value}. An untyped lambda such as \texttt{auto f = (value) => \{...\}} is
+invalid because neither the variable declaration nor the lambda supplies the missing
+parameter type.
+
+Anonymous lambdas remain expressions when another expression immediately consumes
+them, for example a callback argument or another higher-order operation:
+\begin{lstlisting}
+items.for_each(void(Item *item) => {
+    print(item.name);
+});
+
+with_lock(void() => {
+    update_state();
+});
+\end{lstlisting}
+The named parameters are ordinary variables scoped to the lambda body. The arrow is
+normative because it clearly separates a callable signature from an executable lambda
+body; identifier-less function-declaration syntax is not a lambda form.
+
+\section{Native C declarations and callable ABI}
+A native C function is declared with \texttt{extern C} followed by the ordinary Clyth
+return-first function declaration syntax:
+\begin{lstlisting}
+extern C int32 process_last_exit_status()
+extern C uint64 clyth_hash_bytes(uintptr data, uint64 length, uint64 seed)
+extern C int32 register_callback(void(int32) callback)
+\end{lstlisting}
+Such a declaration introduces an external C-linkage symbol; it does not provide a Clyth
+function body. The parameter and return types participate in normal Clyth semantic
+checking. Callable parameters use the same Clyth function-pointer syntax described above,
+while C ABI variadics remain distinct from Clyth's typed variadic packs.
+
+Standard-library Clyth methods may call native declarations exactly as ordinary functions.
+This is the canonical V1.0.0 bridge used by runtime facilities such as rapidhash,
+file-system/process bindings, and other external ABI components. The existence of an
+external implementation does not turn the calling method or its protocols into compiler
+magic; source-level semantics remain defined by the Clyth method and protocol contract.
+
+\section{Default parameters and variadic parameters}
+Function, method, constructor, and other callable declarations may provide default
+values for trailing parameters. Required parameters must precede defaulted parameters:
+\begin{lstlisting}
+void connect(string host, int32 port = 443, bool tls = true) {
+    // ...
+}
+
+connect("example.com");
+connect("example.com", 8080);
+connect("example.com", 8443, false);
+\end{lstlisting}
+A declaration such as \texttt{void bad(int32 a = 10, int32 b)} is invalid because a
+required positional parameter follows a defaulted parameter. Default expressions are
+semantically expanded at each call site and are evaluated there. Consequently, a
+default expression containing a function call is reevaluated for every omitted
+argument occurrence rather than being initialized once globally.
+
+Defaultability belongs to declaration/call-resolution metadata, not to the raw callable
+ABI. After semantic resolution, every native call has its complete realized argument
+list. Thus a callable value for the preceding function retains the complete signature
+\texttt{void(string, int32, bool)}; function-pointer identity does not encode which
+parameters happened to have source defaults.
+
+Clyth variadics are typed and distinct from C ABI varargs. A homogeneous variadic is
+written by applying \texttt{...} to its element type and must be the final parameter:
+\begin{lstlisting}
+int64 sum(int32... values) {
+    int64 total = 0;
+    values.for_each(void(int32 value) => {
+        total += value;
+    });
+    return total;
+}
+\end{lstlisting}
+The call \texttt{sum(1, 2, 3, 4)} presents the body with a typed, span-like pack whose
+element type is \texttt{int32}. Zero variadic arguments are legal. The pack itself is
+normally non-owning and temporary; passing a pointer through a pack does not transfer
+or duplicate ownership of the pointee.
+
+For \texttt{T...}, each call-site argument must either already have type \texttt{T} or
+be convertible to \texttt{T} under the callable's declared conversion contract. In
+particular, \texttt{string...} may use the standard \texttt{to\_string()} conversion
+surface for primitives and user types that provide it:
+\begin{lstlisting}
+void print_all(string... values) {
+    values.for_each(void(string value) => {
+        print(value);
+    });
+}
+
+print_all("position:", 42, point);
+\end{lstlisting}
+Semantically, the integer and \texttt{point} arguments are converted at the call site;
+the callee still receives a homogeneous string pack. A type with no valid conversion to
+the declared variadic element type produces a compile-time argument-type error.
+
+A heterogeneous variadic uses the special pack form \texttt{auto...}:
+\begin{lstlisting}
+void format(string pattern, auto... values) {
+    // values preserve the concrete type identity of each argument.
+}
+
+format("%d %s %p", 42, "hello", object_ptr);
+\end{lstlisting}
+Here \texttt{auto...} does not introduce a general dynamic \texttt{any} type and does
+not change ordinary \texttt{auto} inference semantics. It denotes only a
+compiler-generated heterogeneous argument pack. Each element preserves enough concrete
+type information for the callee to inspect or dispatch on its original type. A
+conceptual ABI representation is a compact descriptor containing a compiler-assigned
+\texttt{TypeId} plus an inline payload or address as appropriate; the exact layout is an
+implementation ABI detail.
+
+The compiler should construct non-escaping variadic packs in caller-owned temporary
+storage, normally on the stack, and pass pointer/length-style metadata to the callee.
+Small scalar values may be stored inline in descriptors; aggregates may be referenced or
+materialized according to ordinary value and lifetime rules. No heap allocation is
+required merely because a call is variadic. Whole-program optimization may specialize a
+heterogeneous pack when all concrete call-site types are known, eliminate unused type
+descriptors, inline conversions, and remove the temporary pack entirely when ordinary
+SSA/native arguments suffice after inlining.
+
+A compile-time-constant formatting string may additionally be checked against the
+concrete \texttt{auto...} argument types during semantic analysis. Thus a formatter can
+provide printf-like ergonomics without inheriting C's untyped vararg mismatch hazards.
+This validation is an optimization/safety opportunity rather than permission to reinterpret
+arbitrary bytes as an unrelated Clyth type.
+
+Default parameters may precede a final variadic parameter, but positional resolution is
+strict: the compiler does not skip a mismatched defaulted parameter merely to feed an
+argument into the variadic pack. For example, with
+\texttt{void log(bool timestamp = true, string... messages)}, \texttt{log(false, "x")}
+is valid while \texttt{log("x")} is a type error rather than an implicit omission of
+\texttt{timestamp}.
+
+Native C declarations using C-style \texttt{...} remain an FFI/ABI facility and are not
+ABI-equivalent to Clyth's typed \texttt{T...} or heterogeneous \texttt{auto...} packs.
+
+Explicit type conversion uses the dedicated cast form:
+\begin{lstlisting}
+int64 widened = cast<int64>(narrow_value);
+T store_casted_thing = cast<T>(my_thing_to_cast);
+\end{lstlisting}
+\texttt{cast<T>(expr)} is the canonical V1.0.0 cast syntax. C-style
+\texttt{(T)expr} and constructor-looking \texttt{T(expr)} casts are not type-cast
+syntax. The semantic analyzer validates whether the requested conversion is legal
+before LLVM lowering selects the corresponding conversion instruction. A physical
+address obtained through a pinned/raw view is not converted into a persistent Clyth
+\texttt{T*} by \texttt{cast}; introducing an external allocation into the Clyth
+object-identity system is an explicit runtime/binding adoption operation.
+
+\chapter{Enums and Control Flow}
+Enums are scoped nominal types. Members are accessed through the enum name and may have explicit integer values.
+\begin{lstlisting}
+enum Color {
+    red,
+    green = 3,
+    blue
+}
+
+Color color = Color.green;
+\end{lstlisting}
+The default backing representation is an implementation-defined native integer suitable for the declared values; conversion to an unrelated integer type is not implicit.
+
+\section{Switch}
+\texttt{switch} uses fall-through by default. \texttt{break} exits the nearest loop or switch; \texttt{continue} applies only to loops.
+\begin{lstlisting}
+switch (value) {
+    case 1:
+        log("one");
+    case 2:
+        log("one or two");
+        break;
+    default:
+        log("other");
+}
+\end{lstlisting}
+
+
+\section{Membership and foreach iteration with \texttt{in}}
+The \texttt{in} keyword provides one readable surface for membership tests and foreach
+iteration. The left side of a membership expression is an ordinary expression: literals,
+identifiers, function results, and other type-correct expressions have identical
+semantics.
+
+\begin{lstlisting}
+if (value in myList) { /* element membership */ }
+if (key in myMap) { /* key membership */ }
+if ("username" in myMap) { /* key membership */ }
+if (value in mySet) { /* set membership */ }
+if ("sub" in text) { /* substring membership */ }
+\end{lstlisting}
+For \texttt{Map<K,V>}, \texttt{lhs in map} means key membership. For \texttt{Set<T>} it
+means set membership; for \texttt{List<T>} it means element membership; for
+\texttt{string} it means substring containment. Standard-library containers such as JSON
+objects/arrays may define the corresponding key/element membership behavior through their
+declared container surface.
+
+Foreach iteration uses the same keyword:
+\begin{lstlisting}
+for (value in list) {
+    consume(value);
+}
+
+for (entry in object.entries()) {
+    consume(entry);
+}
+\end{lstlisting}
+Bare map/object iteration is not required to guess whether the programmer wants keys,
+values, or entries; explicit \texttt{keys()}, \texttt{values()}, or \texttt{entries()}
+views remain available where the container exposes them. This form replaces colon-style
+foreach syntax in the V1.0.0 source surface.
+
+\chapter{Hashability and Equality}
+Clyth expresses hashing and equality through independent Core protocols. They are
+capability contracts, not one combined identity declaration. A type may implement either
+protocol without implementing the other. Hash-based standard containers require both
+capabilities for a user-defined by-value key type.
+
+\begin{lstlisting}
+protocol Hashable {
+    uintptr hash()
+}
+
+protocol Equalable {
+    bool equals(auto other)
+}
+\end{lstlisting}
+
+Satisfying \texttt{Equalable} enables source-level \texttt{==} and \texttt{!=} for the
+user-defined value type. Satisfying \texttt{Hashable} supplies its runtime hash value.
+The two implementations need not use identical fields or algorithms. When a particular
+\texttt{Map<K,V>} or \texttt{Set<T>} uses both protocols, the selected behavior must obey
+the ordinary hashed-container requirement that values considered equal by that equality
+contract produce the same hash value. Hash collisions remain valid and expected.
+
+\section{Default key strategies}
+Built-in scalar, enum, string, and pointer key types have compiler/Core-provided behavior.
+Strings hash and compare logical contents. A live \texttt{T*} hashes its native pointer
+value and pointer equality compares that same address value; hashing a pointer never
+recursively hashes the pointed-to object. User-defined by-value structs do not inherit
+hashing merely because their runtime representation contains a pointer. They implement
+\texttt{Hashable} explicitly, and implement \texttt{Equalable} when \texttt{==} or a
+hashed standard container requires equality.
+
+\texttt{Hashable.hash()} returns \texttt{uintptr}, matching the target's native
+pointer-sized unsigned integer rather than freezing the contract to 64 bits. Pointer-based
+runtime hashes are process-local values and are not serialization fingerprints, package
+checksums, or cross-process stable identifiers.
+
+\section{Runtime hashing}
+Clyth's semantic hash contract is Clyth-owned. The V1.0.0 reference implementation uses
+rapidhash as its default runtime primitive. Map/Set algorithms consume the specialized
+\texttt{Hashable} and \texttt{Equalable} behavior of their key type; the container itself
+does not inspect struct fields or route user-defined keys through a C callback ABI.
+Bucket layout, probing/chaining strategy, growth policy, and hash-combining details remain
+standard-library implementation details rather than source-language semantics.
+
+\chapter{Pointers, Native Address Identity, and Ownership}
+The ordinary Clyth pointer spelling \texttt{T*} denotes a native pointer to a live
+\texttt{T}. It uses the target machine's ordinary pointer representation and can cross a
+compatible C ABI boundary without translation. \texttt{const T*} provides a read-only
+access path; \texttt{T*} provides read/write access. Constness does not imply ownership.
+The historical \texttt{view}, \texttt{ref}, \texttt{vpointer<T>}, slot/generation handle,
+and object-directory models are not part of the normative V1 pointer ABI.
+
+The source-level simplicity is deliberate:
+\begin{lstlisting}[language={}]
+T* value
+  -> target machine address
+  -> live T storage
+\end{lstlisting}
+Compiler lifetime state, MECC estate identity, allocator metadata, and debug metadata may
+all exist beside an allocation. They are bookkeeping systems and do not change the bits
+stored in an ordinary \texttt{T*}.
+
+
+Ordinary member access uses \texttt{.} for both values and pointers. When the receiver has
+type \texttt{T*}, \texttt{pointer.member} and \texttt{pointer.method(...)} perform the
+required pointer dereference automatically before member selection. V1.0.0 does not
+require a separate C-style \texttt{->} member-access operator. This is syntax sugar only:
+nullability/lifetime checks and native pointer identity follow the same rules as an
+explicit dereference.
+\begin{lstlisting}
+User* user = get_user();
+print(user.name);
+user.update();
+\end{lstlisting}
+
+\section{\texttt{new}, aliases, and implicit cleanup}
+\texttt{new T(...)} is a typed allocation expression and returns \texttt{T*} to the
+constructed object:
+\begin{lstlisting}
+Thing* item = new Thing();
+Thing* a = item;
+Thing* b = item;
+\end{lstlisting}
+Conceptually, \texttt{new} obtains suitably aligned runtime storage, constructs the value,
+records the lifetime metadata required by the compiler/runtime, and returns the resulting
+native address. The reference runtime may obtain heap storage from Mesh through the normal
+allocator interface.
+
+Creating an alias copies the pointer value; it does not copy the object and does not
+itself transfer custody. Reassignment may permit an earlier semantics-preserving cleanup
+when the previous allocation has no remaining reachable alias or custody path. When static
+analysis cannot determine the runtime custody frontier and MECC is enabled, the allocation
+may participate in a compiler-planned estate.
+
+\section{Address-of and escaping locals}
+Address-of returns the ordinary address of the addressed typed object:
+\begin{lstlisting}
+Thing local;
+Thing* item = &local;
+Thing* alias = &local;
+\end{lstlisting}
+Repeated address-of of the same live object therefore produces the same address naturally;
+shadowed locals and recursive activations denote distinct objects and therefore distinct
+addresses.
+
+The compiler must not permit a pointer to outlive storage whose lifetime has ended. Escape
+analysis therefore influences storage placement before an escaping address becomes
+observable. If the address of a lexical local may escape its frame, the compiler places
+that logical local in a sufficiently long-lived allocation domain from creation rather
+than returning a pointer to storage that will disappear on function return:
+\begin{lstlisting}[language={}]
+source local whose address does not escape
+  -> ordinary lexical/stack storage
+
+source local whose address may escape
+  -> long-lived runtime storage from creation
+  -> ordinary stable machine address
+\end{lstlisting}
+A compiler may conservatively choose the longer-lived placement when an escape depends on
+runtime control flow. This is a storage decision, not a change in pointer representation.
+
+\section{Aggregate and container custody}
+Aggregates and containers may keep allocations reachable beyond a local pointer variable's
+lifetime. Their escape recursively extends the lifetime of allocations they retain.
+Container operations may define explicit semantic effects such as custody adoption,
+replacement, release, or destruction. Such effects do not alter the stored machine
+address while the allocation remains live.
+
+Clyth deliberately does not auto-repair programmer-visible container state. If code
+explicitly frees an allocation while another structure still contains its pointer, the
+compiler diagnoses the hazard when provable. It does not silently remove the entry, clone
+the object, or rewrite surviving pointer values.
+
+\section{Explicit \texttt{free} and destruction authority}
+Programmers may explicitly destroy dynamic allocations. A valid \texttt{free} becomes the
+allocation's destruction event and suppresses any later compiler-inserted cleanup for that
+allocation:
+\begin{lstlisting}
+Thing* item = new Thing();
+use(item);
+free(item);
+\end{lstlisting}
+The analyzer tracks allocation relationships independently from the raw pointer bits, so
+provable double-free and use-after-free remain compile-time errors. \texttt{free(null)} is
+a legal no-op.
+
+Because ordinary pointers no longer carry generation metadata, V1.0.0 does not promise
+that every dynamically stale pointer can be distinguished from a later allocation that
+reuses the same machine address. Dynamic allocator/runtime instrumentation may diagnose
+additional invalid frees or stale accesses, but it is not a substitute for static lifetime
+analysis and is not part of pointer equality.
+
+\section{Compiler intervention policy}
+The compiler follows a three-level rule:
+\begin{itemize}
+\item a provably semantics-preserving lifetime or storage-placement action may be inserted
+automatically;
+\item a legal low-level action that creates a known hazard is allowed with a diagnostic
+warning where the language permits the operation; and
+\item a provably invalid operation such as double-free, use-after-free, or returning an
+address whose storage cannot outlive the return is a compile-time error.
+\end{itemize}
+The compiler must not silently clone values, null pointers, remove container entries, or
+change observable pointer values as an attempted repair.
+
+\section{Verbose lifetime and placement tracing}
+\texttt{clythc build --verbose} reports compiler lifetime decisions in both static and
+MECC-enabled builds. Useful events include inserted destruction, suppression of planned
+cleanup because of an explicit \texttt{free}, escape classification, stack-versus-runtime
+placement, MECC estate selection, and exceptional cleanup edges. Allocator-internal Mesh
+statistics are optional diagnostics and do not define Clyth semantics.
+
+\chapter{Allocation, Address Stability, and Mesh}
+\section{Language requirement}
+Clyth requires the address of a live allocation to remain stable for the period in which
+ordinary Clyth pointers may observe it. A conforming implementation may satisfy this with
+a nonmoving allocator, virtual-memory techniques, or another strategy. The language does
+not require programs to carry relocation handles or to participate in pointer rewriting.
+
+\section{Reference Mesh integration}
+The V1.0.0 reference runtime uses Mesh as its allocator-level fragmentation-recovery
+strategy. Mesh is integrated as an implementation dependency behind the normal allocation
+surface. Its relevant property for Clyth is that physical page usage can be compacted by
+meshing non-overlapping live allocations onto shared physical pages while retaining the
+application-visible virtual addresses previously returned to the program.
+
+Consequently:
+\begin{itemize}
+\item ordinary \texttt{T*} values remain ordinary machine addresses;
+\item pointer equality and C ABI calls do not require an object-directory lookup;
+\item live aliases do not require rewriting when Mesh reduces physical fragmentation;
+\item there is no source-level \texttt{pin}/\texttt{raw} split merely for allocator
+compaction; and
+\item allocator-level meshing does not invoke Clyth constructors or destructors because
+no logical object has been recreated.
+\end{itemize}
+
+Mesh is a reference implementation choice rather than a permanent requirement on every
+Clyth implementation. Another allocator may replace it if the implementation preserves
+the stable-address and lifetime semantics required by this standard.
+
+\section{Escape placement is separate from allocator compaction}
+Mesh manages runtime heap fragmentation; it does not make dead stack storage live after a
+function returns. The compiler therefore remains responsible for escape analysis. A local
+whose address can escape is allocated in a suitable runtime domain before that address is
+observed. A local proven not to escape may remain in lexical/stack storage.
+
+This separates three concerns that earlier drafts attempted to unify in a pointer
+runtime:
+\begin{lstlisting}[language={}]
+pointer value      -> native address identity
+storage efficiency -> allocator / Mesh
+lifetime           -> static analysis + MECC when required
+\end{lstlisting}
+The compiler may optimize placement aggressively when the observable pointer/lifetime
+contract remains unchanged.
+
+\chapter{Kite IR Ownership Architecture and MECC}
+\section{Normative ownership semantics versus implementation architecture}
+Clyth V1.0.0 requires deterministic lifetime and cleanup behavior as defined by this
+specification, but it does not require a particular runtime ownership data structure when
+the compiler can prove an equivalent implementation. Kite IR is the compiler semantic and
+proof layer used to preserve ownership, lifetime, effect, exception, container, and cleanup
+facts before LLVM lowering.
+
+MECC is the ownership-architecture family implemented on top of Kite IR. Kite provides the
+reasoning machinery; MECC defines the ownership rules and representation selected after
+those relationships are understood.
+
+The implementation question is:
+\begin{quote}
+\textbf{What is the cheapest correct ownership model for this program?}
+\end{quote}
+
+\section{MECC OG candidate architecture}
+MECC OG means \textbf{Managed Entanglement for Collapsable Collections -- Ownership Graph}.
+It is the candidate production ownership architecture for the V1 implementation line and a
+modernized return to the project's original EC Entity / EC Socket design.
+
+MECC OG uses the following implementation invariants:
+\begin{enumerate}
+\item Every Entity has exactly one owner.
+\item Every non-owner reference is a borrow/view.
+\item Containers and Estates are preferred ownership roots.
+\item Ownership may move or promote to a sufficiently long-lived owner.
+\item Explicit copy creates an independent Entity and independent owner.
+\item Reference-counted ownership is not part of MECC OG.
+\item Proven EC relationships disappear before native lowering.
+\end{enumerate}
+
+EC sockets are compiler-visible ownership/access abstractions rather than C++-style runtime
+smart pointers. Conceptually Kite may reason in terms of owner and borrow sockets, but when
+the relationship is statically solved LLVM receives only ordinary native pointers, moves,
+storage and deterministic cleanup.
+
+\section{Container and Estate ownership}
+Containers naturally own values inserted into them unless a stronger ownership placement is
+required by the complete lifetime graph. Secondary containers and indexes may borrow the
+same Entity without copying or becoming owners.
+
+The selected owner must outlive all borrowers. Kite prefers the shortest lifetime that
+safely dominates every borrower and, at equal lifetime/scope, prefers structured container
+or Estate ownership over scalar-variable ownership. Ownership selection is based on the
+complete lifetime graph rather than statement order.
+
+If a borrower requires a longer lifetime, Kite may move/promote the Entity, promote a
+sub-Estate, split an Estate, or extend an Estate lifetime. Implementations should prefer the
+smallest ownership area that satisfies all lifetime constraints so a small long-lived borrow
+does not retain unrelated memory.
+
+\section{Dynamic EC behavior}
+An unresolved borrow does not create shared ownership. Ownership remains singular. Where a
+borrow lifetime or ownership handoff cannot be completely proven at compile time, an
+implementation may retain the minimum dynamic EC guard necessary to delay cleanup or
+perform the handoff safely.
+
+MECC OG does not use per-object reference counts, shared-owner counts, atomic owner counts,
+\texttt{shared\_ptr}-style control blocks, or reference-counted Estate ownership. Dynamic
+uncertainty may delay cleanup; it does not create another owner.
+
+\section{Threads and deferred ownership}
+Thread sharing does not imply shared ownership. Cross-thread borrows and ownership moves may
+require synchronization, but synchronization semantics and ownership semantics remain
+separate compiler concerns.
+
+Deferred/state-machine ownership is modeled with generation identity. A borrow captured from
+generation G must never silently become a borrow of generation G+1 merely because both use
+the same owner slot. Solved generations lower to deterministic native cleanup; unresolved
+borrow lifetimes may retain a dynamic EC guard.
+
+\section{Relationship to MECC 1.x}
+MECC 1.x is preserved as an estate-oriented compiler memory-management experiment and
+benchmark/reference implementation. It contributed ownership analysis, effect summaries,
+lifetime inference, generation tracking, exception cleanup, container ownership proofs, and
+callback/deferred-lifetime analysis.
+
+MECC 1.x used reference-counted/custody-oriented Estate machinery more broadly than MECC OG.
+If OG passes release correctness and performance certification, OG becomes the production
+ownership architecture while MECC 1.x remains part of the project's engineering history and
+benchmark corpus rather than a runtime fallback.
+
+\section{Source-language philosophy}
+Clyth remains intentionally C-like. The programmer is not normally required to express
+Rust-style ownership syntax, lifetime annotations, or shared-pointer wrappers.
+
+\begin{quote}
+\textbf{Rust asks the programmer to express ownership correctly. Clyth asks Kite IR to derive
+the ownership model from ordinary C-like code.}
+\end{quote}
+
+The programmer expresses program semantics. Kite proves the ownership model. MECC defines
+the ownership rules. LLVM receives the simplified native result.
+
+\chapter{Exceptions, Recovery, and Fault Boundaries}
+Clyth V1.0.0 provides native \texttt{try}/\texttt{catch}/\texttt{raise} control flow.
+Recoverable failures are represented by compiler-known exception identities and compact
+payloads rather than a required heap-allocated C++ class hierarchy. Exception propagation
+is part of Clyth Core IR: potentially raising operations have an explicit exceptional
+successor in addition to their normal successor, and each lexical scope has a compiler-
+planned exceptional cleanup path.
+
+Ordinary Clyth exception propagation does not require a general-purpose stack unwinder.
+Core already knows which destructors, collection custody actions, and MECC events must run
+when a scope is exited. The compiler therefore emits those cleanup edges ahead of time and
+propagates an unmatched exception to the parent scope's exceptional continuation. LLVM
+lowers the resulting control-flow graph after Clyth semantics are complete.
+
+\section{Exception declarations and namespace hierarchy}
+The \texttt{exception} declaration defines nominal exception identities and their catch-
+group hierarchy. Nested declarations provide the namespace shape used when matching
+exceptions. Clyth Core defines the built-in runtime family conceptually as:
+\begin{lstlisting}
+exception Exception {
+    RuntimeException {
+        NullPointer,
+        MemoryFree {
+            DoubleFree,
+            UseAfterFree,
+            InvalidFree
+        }
+    }
+}
+\end{lstlisting}
+Every named node is a catchable category; leaf nodes are concrete identities. Catching a
+parent category matches any descendant. The hierarchy is Clyth metadata, not a C++ RTTI
+or class-inheritance requirement.
+
+Programs and modules define application namespaces with the same syntax:
+\begin{lstlisting}
+exception DeviceException {
+    Timeout,
+    Disconnected,
+    Protocol {
+        InvalidFrame,
+        UnsupportedVersion
+    }
+}
+\end{lstlisting}
+
+\section{try, catch, and raise}
+A recoverable operation is written with ordinary structured control flow:
+\begin{lstlisting}
+try {
+    connect_to_device();
+}
+catch (DeviceException.Timeout error) {
+    recover_protocol(error);
+}
+catch (Exception error) {
+    log(error);
+}
+\end{lstlisting}
+Catch clauses are tested from most specific source order to broader matching categories.
+A catch variable contains at least the exact nominal identity and a human-readable
+\texttt{message}; implementations may attach additional typed detail without changing the
+nominal matching contract.
+
+\texttt{raise} transfers control into the current scope's exceptional cleanup edge. That
+edge performs all cleanup required by Clyth semantics for the scope being exited. If the
+scope owns a matching \texttt{catch}, control enters that handler after cleanup. Otherwise
+the exception is forwarded to the parent scope's exceptional edge. This repeats until a
+matching handler is found or the exception reaches the thread/program boundary.
+
+At the Core level a potentially raising call therefore has two semantic outcomes:
+\begin{lstlisting}[language={}]
+call potentially_raising_function
+  normal edge      -> ordinary continuation
+  exceptional edge -> current-scope cleanup
+                      -> local catch dispatch or parent exceptional edge
+\end{lstlisting}
+The concrete native ABI used to carry the exceptional outcome between Clyth functions is
+an implementation detail. It shall preserve the same cleanup and catch behavior and shall
+not leak a Clyth exception through an ordinary C ABI frame.
+
+\section{RuntimeException null-pointer behavior}
+Ordinary native pointers remain machine addresses; Clyth does not turn \texttt{T*} into a
+generation-checked handle. Pointer dereference nevertheless has defined null behavior.
+
+The compiler preserves explicit programmer null tests as ordinary control flow. Such tests
+express an expected program state and are not rewritten into exception machinery merely
+because a \texttt{catch} exists nearby. Flow-sensitive analysis carries the resulting
+non-null fact into surviving paths and removes redundant implicit guards.
+
+For a pointer dereference:
+\begin{itemize}
+\item if Core proves the pointer non-null, no runtime null guard is emitted;
+\item if Core proves the pointer null on a reachable dereference, the operation has defined
+      built-in \texttt{NullPointer} exception semantics and may be lowered directly to that
+      exceptional edge (implementations may also diagnose or warn, but need not reject the
+      program solely because the null is statically obvious); and
+\item if nullability is unresolved, the compiler emits a guard before dereference and the
+      failing edge raises the built-in \texttt{NullPointer} identity in the
+      \texttt{Exception.RuntimeException} family.
+\end{itemize}
+
+Thus Clyth pays for a null check only where non-nullness cannot be proven. A later backend
+may replace an eligible cold explicit guard with a hardware/implicit-null-check mechanism,
+but such a transformation is an optimization only; the language semantics remain the
+explicit exceptional edge described here.
+
+\section{Flow-sensitive null refinement}
+Nullability analysis is control-flow sensitive. A comparison against \texttt{null}
+refines the pointer state on each outgoing CFG edge. If the null edge cannot reach later
+code because it returns, raises, breaks, continues, or otherwise terminates that path, the
+surviving edge carries a proven non-null fact:
+\begin{lstlisting}
+Item* item = maybe_get_item();
+
+if (item == null) {
+    return;
+}
+
+item.getValue();
+\end{lstlisting}
+At CFG joins the compiler merges null facts conservatively. Reassignment or a potentially
+mutating aliased operation invalidates a proof where appropriate.
+
+The same static-first principle applies to other checks that the language or a library
+explicitly defines. Raw arrays preserve their zero-hidden-cost base representation: a
+runtime-dependent index is not automatically converted into a checked exception edge.
+Higher-level collections may perform explicit runtime validation as part of their APIs.
+
+\section{Memory-free failures and raw-pointer limits}
+\texttt{Exception.RuntimeException.MemoryFree} retains the identities
+\texttt{DoubleFree}, \texttt{UseAfterFree}, and \texttt{InvalidFree} for checked lifetime
+operations and runtime/allocator instrumentation that can establish those failures before
+unsafe access. The compiler diagnoses operations it can prove invalid when the operation
+has no meaningful recoverable runtime state. V1.0.0 does not claim that an arbitrary stale
+raw pointer can always be recognized dynamically after its address has been freed and
+potentially reused. Such a case is a native memory-safety violation unless a checked
+runtime boundary detects it. \texttt{free(null)} remains a legal no-op.
+
+\section{Uncaught exceptions}
+If no matching handler exists, propagation continues through compiler-generated cleanup
+until the exception reaches the current thread's top-level boundary. Required Clyth cleanup
+still runs exactly once. The runtime then reports an uncaught exception with its nominal
+identity and available source/call-path information and terminates that execution boundary
+cleanly rather than presenting the failure as an unexplained segmentation fault.
+
+An exception that escapes a worker thread does not unwind through another native thread's
+stack. It becomes the failed terminal state of the corresponding \texttt{Thread}/
+\texttt{Promise} result. A consuming \texttt{join()}, \texttt{get()}, or equivalent
+operation may re-raise that exception in the consumer's Clyth execution context.
+
+\section{Foreign and physical fault boundaries}
+An ordinary \texttt{extern C} boundary is an exception-propagation barrier unless an
+explicit binding contract defines a translation. Clyth exceptions shall not unwind through
+arbitrary C frames. Foreign libraries report errors through their declared ABI, and Clyth
+wrappers may deliberately map such results into Clyth exceptions.
+
+Clyth guarantees the language checks stated above, including compiler-inserted null guards
+and defined checked runtime failures. It does not promise to convert arbitrary foreign
+memory corruption, wild non-null pointer arithmetic, or an undetectable stale raw pointer
+into a catchable Clyth exception. A native library that touches an invalid machine address
+may still fault at the operating-system boundary.
+
+Control signals such as SIGINT and SIGTERM remain process-control/runtime events rather
+than ordinary language exceptions unless a runtime module deliberately maps them into an
+application API.
+
+\section{Recovery does not rewrite program state}
+\texttt{try}/\texttt{catch} provides a defined continuation point; it does not authorize
+the compiler to clone values, silently null pointers, remove collection entries, suppress
+required destruction, or otherwise repair application logic by changing observable state.
+Required cleanup runs once and application-specific recovery remains explicit in the catch
+body.
+
+\chapter{Project and Package Metadata}
+\section{\texttt{project.json}}
+Programs and reusable modules use the same project format. The distinguishing field is
+\texttt{ProjectType}, whose V1 values are \texttt{Program} and \texttt{Module}. Modules
+are therefore ordinary Clyth projects rather than a second manifest species.
+
+\begin{lstlisting}[language={}]
+{
+  "ProjectName": "example",
+  "ProjectType": "Module",
+  "Version": "1.0.0",
+  "Sources": { "Clyth": ["src"] },
+  "Build": {
+    "BuildTool": "Clyth"
+  },
+  "Outputs": [],
+  "License": "MIT",
+  "LicensePath": "LICENSE",
+  "TargetArchitectures": ["x86_64_linux", "aarch64_linux"]
+}
+\end{lstlisting}
+
+\texttt{project.json} describes the project itself: identity, project type, source/build
+layout, declared outputs, target support, and licensing. Pure Clyth projects normally use
+\texttt{src/} and need little build metadata.
+
+\section{\texttt{package.json} and exact dependencies}
+Dependency declarations live separately in \texttt{package.json}. V1 does not require a
+lock file. A dependency entry records an exact version, immutable package/source URL,
+SHA-256 digest, and license metadata. The package manager never changes these declarations
+merely because a build or install is run. Dependency changes occur only through an
+explicit install/update/remove request.
+
+\begin{lstlisting}[language={}]
+{
+  "Dependencies": [
+    {
+      "Name": "utilities",
+      "Version": "2.1.0",
+      "SHA256": "...",
+      "URL": "https://example.invalid/utilities-2.1.0.tar.gz",
+      "License": "MIT"
+    }
+  ]
+}
+\end{lstlisting}
+
+The exact manifest is itself the reproducible dependency state: normal installation
+verifies the recorded SHA-256 and must not silently select a newer version. A direct Git
+source dependency uses the same manifest rather than a second lock file. Its \texttt{URL}
+is stored as an explicit Git source URL, \texttt{SourceRevision} records the exact resolved
+commit, and \texttt{SHA256} records the deterministic Clyth package archive produced from
+that revision. Ordinary install/refresh operations reproduce that exact commit; advancing
+the revision is an explicit update operation.
+
+\section{Installed modules and native inputs}
+Package installation resolves exact direct and transitive package identities, verifies
+archives, and installs source/artifact content and license/provenance metadata.
+Installation does not compile modules, invoke Make/CMake, inject compiler variables,
+select a platform variant, or populate a compiled-object cache.
+
+The compiler reads installed module metadata and local import bindings, compiles selected
+Clyth sources and declared native inputs, and links selected objects and libraries.
+Native inputs may declare paths, include roots, definitions, language mode, and compiler
+arguments. Unsupported build requirements receive a diagnostic. Module maintainers can
+build or translate dependencies before packaging them.
+
+\section{Explicit import bindings and target variants}
+A dependency package's name and its source import name are separate identities.
+Packages such as \texttt{mymodule-x86\_64} and \texttt{mymodule-aarch64} may both be
+installed while supplying a single \texttt{mymodule} import API. Project metadata binds
+that API to the installed package by target. The following \texttt{ImportBindings}
+extension to \texttt{project.json} is normative for this architecture revision.
+\begin{lstlisting}[language={}]
+"ImportBindings": {
+  "mymodule": {
+    "Variants": [
+      { "Target": "x86_64", "Package": "mymodule-x86_64" },
+      { "Target": "aarch64", "Package": "mymodule-aarch64" }
+    ]
+  }
+}
+\end{lstlisting}
+A variant may also constrain \texttt{CLib} and \texttt{CxxLib} using the compiler option
+values below. An omitted field is unconstrained. Select the matching entry with the
+greatest number of constrained fields. Equal-specificity matches are ambiguous and fail.
+No match fails with the import identity and requested target configuration. A single
+ordinary dependency can bind directly by name without variant metadata.
+
+The compiler selects from explicit installed bindings rather than guessing suffixes or
+fetching packages. It compiles only the selected reachable dependency closure. Transitive
+imports resolve in the declaring package's dependency scope. The requested build target,
+including cross-compilation, controls selection. The package manager resolves declared
+names/versions without imposing platform-compatibility policy.
+
+
+
+\chapter{Package Manager CLI}
+Package management is a separate tool for exact dependencies, archives, installed source,
+registries, and license/provenance metadata. Its presence and implementation language do
+not determine whether the standalone compiler can build or self-host. Its optional build
+frontend forwards the project root and compiler arguments to \texttt{clythc}.
+\begin{lstlisting}[language={}]
+clyth-pkg build [project-root] [compiler-options]
+clyth-pkg init <project-name>
+clyth-pkg package <project-directory>
+clyth-pkg export-installed <directory>
+clyth-pkg install
+clyth-pkg install <module> [--version=<exact>] [--from-registry=<name>]
+clyth-pkg install <git-source-url> [--revision=<git-ref>]
+clyth-pkg install -f <module-archive>
+clyth-pkg update [module]
+clyth-pkg remove <module>
+clyth-pkg list
+clyth-pkg info <module>
+clyth-pkg refresh
+
+clyth-pkg registry build <directory>
+clyth-pkg registry refresh <directory>
+clyth-pkg add-registry <name> --path <directory>
+clyth-pkg add-registry <name> --url <base-url>
+clyth-pkg update-registry <name> (--path <directory> | --url <base-url>)
+clyth-pkg remove-registry <name>
+clyth-pkg list-registries
+clyth-pkg registry-info <name>
+\end{lstlisting}
+
+With no module argument, \texttt{install} (and \texttt{refresh}) installs the exact
+\texttt{package.json} dependency set without mutating it. Explicit install/update/remove
+operations are the only package commands that may intentionally change dependency
+metadata. Downloaded archives are checksum-verified before extraction, and package paths
+must be validated against archive traversal.
+
+\texttt{export-installed <directory>} reads the current project's exact dependency set and
+recreates deterministic package archives from the already-installed module source cache.
+It writes those archives into the requested directory and performs no registry registration,
+network publication, or dependency mutation. A user who wants the resulting directory to
+act as a registry may subsequently run \texttt{clyth-pkg registry build <directory>} to
+generate its single lookup index. This provides a direct path from an existing working
+project to a portable offline package collection.
+
+\section{Registry index model}
+Clyth does not require or ship a separate registry program. Registry creation, refresh,
+and registry configuration are package-manager operations under \texttt{clyth-pkg}.
+
+A registry consists of package archives plus one \texttt{clyth-package-registry.json}
+index. The index maps package name and exact version to a path relative to the registry
+root together with the archive SHA-256 and available license/provenance metadata. A local
+filesystem registry reads this single index file directly and resolves the indexed path to
+a local file; it does not require an HTTP or HTTPS server.
+
+The same index format is valid when served remotely. A remote registry base URL serves
+\texttt{clyth-package-registry.json}; the Clyth client uses HTTP \texttt{GET} for that file
+and for the relative archive path selected from it. A third-party registry service may add
+its own authenticated REST publication endpoints, including \texttt{POST} upload behavior,
+but implementing or standardizing that server backend is outside the V1 package-manager
+requirement.
+
+Name-based package discovery searches configured registries only. Clyth does not silently
+map an unknown package name to GitHub or another forge. If a package is not available from
+a configured registry, the user bootstraps it explicitly with
+\texttt{clyth-pkg install <git-source-url>}. The package manager reads the module identity
+from that repository's \texttt{project.json}, resolves an exact Git commit, installs the
+result, and records the direct Git source in \texttt{package.json} as the dependency's
+reproducible lookup source.
+
+Locally built/cached artifacts are disposable. They can be reconstructed from
+\texttt{project.json}, exact \texttt{package.json}, immutable registry artifacts or pinned
+Git revisions, and the pinned compiler toolchain.
+
+\chapter{Build and Distribution}
+\section{Standalone Linux compiler}
+\texttt{clythc} is the authoritative compilation and linkage entry point. It must function
+without the package manager installed. With local source dependencies and the pinned
+toolchain present, compilation is offline and does not fetch packages or consult a
+registry. \texttt{clyth-pkg build} is an optional argument-forwarding frontend.
+
+\begin{lstlisting}[language={}]
+clythc build [project-root] [options]
+
+clythc build --target=x86_64
+clythc build ./my-project --target=aarch64
+
+clythc build ./my-project \
+  --target=x86_64 --clib=glibc --c++lib=libstdc++ \
+  -L=./vendor/libhash.a -L="./vendor/startup helper.o" \
+  -DL=./vendor/libplugin.so \
+  --dist=./dist --program-name=my-program
+\end{lstlisting}
+
+An omitted project root means the current directory. The compiler reads
+\texttt{project.json} and local exact dependency/import metadata. It accepts explicit
+source inputs through its compiler interface so bootstrap does not require package
+discovery or a live package-manager process.
+
+\section{Target and library choices}
+Only Linux is in scope. \texttt{--target} selects an architecture, with \texttt{x86\_64}
+and \texttt{aarch64} as canonical names for those architectures. If omitted, use the
+project's configured default target or otherwise the host architecture.
+\texttt{--clib} accepts \texttt{musl-libc} (default) or \texttt{glibc}.
+\texttt{--c++lib} accepts \texttt{libc++} (default) or \texttt{libstdc++}.
+The C++ choice applies when a linked input actually needs a C++ runtime.
+\begin{lstlisting}[language={}]
+clythc build --target=x86_64
+clythc build --target=x86_64 --clib=musl-libc --c++lib=libc++
+\end{lstlisting}
+These commands express the same target/library choices. The compiler translates the
+public options into supported pinned-Zig target and linker arguments. Availability of
+headers, CRT objects, ABI libraries, and requested runtime combinations must be validated.
+An unavailable combination produces an actionable diagnostic rather than a substituted
+host library or target. Selecting glibc does not promise universal static availability.
+
+\section{Explicit link inputs}
+\texttt{-L=<path>} adds one static archive (\texttt{.a}) or object (\texttt{.o}).
+\texttt{-DL=<path>} adds one shared-library (\texttt{.so}) link input.
+Each flag is repeatable. Shell-quoted paths containing spaces denote one input.
+The order of explicit link inputs is preserved. These are Clyth CLI options, translated
+to backend arguments rather than copied blindly into Zig's command line.
+
+Selecting shared inputs makes those dependencies dynamic even when the default build
+otherwise prefers static linkage. Linking a shared object does not implicitly copy it
+into the distribution or invent loader search paths. Such deployment requirements
+must be declared explicitly. The compiler reports incompatible native inputs.
+
+\section{Distribution and license output}
+\path{--dist=<directory>} creates and populates the requested output directory.
+Without it, use the project's configured distribution path or \texttt{build/dist/}
+under the project root. \path{--program-name=<name>} selects a binary basename.
+Without it, use \texttt{ProjectName}. Program names must be valid basenames rather than
+paths. Multiple target configurations use isolated intermediate caches so their objects
+cannot be confused.
+
+The compiler writes the binary, \texttt{<project-name>-license.txt}, and deterministic
+\path{<project-name>-dependencies-licenses.txt} from project and selected transitive
+dependency metadata. Notices retain required upstream license texts and provenance.
+A native link input supplied directly requires associated local license metadata when
+notice obligations apply. The compiler cannot infer a library's license from its bytes.
+License aggregation works with local metadata and without the package manager.
+
+\section{Native toolchain and reproducibility}
+\begin{lstlisting}[language={}]
+project + local sources + installed import bindings + target options
+  -> clythc frontend / typed Core
+  -> integrated MECC OG ownership/lifetime/cleanup analysis
+  -> shared LLVM lowering
+  -> pinned Zig native code generation and linkage
+  -> executable + license files in --dist
+\end{lstlisting}
+Clyth owns build orchestration and target selection. The pinned Zig driver performs
+backend/native-toolchain work using the requested configuration. This contract does
+not require separately shipped \texttt{llc} and \texttt{lld} executables.
+The toolchain identity, target, C library, C++ runtime, and relevant build options
+are cache inputs. Generated outputs and caches remain disposable.
+
+\texttt{--verbose} explains lifetime/placement decisions. Ownership-mode options remain implementation controls while OG certification proceeds.
+MECC OG remains a core compiler component. All supported modes preserve their declared
+language behavior and diagnose unavailable lifetime obligations.
+\texttt{--debug} remains AOT compilation and may embed the source/semantic metadata needed
+by the Clyth debugger.
+
+\section{Standalone conformance gate}
+A compiler distribution must build and link a local project offline with
+\texttt{clyth-pkg} absent. Test direct and transitive local imports, target variant selection,
+repeatable explicit link inputs, binary naming, and license output.
+The self-host bootstrap consumes pinned local Core inputs through this compiler entry
+point. Self-host convergence and integrated MECC OG correctness/performance certification require
+complete evidence. Focused probes alone do not establish release certification.
+
+
+
+\chapter{Debugging Tooling Boundary}
+Debuggers, interpreters, trace viewers, graphical debugging interfaces, and related tools
+are first-party ecosystem tooling rather than V1.0.0 source-language semantics. Their
+commands, trace formats, user-interface behavior, and replay features are documented by the
+Clyth documentation website and may evolve independently without changing the language
+standard.
+
+A compiler may emit source mappings and semantic metadata useful to debugging, including
+logical variables/types, lifetime and cleanup information, MECC estates, threads, and
+exceptional control-flow boundaries. No particular debugger executable, GUI/TUI design,
+metadata container, or reverse/replay implementation is required for language conformance.
+
+\chapter{Compiler Pipeline}
+The bootstrap seed and production compiler share the same overall compiler architecture.
+Bootstrap Seed 0.8.0 implements every part of the normative V1.0.0 frontend and semantic
+surface required to compile the canonical production compiler source. Production Clyth
+Compiler 1.0.0 remains the authoritative implementation and may provide broader diagnostics,
+tooling integration, optimization, and library support beyond what is necessary in the seed:
+\begin{lstlisting}[language={}]
+trie lexer
+ -> Pratt parser / AST
+ -> name + type resolution and hoisting
+ -> protocol / intrinsic-native binding resolution
+ -> CFG + allocation/reference graph construction
+ -> alias liveness + escape/custody/storage-placement analysis
+ -> static destruction-frontier synthesis
+ -> explicit-free / provable stale-use validation
+ -> exceptional cleanup validation
+ -> unresolved lifetime graph classification
+ -> optional MECC abstract estate-graph formation (--mecc=true only)
+ -> compiler-side collapse-region/SCC coarsening + root-event plan synthesis
+ -> final lifetime + ABI validation
+ -> generic/native specialization planning
+ -> LLVM IR lowering
+ -> optional debug/semantic metadata emission (--debug only)
+ -> pinned Zig compiler-driver invocation
+ -> static link with selected musl + required native runtime objects
+\end{lstlisting}
+LLVM lowering consumes resolved types, callable signatures, protocol resolution, generic
+specialization metadata, allocation/liveness/destruction metadata, native ABI declarations,
+and any accepted MECC estate plan; it must not rediscover frontend semantics. Compiler-
+inserted frees, container lifecycle actions, exceptional cleanup plans, and MECC runtime
+hooks are products of earlier analysis rather than ad-hoc backend guesses.
+
+For native-backed standard types, generic specialization may also require a generated or
+prebuilt C object implementing the concrete C ABI surface. LLVM-generated code calls that
+surface normally. Native storage algorithms remain below the semantic/lifetime boundary
+and therefore do not replace Clyth's protocol, type, or MECC analysis.
+
+\chapter{Module Architecture}
+Clyth separates language/runtime APIs, native implementation foundations, pinned vendor
+source, and host build tools so each can evolve without becoming compiler magic.
+
+\section{Module classes}
+\begin{itemize}
+\item \textbf{Core and prelude} define compiler-owned language identities, structural
+native types, protocols, raw arrays, strings, standard collection identities, hashing
+surfaces, and built-in exception identities that are implicitly visible to ordinary V1
+source.
+\item \textbf{Standard runtime modules} provide ordinary Clyth-facing facilities such as
+file-system access, process control, concurrency, sockets/WebSockets, cryptographic/TLS
+integration, and other hosted services. Their public API is Clyth; implementations may use
+focused C ABI bindings to mature native libraries where that is the appropriate boundary.
+\item \textbf{Optional packages} are explicit package-manager dependencies and are not
+implicitly injected into a project.
+\item \textbf{Vendor source} is immutable third-party source pinned to an exact revision
+and used internally by a runtime module or translation recipe. It is not automatically an
+importable Clyth module.
+\item \textbf{Build-tool providers} are host-side build capabilities rather than
+application dependencies. Zig is the V1.0.0 native compiler driver and may compile Clyth
+LLVM IR, C, and C++ inputs before performing final target linkage.
+\end{itemize}
+
+The repository should avoid duplicate wrappers and one-module-per-trivial-helper layouts
+when a single standard-library surface is clearer. Native implementations remain behind
+Clyth-facing methods and explicit ABI declarations rather than leaking provider APIs into
+ordinary application source.
+
+\section{Standard collection implementation}
+The V1.0.0 standard runtime provides \texttt{Vector<T>}, \texttt{LinkedList<T>},
+\texttt{Map<K,V>}, and \texttt{Set<T>} in addition to raw \texttt{array<T>}. The
+reference implementation is native Clyth source derived from a maintained translation of
+the CC (Convenient Containers) algorithms where applicable. The translation preserves
+upstream license/copyright notices and identifies the exact upstream revision used as its
+provenance. The resulting Clyth module is maintained by the Clyth project; upstream CC
+maintainers are not responsible for the translated implementation unless they explicitly
+choose otherwise.
+
+\texttt{Map} and \texttt{Set} use the Clyth rapidhash binding for their default hash
+mixing. Collection custody events such as adoption, replacement, removal, escape,
+clearing, and destruction are exposed to static lifetime analysis and MECC as semantic
+actions; internal bucket, node, or sequence bookkeeping is not itself a language-level
+custody graph.
+
+\section{String implementation}
+\texttt{string} remains a language-level text type even when its storage is implemented
+with the same native Clyth contiguous-sequence machinery used by \texttt{Vector<char>}.
+This keeps string iteration/indexing directly expressible in Clyth and gives the runtime
+control over growth, small-string tuning, and C ABI buffer conversion without binding
+source semantics to a third-party C++ string representation.
+
+\section{Native LLVM build path}
+The compiler accepts Clyth source, resolves Clyth semantics, and lowers the result to LLVM
+IR. The pinned Zig driver then owns code generation for that IR, compilation of required
+C/C++ runtime sources, target runtime selection, and static linkage:
+\begin{lstlisting}[language={}]
+.clyth source
+  -> Clyth lexer / parser
+  -> semantic + lifetime + MECC analysis
+  -> protocol/generic/native specialization
+  -> LLVM IR
+
+LLVM IR + native C/C++ inputs
+  -> Zig compiler driver
+  -> selected musl / LLVM runtime pieces
+  -> static native executable
+\end{lstlisting}
+Native C/C++ inputs are implementation dependencies, not fallback compilers for Clyth
+semantics. The first Clyth Compiler 1.0.0 build and its self-host rebuild must remain
+capable of producing current Clyth LLVM IR without invoking the Go seed.
+
+
+\chapter{Concurrency and Parallel Execution}
+\section{Status and implementation boundary}
+Concurrency is a normative V1.0.0 standard-library/runtime capability. Clyth uses its
+existing typed callable values and contextual lambdas to describe work; V1.0.0 does not
+add separate \texttt{spawn}, \texttt{async}, or thread-constructor-body grammar.
+
+The reference Linux implementation may provide these facilities through the pinned
+musl/POSIX pthread, mutex, condition-variable, semaphore, and atomic interfaces. The
+Clyth-facing contract is normative; the provider is replaceable. V1.0.0 does not require
+Clyth to own raw Linux \texttt{clone} or \texttt{futex} machinery.
+
+\section{Typed threads}
+A \texttt{Thread<R>} represents one typed thread execution whose callable returns
+\texttt{R}. Callable compatibility is checked statically. A normal completed
+\texttt{Thread} is not reused as a repeatedly relaunched native thread; reusable task
+consumption belongs to a worker or \texttt{ThreadPool} abstraction.
+
+Representative surface:
+\begin{lstlisting}
+Thread<int>* worker = new Thread<int>(() => {
+    return do_work();
+});
+
+worker.launch();
+int result = worker.join();
+\end{lstlisting}
+
+\texttt{launch()} starts the execution. \texttt{join()} blocks until the execution
+finishes and yields the callable result. \texttt{is\_active()} and
+\texttt{is\_finished()} report execution state. \texttt{id()} exposes the implementation's
+thread identity in the standard thread-ID representation. \texttt{detach()} explicitly
+releases the caller/runtime join obligation for that execution.
+
+\section{Promises and asynchronous join}
+\texttt{async\_join()} returns a typed \texttt{Promise<R>} representing the eventual
+thread result:
+\begin{lstlisting}
+Promise<int> result = worker.async_join();
+
+if (result.is_ready()) {
+    int value = result.get();
+}
+\end{lstlisting}
+The core V1.0.0 promise surface provides \texttt{is\_ready()}, \texttt{wait()}, and
+\texttt{get()}. A promise returned by \texttt{async\_join()} retains the corresponding
+live-thread completion obligation. Normal program termination must not silently abandon
+that joinable work unless the underlying thread was explicitly detached. Promise semantics
+do not require a JavaScript-style event loop.
+
+\section{Mutexes and lexical locking}
+\texttt{Mutex} provides blocking acquisition, non-blocking attempted acquisition,
+explicit release, lexical locking, and a bounded callable form:
+\begin{lstlisting}
+Mutex mutex;
+
+mutex.with_lock(() => {
+    update_shared_state();
+});
+\end{lstlisting}
+\texttt{with\_lock(callable)} acquires the mutex before invoking the callable and releases
+it on every normal or compiler-planned cleanup exit path.
+
+The low-level surface includes \texttt{lock()}, \texttt{acquire()},
+\texttt{try\_acquire()}, and \texttt{release()}. A successful \texttt{lock()} establishes
+a lexical lock obligation associated with the containing scope; if not discharged by an
+explicit \texttt{release()}, compiler cleanup releases it when that scope exits. This uses
+the existing V1 cleanup/lifetime machinery rather than requiring a separate source-level
+lock-guard type.
+
+V1.0.0 does not define \texttt{acquire\_for()} and does not provide an arbitrary
+\texttt{force\_release()} operation. Unlocking a mutex from unrelated code is not a safe
+deadlock-recovery rule because protected invariants may be only partially established.
+
+\section{Condition variables}
+\texttt{Condition} provides \texttt{wait(mutex)}, \texttt{signal()}, and
+\texttt{broadcast()}. Waiting participates in the associated mutex discipline: the
+implementation may atomically release the mutex while waiting and reacquire it before the
+wait operation returns, as required by the provider's condition-variable contract.
+
+\section{Semaphores}
+\texttt{Semaphore} provides \texttt{acquire()}, \texttt{try\_acquire()}, and
+\texttt{release()}. V1.0.0 does not define arbitrary semaphore force-release behavior;
+\texttt{release()} is the explicit operation that adds a permit.
+
+\section{Thread pools and reusable workers}
+A \texttt{ThreadPool<F>} or equivalent standard worker abstraction owns reusable
+long-lived worker threads for repeated tasks. Submitted callables must satisfy the pool's
+statically checked callable type and produce typed promise results:
+\begin{lstlisting}
+ThreadPool<F>
+    submit(F work) -> Promise<ReturnType<F>>
+    shutdown()
+    join()
+\end{lstlisting}
+\texttt{shutdown()} stops acceptance of new work according to the standard pool policy;
+\texttt{join()} blocks until the pool's joinable worker obligations have completed.
+
+\section{Interaction with MECC}
+Concurrency does not relax Clyth lifetime, custody, or exactly-once destruction rules.
+The runtime may use atomics, localized locks, epochs, and bounded coordination where
+required by the MECC threading model. Reclamation of one estate does not by itself require
+unrelated threads or unrelated estates to stop. Cross-thread publication of managed
+references remains subject to the compiler's ownership and sustaining-reference rules.
+
+\chapter{C ABI and Native Source Integration}
+\section{Purpose and language boundary}
+V1.0.0 uses the C ABI as the stable native interoperability boundary. Clyth does not
+require a replacement C or C++ compiler. Clyth source keeps Clyth semantics, lifetime
+analysis, MECC rules, and protocol behavior; native implementation source keeps the
+semantics of its own language and is compiled by the configured Zig toolchain.
+
+\section{Extern-C declarations and pointer ABI}
+The Clyth side describes callable C ABI symbols with \texttt{extern C}. Each declaration
+records the external symbol identity and complete callable signature needed by semantic
+checking and LLVM lowering. C-style varargs remain an ABI-specific facility rather than a
+Clyth typed variadic pack.
+
+Ordinary Clyth \texttt{T*} uses the target's native pointer representation. Therefore an
+ABI-compatible pointer argument is passed directly:
+\begin{lstlisting}
+extern C void native_update(MyStruct* value);
+
+MyStruct* item = new MyStruct();
+native_update(item);
+\end{lstlisting}
+No slot/generation resolution, pin scope, or special raw-pointer extraction is required.
+The compiler still enforces the declared lifetime/custody contract around the call. A
+native function that retains the pointer after return must be declared or wrapped with the
+appropriate custody semantics; pointer representation alone does not grant ownership.
+
+\section{C++ implementation units}
+A package or runtime module may contain C++ implementation source. The preferred Clyth
+boundary remains a C ABI wrapper declared with \texttt{extern C}; Clyth does not make C++
+name mangling, RTTI, template instantiation, or standard-library object layout part of its
+stable language ABI. Zig may compile and statically link the C++ implementation, including
+only the native runtime/library components required by that program and toolchain.
+
+This policy permits implementations such as Mesh or other focused native libraries to use
+C++ internally without requiring Clyth's own standard-library surface to become C++.
+
+\section{Native standard-library bindings}
+A standard Clyth type may implement its methods in native Clyth while delegating focused
+operating-system or third-party work to an external C ABI symbol. File I/O, sockets,
+WebSockets, cryptography/TLS, compression, and other mature native capabilities may be
+integrated this way when reimplementing them would add maintenance cost without changing
+Clyth's language semantics.
+
+\section{Native source and headers}
+Runtime modules may ship C/C++ headers and translation units required by their native
+implementation. Package metadata may declare source files, include roots, definitions,
+language mode, and validated Zig arguments, but it does not grant permission to execute
+arbitrary package-authored shell commands, Make/CMake/Meson/Autotools projects, or other
+instruction streams merely because a package was fetched.
+
+\section{musl libc and LLVM runtime libraries}
+The V1.0.0 Linux reference target is musl-based. The pinned Zig toolchain supplies the
+target libc headers, CRT material, and libraries required by the selected target rather
+than requiring Clyth to maintain a second independent musl sysroot product. When C++ or
+a linked C++ dependency requires libc++, libc++abi, or libunwind, those components remain
+third-party implementation dependencies of that dependency/toolchain path. Ordinary Clyth
+exception propagation does not require them.
+
+\chapter{Toolchain Providers}
+The V1.0.0 LLVM implementation deliberately keeps one stable compiler boundary: Clyth
+lowers its language semantics to LLVM IR, and a pinned Zig release acts as the native
+compiler driver beneath that boundary.
+
+The reference V1.0.0 toolchain pins Zig 0.16.0. Clyth may invoke \texttt{zig cc} or
+\texttt{zig c++} as appropriate for the native inputs while also supplying Clyth-generated
+LLVM IR to the same final build. Clyth selects the target and passes it to Zig for native C/C++ compilation,
+access to the target's musl environment, optional C++ runtime integration when a linked
+native dependency requires it, machine-code generation, and final linkage.
+
+Clyth therefore does not distribute independent \texttt{llc} and \texttt{lld} executables
+as required user-facing compiler stages, and it does not maintain a separately assembled
+musl sysroot when Zig already supplies the selected target environment. A future Clyth
+release may update its pinned Zig version as a toolchain change without changing the
+source language so long as the generated code and ABI remain conformant.
+
+Mesh is the reference allocator dependency for fragmentation recovery and stable-address
+heap allocation. CC is the upstream algorithm/source basis for the native Clyth container
+translation. rapidhash is the pinned hash primitive used through Clyth bindings. Exception
+propagation is compiler-generated Clyth Core control flow and does not require a separate
+unwind provider. These components are implementation foundations; Clyth owns the language
+semantics presented to programs.
+
+Third-party license and provenance data must remain auditable. In particular, translated
+source does not lose the upstream copyright or license that permits its translation, and
+runtime/toolchain dependencies retain their required notices according to their own
+licenses.
+
+\chapter{Curated C-to-Clyth Module Translation}
+\section{Status and scope}
+Curated C-to-Clyth source translation is part of the V1.0.0 package/module-authoring
+architecture. It does not add C syntax to the ordinary Clyth compiler. Instead, a compiler-owned
+source-authoring tool path may translate selected, pinned C implementations into ordinary
+Clyth source modules. Once generated and reviewed, those \texttt{.clyth} files compile
+exactly like hand-written Clyth source.
+
+The initial high-value use is the standard container implementation: CC provides a mature
+C reference implementation and algorithmic baseline for vectors, linked lists, maps, and
+sets. Clyth may translate/adapt that logic into native Clyth so the installed standard
+library ultimately exposes Clyth source, Clyth generics, Clyth lifetime/MECC integration,
+and Clyth-specific performance tuning without permanently depending on CC's macro surface.
+
+\section{Compiler translation and module-authoring pipeline}
+Curated translation belongs to compiler/source-authoring tooling. Its implementation is
+Clyth source in the self-hosted compiler's ecosystem.  The package manager distributes the resulting package and provenance.
+\begin{lstlisting}[language={}]
+pinned upstream C source + explicit translation configuration
+  -> compiler-owned target preprocessing / C frontend
+  -> resolved C semantics
+  -> reviewed Clyth source emission
+  -> ordinary clythc compilation and linkage
+\end{lstlisting}
+Target-dependent upstream C semantics are resolved by the translation tool for the
+explicit target. Package installation does not run translation.
+
+
+
+\section{Curated translation, not arbitrary build-system execution}
+Compiler/source-authoring tooling does not infer arbitrary C build graphs by executing fetched CMake,
+Meson, Autotools, Makefiles, shell scripts, or project-specific generators. A translation
+recipe explicitly identifies the upstream revision, translation units/header entry points,
+include roots, required definitions, target policy, C language mode, and validated
+compiler arguments required to produce the intended preprocessed input.
+
+Projects whose configuration cannot be represented safely and reproducibly by such a
+recipe remain native C/C++ dependencies behind an explicit ABI boundary rather than being
+forced through unreliable translation.
+
+\section{Mechanical conversion policy}
+The translator preserves resolved C behavior rather than attempting to redesign the
+program during conversion. Zig/Clang is responsible for preprocessing, C parsing, type
+resolution, and target-dependent C semantics. The translator is responsible for spelling
+the resolved program using equivalent Clyth constructs. Where a construct cannot be
+represented equivalently, translation fails explicitly with source/provenance information
+rather than silently approximating behavior.
+
+Generated code may subsequently be reviewed and intentionally refactored by its Clyth
+maintainer. Those changes are ordinary maintained source changes and are not part of the
+mechanical translation guarantee.
+
+\section{Licensing, attribution, and maintainer boundaries}
+Source translation does not erase upstream licensing obligations. A translated module
+must preserve every copyright notice, license text, attribution, notice file, and other
+obligation required by its upstream license. Package metadata records the upstream
+repository and immutable revision used for translation, plus the generated-source checksum
+and translation/toolchain version where practical.
+
+A translated module must also state clearly that it is maintained by the Clyth project or
+other named Clyth module maintainer and is not an official upstream release unless the
+upstream project explicitly says otherwise. Upstream authors are not made responsible for
+supporting Clyth-specific modifications simply because their permissively licensed source
+or algorithms formed the translation basis.
+
+For the CC-derived standard containers, the Clyth repository retains the applicable MIT
+license and upstream copyright notice and identifies the CC project as the translation
+basis. Clyth-specific generic, lifetime, MECC, exception, and API behavior is maintained
+by the Clyth project.
+
+
+\chapter{Bootstrap Direction}
+
+Clyth Bootstrap Seed 0.8.0 is the separately maintained pre-production compiler written
+in Go. It stabilizes the bootstrap implementation of parsing, semantics, local module resolution,
+lifetime analysis, fault boundaries, and LLVM lowering. The 0.8.0 label belongs to this
+seed implementation, not to the normative production language.
+
+The canonical bootstrap path keeps only two maintained compiler implementations:
+\begin{lstlisting}[language={}]
+Go Bootstrap Seed 0.8.0
+  -> first build of canonical Clyth Compiler 1.0.0
+  -> Clyth Compiler 1.0.0 rebuilds the same canonical source
+  -> convergence comparison
+\end{lstlisting}
+Once the first Clyth Compiler 1.0.0 exists, its self-host rebuild must not execute,
+discover, delegate to, or fall back to the Go seed. Reusing older compiler binaries,
+cached LLVM IR, or substituted external implementations is not a valid bootstrap result.
+No permanent intermediate or bridge compiler is part of the release architecture.
+
+The shared and targeted regression suites are acceptance gates for the compiler, not
+substitutes for self-host validation. The V1.0.0 release requires the implemented
+language/runtime surface, full lifetime analysis and MECC behavior, native linking,
+standard-library bindings, standalone local module builds, and ABI checks to remain functional
+when exercised by the independent self-hosted compiler.
+
+Bootstrap generation numbering is an implementation transition, not a language-version
+transition. Bootstrap Seed 0.8.0 must understand every normative V1.0.0 construct required
+by the canonical compiler source so that the source can remain idiomatic V1.0.0 rather
+than a permanent bootstrap dialect. After convergence the seed is frozen except for
+bootstrap correctness, security, portability, or changes strictly necessary to continue
+compiling the canonical compiler. The normative V1.0.0 specification remains the language
+contract, and normal language evolution occurs in the Clyth compiler itself.
+
+\appendix
+\chapter{Development History and Architectural Rationale}
+\label{app:development-history}
+\section{Purpose of this appendix}
+This appendix is intentionally non-normative. It preserves the design path that led to the
+current V1.0.0 architecture so that discarded implementation strategies, the problems they
+solved, and the evidence gathered while implementing them are not erased by the final
+simplification. Historical source/specification snapshots are retained separately by the
+Clyth documentation repository.
+
+\section{Why the virtual-reference design existed}
+Clyth's earlier V1 draft attempted to support movable allocation backing while preserving
+pointer aliases, native interoperability, deterministic destruction, and runtime detection
+of stale identities. Ordinary \texttt{T*} values were therefore designed as logical
+handles, conceptually a slot/generation pair resolved through an object directory.
+\texttt{new T()} registered backing storage and returned the logical identity rather than
+the allocator address. Repeated \texttt{\&local} in a pointer context established or
+reused a registration anchor for the same source object. If such a local escaped, its
+backing could be promoted while every alias retained the same logical identity.
+
+That design also required a physical-access model. Native C calls expected real machine
+addresses, so the compiler needed resolution and temporary pinning. Explicit low-level
+access used a pin/raw view that could not outlive the pin. Pointer hashing used stable
+slot/generation identity rather than backing address. Destruction needed to transfer from
+the lexical location to the registered logical object when a local escaped, and it still
+had to occur exactly once.
+
+This was not merely speculative documentation. The compiler work reached the point where
+semantic analysis classified address-of receiving contexts, registered-local escape was
+traced through lowering, object-directory primitives were implemented and tested, and the
+remaining failure was identified as a missing behavioral consumer between semantic
+\texttt{ReferenceUsePlan} data and LLVM lowering. The exercise clarified the actual
+requirements instead of merely assuming that ``movable objects'' implied a particular
+pointer ABI.
+
+\section{The allocator observation that changed the requirement}
+The virtual-reference architecture existed primarily because moving physical allocation
+backing normally invalidates raw pointers. Mesh approaches fragmentation differently: it
+can recover physical memory by arranging compatible virtual pages to share physical pages
+while retaining the virtual addresses already visible to the application. The pointer
+itself therefore does not have to be rewritten merely because the allocator improves
+physical utilization.
+
+Once that property was considered together with compiler escape analysis, the main reason
+for a source-visible virtual pointer disappeared. Escaping lexical values can be placed in
+long-lived storage from creation; heap allocations can retain ordinary machine addresses;
+and Mesh can address allocator fragmentation beneath those addresses. Clyth can therefore
+keep pointer identity, allocator placement, and lifetime management separate without an
+object directory on every ordinary dereference.
+
+The trade-off is explicit. Slot/generation pointers could provide stronger dynamic stale-
+identity detection than a raw address after allocator reuse. The native-pointer V1 model
+keeps static lifetime diagnostics and checked runtime boundaries but does not pretend that
+a raw pointer contains information that it does not. This simplification was accepted in
+exchange for a substantially smaller pointer/ABI/runtime model.
+
+\section{The Zig compiler-driver pivot}
+The earlier bootstrap/toolchain plan treated LLVM code generation, final linking, musl
+provisioning, and native C/C++ compilation as separately packaged responsibilities. That
+made the compiler distribution responsible for coordinating \texttt{llc}, \texttt{lld},
+a musl sysroot, and native helper compilers in addition to Clyth's own frontend/backend.
+
+Zig already provides a coherent compiler-driver surface for cross-target C/C++ compilation,
+musl-based targets, LLVM-based code generation, C++ runtime support when needed, and final
+linkage. Clyth's LLVM IR can be handed to the same driver alongside C and C++ sources. The
+project therefore retains the part that is uniquely Clyth---semantic analysis and LLVM IR
+generation---while delegating ordinary compiler-driver assembly to a pinned Zig toolchain.
+
+This does not make Clyth a source-to-C++ compiler. Clyth semantics are complete before the
+LLVM boundary. Native C/C++ code remains an implementation dependency linked underneath
+that boundary.
+
+\section{Exception handling as Core control flow}
+Clyth's structured exception syntax and nominal exception hierarchy remain language
+features. The final V1 design does not require a general-purpose machine-stack unwinder for
+ordinary Clyth-to-Clyth propagation. Core IR represents exceptional outcomes explicitly,
+performs compiler-planned cleanup for each scope crossed, and routes unmatched exceptions
+to the parent exceptional edge until a handler or top-level boundary is reached.
+
+LLVM remains the native lowering backend, but Clyth does not delegate ownership/lifetime
+recovery semantics to a C++ exception runtime. libc++abi/libunwind may still be present when
+required by unrelated linked C++ dependencies. They are not part of the normative Clyth
+exception model.
+
+\section{Containers and the decision to translate CC}
+The standard collection problem likewise became smaller once the project stopped treating
+every runtime subsystem as a greenfield implementation. CC provides mature generic
+implementations of vectors, doubly linked lists, unordered maps, unordered sets, ordered
+maps/sets, strings, and custom hash/comparison/destructor hooks. Its permissive MIT license
+permits modification and redistribution while requiring preservation of its notice.
+
+Clyth V1 therefore uses CC as an upstream implementation/algorithm basis for a native Clyth
+translation rather than permanently exposing CC's macro API. This preserves a Clyth-owned
+surface and allows generic specialization, MECC custody effects, native Clyth debugging,
+and later performance tuning while reducing the amount of container algorithm work that
+must be rediscovered. The translation is explicitly identified as a Clyth-maintained port;
+no maintenance responsibility is assigned to the upstream CC author.
+
+\section{Strings as a native Clyth sequence}
+Earlier drafts fixed a particular string object layout, including a specific inline cache.
+The revised architecture intentionally keeps the language contract higher level. A string
+must carry its logical length and support Clyth iteration/indexing, but its storage can use
+the same contiguous native Clyth machinery used by \texttt{Vector<char>}. This keeps the
+implementation understandable and tunable while explicit C ABI conversion handles NUL-
+terminated views when required.
+
+\section{Ownership architecture after the simplification}
+Kite IR remains the Clyth-specific optimization and proof boundary before LLVM. The current
+ownership direction separates semantic proof from runtime representation: solved MECC OG
+relationships lower to native ownership operations, while only unresolved EC lifetime guards
+survive to runtime.
+
+The final architectural separation is:
+\begin{lstlisting}[language={}]
+Clyth frontend + semantic analysis
+  -> what the program means
+
+Kite IR Engine
+  -> ownership/effects/lifetime + cleanup proofs
+  -> MECC OG Ownership Graph solving
+  -> Clyth-aware optimization
+
+native T* + compiler placement
+  -> ordinary application-visible addresses
+
+musl / selected providers
+  -> system ABI and runtime services
+
+LLVM
+  -> machine-level optimization and code generation
+\end{lstlisting}
+
+MECC 1.x remains a historical/reference ownership implementation and benchmark lane rather
+than the preferred production ownership model if OG certification succeeds.
+
+\section{Engineering principle retained by V1}
+The resulting V1 architecture is smaller, but it is not less deliberate. The project keeps
+custom implementation work where that work expresses Clyth's semantics and uses mature
+external infrastructure where the problem is already solved below the language boundary.
+The months of virtual-reference, lifetime, ABI, container, exception, and bootstrap work
+remain useful because they established the requirements against which the simpler
+architecture could be evaluated.
+
+
+\end{document}
